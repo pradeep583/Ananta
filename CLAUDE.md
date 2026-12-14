@@ -1,0 +1,37 @@
+# Akhada
+
+A native Android gym + calm nutrition tracker in **Flutter**. No WebView, no Capacitor, no wrapping.
+Android first, web later. "Akhada" is a working name.
+
+- App: `flutter/`. Progress log: `docs/progress.md`.
+- `app/` is the earlier Vite slice: **reference only** (tokens, copy, animation timing). Don't reuse its code.
+- Do not use the "Solo Leveling" name, art or terms.
+
+## Before any work
+Read docs/design-taste.md, docs/ui-principles.md, docs/gamification-design.md,
+docs/research-build.md and docs/progress.md.
+
+Where this file disagrees with those documents, this file wins. In particular, food is logged in
+portions, so the calorie, macro and body-weight parts of ui-principles.md do not apply.
+
+## How we work
+- Work in phases. At the end of each phase: commit, update docs/progress.md, paste raw command
+  output (tests, build size, profiling), list what is unverified, then **STOP and wait for an OK**.
+- Never claim something works without running it. Report only what you ran.
+- **Ask before adding any library.** Note its size and licence.
+- Measure on the owner's real Android phone in release or profile mode, not only the emulator.
+- Run the anti-slop checklist (docs/design-taste.md) before showing any screen. Show screenshots in
+  light and dark, at large font size, and with reduced motion.
+
+## Game rules that always apply
+- XP and levels never decrease. No streak loss. Rest days count. No penalty quests. No guilt copy.
+- Notifications off by default.
+- Calm mode hides XP and food numbers. The game has an off switch.
+
+## Code rules
+- XP, level and rank rules are pure Dart (no Flutter imports) with unit tests, so they can be
+  ported to web.
+- Design tokens live in one file.
+- All figure art is original.
+- Food is portions (protein, veg/fruit, carbs, water). Never calories or body weight.
+- Fonts need a Rupee glyph fallback.
