@@ -155,9 +155,11 @@ class PinnedBelow extends StatelessWidget {
         if (below.isNotEmpty)
           ConstrainedBox(
             constraints: BoxConstraints(maxHeight: box.maxHeight * maxFraction),
-            child: SingleChildScrollView(
-              reverse: true,
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: below),
+            child: CapTextScale(
+              child: SingleChildScrollView(
+                reverse: true,
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: below),
+              ),
             ),
           ),
       ],

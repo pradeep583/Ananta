@@ -115,10 +115,17 @@ Widget _components(Tokens t) {
         Row(
           children: const [
             Expanded(
-              child: AkPanel(child: AkStat(big: '+7.5 kg', caption: 'Strength, 4 weeks', accent: true)),
+              child: AkPanel(
+                child: AkStat(big: '+7.5 kg', caption: 'Strength, 4 weeks', accent: true),
+              ),
             ),
             SizedBox(width: Space.s),
-            Expanded(child: AkPanel(pressedTone: true, child: AkStat(big: '12', caption: 'Sets this week'))),
+            Expanded(
+              child: AkPanel(
+                pressedTone: true,
+                child: AkStat(big: '12', caption: 'Sets this week'),
+              ),
+            ),
           ],
         ),
         label('AkButton, AkPill'),

@@ -130,14 +130,14 @@ class _TickState extends State<_Tick> with SingleTickerProviderStateMixin {
           child: DecoratedBox(
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: done ? t.accent : null,
+              color: done ? t.ink : null,
               border: done ? null : Border.all(color: t.control, width: 2),
             ),
             child: SizedBox.square(
               dimension: 36,
               child: done
                   ? Center(
-                      child: CustomPaint(size: const Size.square(20), painter: _CheckPainter(_curve, t.onAccent)),
+                      child: CustomPaint(size: const Size.square(20), painter: _CheckPainter(_curve, t.bg)),
                     )
                   : null,
             ),

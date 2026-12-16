@@ -36,6 +36,18 @@ class WeekPlan {
   final String reason;
 }
 
+/// A short plain title for a planned day: its one or two main muscles, or "Full body".
+String dayTitle(DayPlan d) {
+  final groups = <MuscleGroup7>[];
+  for (final i in d.items) {
+    if (!groups.contains(i.primary)) groups.add(i.primary);
+  }
+  if (groups.isEmpty) return 'Training';
+  if (groups.length >= 4) return 'Full body';
+  if (groups.length == 1) return groups.first.label;
+  return '${groups[0].label} and ${groups[1].label.toLowerCase()}${groups.length > 2 ? ' and more' : ''}';
+}
+
 int _setsNeeded(double remaining) => remaining <= 1e-9 ? 0 : (remaining - 1e-9).ceil();
 
 /// Exercises that close [remainingSets] of [g]: 2 to 4 sets each (2 to 3 for strength), ones done
@@ -72,7 +84,9 @@ class _Chunk {
 const _short = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 String shortDay(DateTime d) => _short[d.weekday - 1];
 
-WeekPlan planWeek(PlannerInput input) => planWith(input, const {});
+final _planMemo = Expando<WeekPlan>('planWeek');
+
+WeekPlan planWeek(PlannerInput input) => _planMemo[input] ??= planWith(input, const {});
 
 /// The planner with some days taken out (used by replan).
 WeekPlan planWith(PlannerInput input, Set<DateTime> skipped) {
@@ -89,7 +103,10 @@ WeekPlan planWith(PlannerInput input, Set<DateTime> skipped) {
   final end = DateTime(start.year, start.month, start.day + 6);
   final skippedDays = {for (final s in skipped) dateOnly(s)};
   final skippedInWeek = skippedDays.where((d) => !d.isBefore(start) && !d.isAfter(end)).length;
-  final trainedKeys = {for (final s in input.workingSets) if (inSameWeek(s.day, input.today)) s.day};
+  final trainedKeys = {
+    for (final s in input.workingSets)
+      if (inSameWeek(s.day, input.today)) s.day,
+  };
 
   final candidates = <DateTime>[
     for (var d = today0; !d.isAfter(end); d = DateTime(d.year, d.month, d.day + 1))
@@ -103,7 +120,8 @@ WeekPlan planWith(PlannerInput input, Set<DateTime> skipped) {
   final pref = sug.preferredWeekday;
   final prefDate = pref == null ? null : candidates.where((d) => d.weekday == pref).firstOrNull;
   if (prefDate != null && !chosen.contains(prefDate) && chosen.isNotEmpty) {
-    final byNear = [...chosen]..sort((a, b) => a.difference(prefDate).inHours.abs().compareTo(b.difference(prefDate).inHours.abs()));
+    final byNear = [...chosen]
+      ..sort((a, b) => a.difference(prefDate).inHours.abs().compareTo(b.difference(prefDate).inHours.abs()));
     final swap = byNear.first;
     final rest = chosen.where((d) => d != swap);
     if (rest.every((d) => d.difference(prefDate).inDays.abs() >= 2)) {
@@ -229,7 +247,8 @@ _Day? _choose(List<_Day> pool, DateTime? chunkDay, int? hintWeekday) {
       if (d.date.weekday == hintWeekday) return d;
     }
   }
-  final sorted = [...pool]..sort((a, b) {
+  final sorted = [...pool]
+    ..sort((a, b) {
       final s = a.seconds.compareTo(b.seconds);
       return s != 0 ? s : a.date.compareTo(b.date);
     });
@@ -254,21 +273,23 @@ String _reason(_Day d, List<PlanItem> items, WeekStatus status) {
     lead = '${g.label} not trained yet';
   } else {
     final n = noon.difference(last).inHours ~/ 24;
-    lead = n >= 1 ? '${g.label} rested $n ${n == 1 ? 'day' : 'days'}' : '${g.label} trained recently';
+    lead = n > 7
+        ? '${g.label} last trained $n days ago'
+        : n >= 1
+        ? '${g.label} rested $n ${n == 1 ? 'day' : 'days'}'
+        : '${g.label} trained recently';
   }
   if (d.overCap) return '$lead, one exercise exceeds your cap.';
   return groups.length > 1 ? '$lead, ${groups[1].label.toLowerCase()} due.' : '$lead.';
 }
 
 // Planned days are saved as text in the settings: "yyyy-mm-dd:squat,bench;yyyy-mm-dd:...".
-String encodePlanned(List<PlannedDay> days) =>
-    [for (final d in days) '${dayKey(d.day)}:${[for (final e in d.exercises) e.name].join(',')}'].join(';');
+String encodePlanned(List<PlannedDay> days) => [
+  for (final d in days) '${dayKey(d.day)}:${[for (final e in d.exercises) e.name].join(',')}',
+].join(';');
 
 List<PlannedDay> decodePlanned(String? text) => [
   for (final part in (text ?? '').split(';'))
     if (part.contains(':') && DateTime.tryParse(part.split(':').first) != null)
-      PlannedDay(
-        parseDay(part.split(':').first),
-        [for (final id in part.split(':')[1].split(',')) ?Exercise.byId(id)],
-      ),
+      PlannedDay(parseDay(part.split(':').first), [for (final id in part.split(':')[1].split(',')) ?Exercise.byId(id)]),
 ];

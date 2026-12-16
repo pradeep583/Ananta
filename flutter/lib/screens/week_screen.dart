@@ -51,27 +51,15 @@ class _WeekScreenState extends State<WeekScreen> {
   final _skipped = <DateTime>{};
 
   /// What was last handed to savePlanned, so a rebuild does not save the same plan again.
-  String? _saved;
 
   pl.WeekPlan _plan(pl.PlannerInput input) =>
       _skipped.isEmpty ? pl.planWeek(input) : pl.replan(input, skippedDays: _skipped);
-
-  void _remember(pl.WeekPlan plan) {
-    final sig = [
-      for (final d in plan.days)
-        '${dayKey(d.day)}:${[for (final i in d.items) '${i.exercise.name}${i.sets}'].join(',')}',
-    ].join('|');
-    if (sig == _saved) return;
-    _saved = sig;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) data.savePlanned(plan);
-    });
-  }
 
   Future<void> _start(pl.DayPlan day) async {
     final navigator = Navigator.of(context);
     if (data.restToday) await data.setRest(false);
     if (data.workout == null && day.items.isNotEmpty) {
+      await data.savePlannedStarted(data.now, [for (final i in day.items) i.exercise]);
       await data.saveWorkout(
         Workout(
           day: data.today,
@@ -99,7 +87,6 @@ class _WeekScreenState extends State<WeekScreen> {
     final status = pl.weekStatus(input);
     final plan = _plan(input);
     final notes = pl.learn(input).notes.take(2).toList();
-    _remember(plan);
     final big = MediaQuery.textScalerOf(context).scale(16) > 20;
     final first = plan.days.isEmpty ? null : plan.days.first;
     final trained = {
@@ -116,7 +103,6 @@ class _WeekScreenState extends State<WeekScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Plan', style: Type.label.copyWith(color: t.ink)),
               Text(plan.reason, style: Type.big.copyWith(color: t.ink)),
               if (first != null) ...[
                 const SizedBox(height: Space.l),
@@ -143,6 +129,11 @@ class _WeekScreenState extends State<WeekScreen> {
         ),
         const SizedBox(height: Space.s),
         _strip(t, big, trained, planned),
+        if (trained.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: Space.s),
+            child: Text('Nothing logged yet. One set fills a muscle.', style: Type.body.copyWith(color: t.muted)),
+          ),
         Section(
           title: 'Muscles',
           children: [for (final g in MuscleGroup7.values) _muscleRow(t, g, status.muscles[g]!)],
@@ -426,6 +417,8 @@ class _AdjustSheet extends StatelessWidget {
                             ],
                           ),
                         ),
+                        const SizedBox(height: Space.m),
+                        AkButton(label: 'Done', onPressed: () => Navigator.of(context).pop()),
                       ],
                     ),
                   ),

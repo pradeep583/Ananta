@@ -3,8 +3,7 @@
 part of 'database.dart';
 
 // ignore_for_file: type=lint
-class $LoggedSetsTable extends LoggedSets
-    with TableInfo<$LoggedSetsTable, LoggedSet> {
+class $LoggedSetsTable extends LoggedSets with TableInfo<$LoggedSetsTable, LoggedSet> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -18,13 +17,9 @@ class $LoggedSetsTable extends LoggedSets
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
-  static const VerificationMeta _exerciseMeta = const VerificationMeta(
-    'exercise',
-  );
+  static const VerificationMeta _exerciseMeta = const VerificationMeta('exercise');
   @override
   late final GeneratedColumn<String> exercise = GeneratedColumn<String>(
     'exercise',
@@ -69,9 +64,7 @@ class $LoggedSetsTable extends LoggedSets
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _secondsMeta = const VerificationMeta(
-    'seconds',
-  );
+  static const VerificationMeta _secondsMeta = const VerificationMeta('seconds');
   @override
   late final GeneratedColumn<int> seconds = GeneratedColumn<int>(
     'seconds',
@@ -88,9 +81,7 @@ class $LoggedSetsTable extends LoggedSets
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("warm_up" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("warm_up" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
   static const VerificationMeta _noteMeta = const VerificationMeta('note');
@@ -102,9 +93,7 @@ class $LoggedSetsTable extends LoggedSets
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _difficultyMeta = const VerificationMeta(
-    'difficulty',
-  );
+  static const VerificationMeta _difficultyMeta = const VerificationMeta('difficulty');
   @override
   late final GeneratedColumn<String> difficulty = GeneratedColumn<String>(
     'difficulty',
@@ -113,9 +102,7 @@ class $LoggedSetsTable extends LoggedSets
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _sessionMeta = const VerificationMeta(
-    'session',
-  );
+  static const VerificationMeta _sessionMeta = const VerificationMeta('session');
   @override
   late final GeneratedColumn<int> session = GeneratedColumn<int>(
     'session',
@@ -125,47 +112,26 @@ class $LoggedSetsTable extends LoggedSets
     requiredDuringInsert: false,
   );
   @override
-  List<GeneratedColumn> get $columns => [
-    id,
-    exercise,
-    day,
-    at,
-    kg,
-    reps,
-    seconds,
-    warmUp,
-    note,
-    difficulty,
-    session,
-  ];
+  List<GeneratedColumn> get $columns => [id, exercise, day, at, kg, reps, seconds, warmUp, note, difficulty, session];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'logged_sets';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<LoggedSet> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<LoggedSet> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('exercise')) {
-      context.handle(
-        _exerciseMeta,
-        exercise.isAcceptableOrUnknown(data['exercise']!, _exerciseMeta),
-      );
+      context.handle(_exerciseMeta, exercise.isAcceptableOrUnknown(data['exercise']!, _exerciseMeta));
     } else if (isInserting) {
       context.missing(_exerciseMeta);
     }
     if (data.containsKey('day')) {
-      context.handle(
-        _dayMeta,
-        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
-      );
+      context.handle(_dayMeta, day.isAcceptableOrUnknown(data['day']!, _dayMeta));
     } else if (isInserting) {
       context.missing(_dayMeta);
     }
@@ -178,40 +144,22 @@ class $LoggedSetsTable extends LoggedSets
       context.handle(_kgMeta, kg.isAcceptableOrUnknown(data['kg']!, _kgMeta));
     }
     if (data.containsKey('reps')) {
-      context.handle(
-        _repsMeta,
-        reps.isAcceptableOrUnknown(data['reps']!, _repsMeta),
-      );
+      context.handle(_repsMeta, reps.isAcceptableOrUnknown(data['reps']!, _repsMeta));
     }
     if (data.containsKey('seconds')) {
-      context.handle(
-        _secondsMeta,
-        seconds.isAcceptableOrUnknown(data['seconds']!, _secondsMeta),
-      );
+      context.handle(_secondsMeta, seconds.isAcceptableOrUnknown(data['seconds']!, _secondsMeta));
     }
     if (data.containsKey('warm_up')) {
-      context.handle(
-        _warmUpMeta,
-        warmUp.isAcceptableOrUnknown(data['warm_up']!, _warmUpMeta),
-      );
+      context.handle(_warmUpMeta, warmUp.isAcceptableOrUnknown(data['warm_up']!, _warmUpMeta));
     }
     if (data.containsKey('note')) {
-      context.handle(
-        _noteMeta,
-        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
-      );
+      context.handle(_noteMeta, note.isAcceptableOrUnknown(data['note']!, _noteMeta));
     }
     if (data.containsKey('difficulty')) {
-      context.handle(
-        _difficultyMeta,
-        difficulty.isAcceptableOrUnknown(data['difficulty']!, _difficultyMeta),
-      );
+      context.handle(_difficultyMeta, difficulty.isAcceptableOrUnknown(data['difficulty']!, _difficultyMeta));
     }
     if (data.containsKey('session')) {
-      context.handle(
-        _sessionMeta,
-        session.isAcceptableOrUnknown(data['session']!, _sessionMeta),
-      );
+      context.handle(_sessionMeta, session.isAcceptableOrUnknown(data['session']!, _sessionMeta));
     }
     return context;
   }
@@ -222,50 +170,17 @@ class $LoggedSetsTable extends LoggedSets
   LoggedSet map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return LoggedSet(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      exercise: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}exercise'],
-      )!,
-      day: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}day'],
-      )!,
-      at: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}at'],
-      )!,
-      kg: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
-        data['${effectivePrefix}kg'],
-      ),
-      reps: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}reps'],
-      ),
-      seconds: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}seconds'],
-      ),
-      warmUp: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}warm_up'],
-      )!,
-      note: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}note'],
-      ),
-      difficulty: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}difficulty'],
-      ),
-      session: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}session'],
-      ),
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      exercise: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}exercise'])!,
+      day: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}day'])!,
+      at: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}at'])!,
+      kg: attachedDatabase.typeMapping.read(DriftSqlType.double, data['${effectivePrefix}kg']),
+      reps: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}reps']),
+      seconds: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}seconds']),
+      warmUp: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}warm_up'])!,
+      note: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}note']),
+      difficulty: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}difficulty']),
+      session: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}session']),
     );
   }
 
@@ -345,24 +260,15 @@ class LoggedSet extends DataClass implements Insertable<LoggedSet> {
       at: Value(at),
       kg: kg == null && nullToAbsent ? const Value.absent() : Value(kg),
       reps: reps == null && nullToAbsent ? const Value.absent() : Value(reps),
-      seconds: seconds == null && nullToAbsent
-          ? const Value.absent()
-          : Value(seconds),
+      seconds: seconds == null && nullToAbsent ? const Value.absent() : Value(seconds),
       warmUp: Value(warmUp),
       note: note == null && nullToAbsent ? const Value.absent() : Value(note),
-      difficulty: difficulty == null && nullToAbsent
-          ? const Value.absent()
-          : Value(difficulty),
-      session: session == null && nullToAbsent
-          ? const Value.absent()
-          : Value(session),
+      difficulty: difficulty == null && nullToAbsent ? const Value.absent() : Value(difficulty),
+      session: session == null && nullToAbsent ? const Value.absent() : Value(session),
     );
   }
 
-  factory LoggedSet.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory LoggedSet.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return LoggedSet(
       id: serializer.fromJson<int>(json['id']),
@@ -432,9 +338,7 @@ class LoggedSet extends DataClass implements Insertable<LoggedSet> {
       seconds: data.seconds.present ? data.seconds.value : this.seconds,
       warmUp: data.warmUp.present ? data.warmUp.value : this.warmUp,
       note: data.note.present ? data.note.value : this.note,
-      difficulty: data.difficulty.present
-          ? data.difficulty.value
-          : this.difficulty,
+      difficulty: data.difficulty.present ? data.difficulty.value : this.difficulty,
       session: data.session.present ? data.session.value : this.session,
     );
   }
@@ -458,19 +362,7 @@ class LoggedSet extends DataClass implements Insertable<LoggedSet> {
   }
 
   @override
-  int get hashCode => Object.hash(
-    id,
-    exercise,
-    day,
-    at,
-    kg,
-    reps,
-    seconds,
-    warmUp,
-    note,
-    difficulty,
-    session,
-  );
+  int get hashCode => Object.hash(id, exercise, day, at, kg, reps, seconds, warmUp, note, difficulty, session);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -656,9 +548,7 @@ class $FoodDaysTable extends FoodDays with TableInfo<$FoodDaysTable, FoodRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _proteinMeta = const VerificationMeta(
-    'protein',
-  );
+  static const VerificationMeta _proteinMeta = const VerificationMeta('protein');
   @override
   late final GeneratedColumn<int> protein = GeneratedColumn<int>(
     'protein',
@@ -668,9 +558,7 @@ class $FoodDaysTable extends FoodDays with TableInfo<$FoodDaysTable, FoodRow> {
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
-  static const VerificationMeta _vegFruitMeta = const VerificationMeta(
-    'vegFruit',
-  );
+  static const VerificationMeta _vegFruitMeta = const VerificationMeta('vegFruit');
   @override
   late final GeneratedColumn<int> vegFruit = GeneratedColumn<int>(
     'veg_fruit',
@@ -711,63 +599,35 @@ class $FoodDaysTable extends FoodDays with TableInfo<$FoodDaysTable, FoodRow> {
     defaultValue: const Constant('open'),
   );
   @override
-  List<GeneratedColumn> get $columns => [
-    day,
-    protein,
-    vegFruit,
-    carbs,
-    water,
-    status,
-  ];
+  List<GeneratedColumn> get $columns => [day, protein, vegFruit, carbs, water, status];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'food_days';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<FoodRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<FoodRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('day')) {
-      context.handle(
-        _dayMeta,
-        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
-      );
+      context.handle(_dayMeta, day.isAcceptableOrUnknown(data['day']!, _dayMeta));
     } else if (isInserting) {
       context.missing(_dayMeta);
     }
     if (data.containsKey('protein')) {
-      context.handle(
-        _proteinMeta,
-        protein.isAcceptableOrUnknown(data['protein']!, _proteinMeta),
-      );
+      context.handle(_proteinMeta, protein.isAcceptableOrUnknown(data['protein']!, _proteinMeta));
     }
     if (data.containsKey('veg_fruit')) {
-      context.handle(
-        _vegFruitMeta,
-        vegFruit.isAcceptableOrUnknown(data['veg_fruit']!, _vegFruitMeta),
-      );
+      context.handle(_vegFruitMeta, vegFruit.isAcceptableOrUnknown(data['veg_fruit']!, _vegFruitMeta));
     }
     if (data.containsKey('carbs')) {
-      context.handle(
-        _carbsMeta,
-        carbs.isAcceptableOrUnknown(data['carbs']!, _carbsMeta),
-      );
+      context.handle(_carbsMeta, carbs.isAcceptableOrUnknown(data['carbs']!, _carbsMeta));
     }
     if (data.containsKey('water')) {
-      context.handle(
-        _waterMeta,
-        water.isAcceptableOrUnknown(data['water']!, _waterMeta),
-      );
+      context.handle(_waterMeta, water.isAcceptableOrUnknown(data['water']!, _waterMeta));
     }
     if (data.containsKey('status')) {
-      context.handle(
-        _statusMeta,
-        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
-      );
+      context.handle(_statusMeta, status.isAcceptableOrUnknown(data['status']!, _statusMeta));
     }
     return context;
   }
@@ -778,30 +638,12 @@ class $FoodDaysTable extends FoodDays with TableInfo<$FoodDaysTable, FoodRow> {
   FoodRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return FoodRow(
-      day: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}day'],
-      )!,
-      protein: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}protein'],
-      )!,
-      vegFruit: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}veg_fruit'],
-      )!,
-      carbs: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}carbs'],
-      )!,
-      water: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}water'],
-      )!,
-      status: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}status'],
-      )!,
+      day: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}day'])!,
+      protein: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}protein'])!,
+      vegFruit: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}veg_fruit'])!,
+      carbs: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}carbs'])!,
+      water: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}water'])!,
+      status: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}status'])!,
     );
   }
 
@@ -849,10 +691,7 @@ class FoodRow extends DataClass implements Insertable<FoodRow> {
     );
   }
 
-  factory FoodRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory FoodRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return FoodRow(
       day: serializer.fromJson<String>(json['day']),
@@ -876,14 +715,7 @@ class FoodRow extends DataClass implements Insertable<FoodRow> {
     };
   }
 
-  FoodRow copyWith({
-    String? day,
-    int? protein,
-    int? vegFruit,
-    int? carbs,
-    int? water,
-    String? status,
-  }) => FoodRow(
+  FoodRow copyWith({String? day, int? protein, int? vegFruit, int? carbs, int? water, String? status}) => FoodRow(
     day: day ?? this.day,
     protein: protein ?? this.protein,
     vegFruit: vegFruit ?? this.vegFruit,
@@ -1059,17 +891,11 @@ class $RestDaysTable extends RestDays with TableInfo<$RestDaysTable, RestDay> {
   String get actualTableName => $name;
   static const String $name = 'rest_days';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<RestDay> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<RestDay> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('day')) {
-      context.handle(
-        _dayMeta,
-        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
-      );
+      context.handle(_dayMeta, day.isAcceptableOrUnknown(data['day']!, _dayMeta));
     } else if (isInserting) {
       context.missing(_dayMeta);
     }
@@ -1081,12 +907,7 @@ class $RestDaysTable extends RestDays with TableInfo<$RestDaysTable, RestDay> {
   @override
   RestDay map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return RestDay(
-      day: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}day'],
-      )!,
-    );
+    return RestDay(day: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}day'])!);
   }
 
   @override
@@ -1109,10 +930,7 @@ class RestDay extends DataClass implements Insertable<RestDay> {
     return RestDaysCompanion(day: Value(day));
   }
 
-  factory RestDay.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory RestDay.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return RestDay(day: serializer.fromJson<String>(json['day']));
   }
@@ -1138,29 +956,16 @@ class RestDay extends DataClass implements Insertable<RestDay> {
   @override
   int get hashCode => day.hashCode;
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) || (other is RestDay && other.day == this.day);
+  bool operator ==(Object other) => identical(this, other) || (other is RestDay && other.day == this.day);
 }
 
 class RestDaysCompanion extends UpdateCompanion<RestDay> {
   final Value<String> day;
   final Value<int> rowid;
-  const RestDaysCompanion({
-    this.day = const Value.absent(),
-    this.rowid = const Value.absent(),
-  });
-  RestDaysCompanion.insert({
-    required String day,
-    this.rowid = const Value.absent(),
-  }) : day = Value(day);
-  static Insertable<RestDay> custom({
-    Expression<String>? day,
-    Expression<int>? rowid,
-  }) {
-    return RawValuesInsertable({
-      if (day != null) 'day': day,
-      if (rowid != null) 'rowid': rowid,
-    });
+  const RestDaysCompanion({this.day = const Value.absent(), this.rowid = const Value.absent()});
+  RestDaysCompanion.insert({required String day, this.rowid = const Value.absent()}) : day = Value(day);
+  static Insertable<RestDay> custom({Expression<String>? day, Expression<int>? rowid}) {
+    return RawValuesInsertable({if (day != null) 'day': day, if (rowid != null) 'rowid': rowid});
   }
 
   RestDaysCompanion copyWith({Value<String>? day, Value<int>? rowid}) {
@@ -1220,25 +1025,16 @@ class $PrefsTable extends Prefs with TableInfo<$PrefsTable, Pref> {
   String get actualTableName => $name;
   static const String $name = 'prefs';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<Pref> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<Pref> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('key')) {
-      context.handle(
-        _keyMeta,
-        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
-      );
+      context.handle(_keyMeta, key.isAcceptableOrUnknown(data['key']!, _keyMeta));
     } else if (isInserting) {
       context.missing(_keyMeta);
     }
     if (data.containsKey('value')) {
-      context.handle(
-        _valueMeta,
-        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
-      );
+      context.handle(_valueMeta, value.isAcceptableOrUnknown(data['value']!, _valueMeta));
     } else if (isInserting) {
       context.missing(_valueMeta);
     }
@@ -1251,14 +1047,8 @@ class $PrefsTable extends Prefs with TableInfo<$PrefsTable, Pref> {
   Pref map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Pref(
-      key: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}key'],
-      )!,
-      value: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}value'],
-      )!,
+      key: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}key'])!,
+      value: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}value'])!,
     );
   }
 
@@ -1284,27 +1074,17 @@ class Pref extends DataClass implements Insertable<Pref> {
     return PrefsCompanion(key: Value(key), value: Value(value));
   }
 
-  factory Pref.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory Pref.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Pref(
-      key: serializer.fromJson<String>(json['key']),
-      value: serializer.fromJson<String>(json['value']),
-    );
+    return Pref(key: serializer.fromJson<String>(json['key']), value: serializer.fromJson<String>(json['value']));
   }
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'key': serializer.toJson<String>(key),
-      'value': serializer.toJson<String>(value),
-    };
+    return <String, dynamic>{'key': serializer.toJson<String>(key), 'value': serializer.toJson<String>(value)};
   }
 
-  Pref copyWith({String? key, String? value}) =>
-      Pref(key: key ?? this.key, value: value ?? this.value);
+  Pref copyWith({String? key, String? value}) => Pref(key: key ?? this.key, value: value ?? this.value);
   Pref copyWithCompanion(PrefsCompanion data) {
     return Pref(
       key: data.key.present ? data.key.value : this.key,
@@ -1325,8 +1105,7 @@ class Pref extends DataClass implements Insertable<Pref> {
   int get hashCode => Object.hash(key, value);
   @override
   bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is Pref && other.key == this.key && other.value == this.value);
+      identical(this, other) || (other is Pref && other.key == this.key && other.value == this.value);
 }
 
 class PrefsCompanion extends UpdateCompanion<Pref> {
@@ -1338,17 +1117,10 @@ class PrefsCompanion extends UpdateCompanion<Pref> {
     this.value = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  PrefsCompanion.insert({
-    required String key,
-    required String value,
-    this.rowid = const Value.absent(),
-  }) : key = Value(key),
-       value = Value(value);
-  static Insertable<Pref> custom({
-    Expression<String>? key,
-    Expression<String>? value,
-    Expression<int>? rowid,
-  }) {
+  PrefsCompanion.insert({required String key, required String value, this.rowid = const Value.absent()})
+    : key = Value(key),
+      value = Value(value);
+  static Insertable<Pref> custom({Expression<String>? key, Expression<String>? value, Expression<int>? rowid}) {
     return RawValuesInsertable({
       if (key != null) 'key': key,
       if (value != null) 'value': value,
@@ -1356,16 +1128,8 @@ class PrefsCompanion extends UpdateCompanion<Pref> {
     });
   }
 
-  PrefsCompanion copyWith({
-    Value<String>? key,
-    Value<String>? value,
-    Value<int>? rowid,
-  }) {
-    return PrefsCompanion(
-      key: key ?? this.key,
-      value: value ?? this.value,
-      rowid: rowid ?? this.rowid,
-    );
+  PrefsCompanion copyWith({Value<String>? key, Value<String>? value, Value<int>? rowid}) {
+    return PrefsCompanion(key: key ?? this.key, value: value ?? this.value, rowid: rowid ?? this.rowid);
   }
 
   @override
@@ -1408,9 +1172,7 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _dayMeta = const VerificationMeta('day');
   @override
@@ -1421,9 +1183,7 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _startedAtMeta = const VerificationMeta(
-    'startedAt',
-  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta('startedAt');
   @override
   late final GeneratedColumn<DateTime> startedAt = GeneratedColumn<DateTime>(
     'started_at',
@@ -1432,9 +1192,7 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _finishedAtMeta = const VerificationMeta(
-    'finishedAt',
-  );
+  static const VerificationMeta _finishedAtMeta = const VerificationMeta('finishedAt');
   @override
   late final GeneratedColumn<DateTime> finishedAt = GeneratedColumn<DateTime>(
     'finished_at',
@@ -1481,73 +1239,43 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
     requiredDuringInsert: false,
   );
   @override
-  List<GeneratedColumn> get $columns => [
-    id,
-    day,
-    startedAt,
-    finishedAt,
-    feel,
-    xp,
-    title,
-    focus,
-  ];
+  List<GeneratedColumn> get $columns => [id, day, startedAt, finishedAt, feel, xp, title, focus];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'sessions';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<Session> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<Session> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('day')) {
-      context.handle(
-        _dayMeta,
-        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
-      );
+      context.handle(_dayMeta, day.isAcceptableOrUnknown(data['day']!, _dayMeta));
     } else if (isInserting) {
       context.missing(_dayMeta);
     }
     if (data.containsKey('started_at')) {
-      context.handle(
-        _startedAtMeta,
-        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
-      );
+      context.handle(_startedAtMeta, startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta));
     } else if (isInserting) {
       context.missing(_startedAtMeta);
     }
     if (data.containsKey('finished_at')) {
-      context.handle(
-        _finishedAtMeta,
-        finishedAt.isAcceptableOrUnknown(data['finished_at']!, _finishedAtMeta),
-      );
+      context.handle(_finishedAtMeta, finishedAt.isAcceptableOrUnknown(data['finished_at']!, _finishedAtMeta));
     }
     if (data.containsKey('feel')) {
-      context.handle(
-        _feelMeta,
-        feel.isAcceptableOrUnknown(data['feel']!, _feelMeta),
-      );
+      context.handle(_feelMeta, feel.isAcceptableOrUnknown(data['feel']!, _feelMeta));
     }
     if (data.containsKey('xp')) {
       context.handle(_xpMeta, xp.isAcceptableOrUnknown(data['xp']!, _xpMeta));
     }
     if (data.containsKey('title')) {
-      context.handle(
-        _titleMeta,
-        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
-      );
+      context.handle(_titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
     }
     if (data.containsKey('focus')) {
-      context.handle(
-        _focusMeta,
-        focus.isAcceptableOrUnknown(data['focus']!, _focusMeta),
-      );
+      context.handle(_focusMeta, focus.isAcceptableOrUnknown(data['focus']!, _focusMeta));
     }
     return context;
   }
@@ -1558,38 +1286,14 @@ class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
   Session map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Session(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      day: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}day'],
-      )!,
-      startedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}started_at'],
-      )!,
-      finishedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}finished_at'],
-      ),
-      feel: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}feel'],
-      ),
-      xp: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}xp'],
-      )!,
-      title: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}title'],
-      ),
-      focus: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}focus'],
-      ),
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      day: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}day'])!,
+      startedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}started_at'])!,
+      finishedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}finished_at']),
+      feel: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}feel']),
+      xp: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}xp'])!,
+      title: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}title']),
+      focus: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}focus']),
     );
   }
 
@@ -1647,24 +1351,15 @@ class Session extends DataClass implements Insertable<Session> {
       id: Value(id),
       day: Value(day),
       startedAt: Value(startedAt),
-      finishedAt: finishedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(finishedAt),
+      finishedAt: finishedAt == null && nullToAbsent ? const Value.absent() : Value(finishedAt),
       feel: feel == null && nullToAbsent ? const Value.absent() : Value(feel),
       xp: Value(xp),
-      title: title == null && nullToAbsent
-          ? const Value.absent()
-          : Value(title),
-      focus: focus == null && nullToAbsent
-          ? const Value.absent()
-          : Value(focus),
+      title: title == null && nullToAbsent ? const Value.absent() : Value(title),
+      focus: focus == null && nullToAbsent ? const Value.absent() : Value(focus),
     );
   }
 
-  factory Session.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory Session.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Session(
       id: serializer.fromJson<int>(json['id']),
@@ -1716,9 +1411,7 @@ class Session extends DataClass implements Insertable<Session> {
       id: data.id.present ? data.id.value : this.id,
       day: data.day.present ? data.day.value : this.day,
       startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
-      finishedAt: data.finishedAt.present
-          ? data.finishedAt.value
-          : this.finishedAt,
+      finishedAt: data.finishedAt.present ? data.finishedAt.value : this.finishedAt,
       feel: data.feel.present ? data.feel.value : this.feel,
       xp: data.xp.present ? data.xp.value : this.xp,
       title: data.title.present ? data.title.value : this.title,
@@ -1742,8 +1435,7 @@ class Session extends DataClass implements Insertable<Session> {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, day, startedAt, finishedAt, feel, xp, title, focus);
+  int get hashCode => Object.hash(id, day, startedAt, finishedAt, feel, xp, title, focus);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1892,9 +1584,7 @@ class $RoutinesTable extends Routines with TableInfo<$RoutinesTable, Routine> {
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
   @override
@@ -1913,20 +1603,14 @@ class $RoutinesTable extends Routines with TableInfo<$RoutinesTable, Routine> {
   String get actualTableName => $name;
   static const String $name = 'routines';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<Routine> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<Routine> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('name')) {
-      context.handle(
-        _nameMeta,
-        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
-      );
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
@@ -1939,14 +1623,8 @@ class $RoutinesTable extends Routines with TableInfo<$RoutinesTable, Routine> {
   Routine map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Routine(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      name: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}name'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
     );
   }
 
@@ -1972,27 +1650,17 @@ class Routine extends DataClass implements Insertable<Routine> {
     return RoutinesCompanion(id: Value(id), name: Value(name));
   }
 
-  factory Routine.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory Routine.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Routine(
-      id: serializer.fromJson<int>(json['id']),
-      name: serializer.fromJson<String>(json['name']),
-    );
+    return Routine(id: serializer.fromJson<int>(json['id']), name: serializer.fromJson<String>(json['name']));
   }
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
-      'name': serializer.toJson<String>(name),
-    };
+    return <String, dynamic>{'id': serializer.toJson<int>(id), 'name': serializer.toJson<String>(name)};
   }
 
-  Routine copyWith({int? id, String? name}) =>
-      Routine(id: id ?? this.id, name: name ?? this.name);
+  Routine copyWith({int? id, String? name}) => Routine(id: id ?? this.id, name: name ?? this.name);
   Routine copyWithCompanion(RoutinesCompanion data) {
     return Routine(
       id: data.id.present ? data.id.value : this.id,
@@ -2013,29 +1681,16 @@ class Routine extends DataClass implements Insertable<Routine> {
   int get hashCode => Object.hash(id, name);
   @override
   bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is Routine && other.id == this.id && other.name == this.name);
+      identical(this, other) || (other is Routine && other.id == this.id && other.name == this.name);
 }
 
 class RoutinesCompanion extends UpdateCompanion<Routine> {
   final Value<int> id;
   final Value<String> name;
-  const RoutinesCompanion({
-    this.id = const Value.absent(),
-    this.name = const Value.absent(),
-  });
-  RoutinesCompanion.insert({
-    this.id = const Value.absent(),
-    required String name,
-  }) : name = Value(name);
-  static Insertable<Routine> custom({
-    Expression<int>? id,
-    Expression<String>? name,
-  }) {
-    return RawValuesInsertable({
-      if (id != null) 'id': id,
-      if (name != null) 'name': name,
-    });
+  const RoutinesCompanion({this.id = const Value.absent(), this.name = const Value.absent()});
+  RoutinesCompanion.insert({this.id = const Value.absent(), required String name}) : name = Value(name);
+  static Insertable<Routine> custom({Expression<int>? id, Expression<String>? name}) {
+    return RawValuesInsertable({if (id != null) 'id': id, if (name != null) 'name': name});
   }
 
   RoutinesCompanion copyWith({Value<int>? id, Value<String>? name}) {
@@ -2064,15 +1719,12 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
   }
 }
 
-class $RoutineItemsTable extends RoutineItems
-    with TableInfo<$RoutineItemsTable, RoutineItem> {
+class $RoutineItemsTable extends RoutineItems with TableInfo<$RoutineItemsTable, RoutineItem> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $RoutineItemsTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _routineMeta = const VerificationMeta(
-    'routine',
-  );
+  static const VerificationMeta _routineMeta = const VerificationMeta('routine');
   @override
   late final GeneratedColumn<int> routine = GeneratedColumn<int>(
     'routine',
@@ -2080,13 +1732,9 @@ class $RoutineItemsTable extends RoutineItems
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES routines (id) ON DELETE CASCADE',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES routines (id) ON DELETE CASCADE'),
   );
-  static const VerificationMeta _positionMeta = const VerificationMeta(
-    'position',
-  );
+  static const VerificationMeta _positionMeta = const VerificationMeta('position');
   @override
   late final GeneratedColumn<int> position = GeneratedColumn<int>(
     'position',
@@ -2095,9 +1743,7 @@ class $RoutineItemsTable extends RoutineItems
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _exerciseMeta = const VerificationMeta(
-    'exercise',
-  );
+  static const VerificationMeta _exerciseMeta = const VerificationMeta('exercise');
   @override
   late final GeneratedColumn<String> exercise = GeneratedColumn<String>(
     'exercise',
@@ -2114,33 +1760,21 @@ class $RoutineItemsTable extends RoutineItems
   String get actualTableName => $name;
   static const String $name = 'routine_items';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<RoutineItem> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<RoutineItem> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('routine')) {
-      context.handle(
-        _routineMeta,
-        routine.isAcceptableOrUnknown(data['routine']!, _routineMeta),
-      );
+      context.handle(_routineMeta, routine.isAcceptableOrUnknown(data['routine']!, _routineMeta));
     } else if (isInserting) {
       context.missing(_routineMeta);
     }
     if (data.containsKey('position')) {
-      context.handle(
-        _positionMeta,
-        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
-      );
+      context.handle(_positionMeta, position.isAcceptableOrUnknown(data['position']!, _positionMeta));
     } else if (isInserting) {
       context.missing(_positionMeta);
     }
     if (data.containsKey('exercise')) {
-      context.handle(
-        _exerciseMeta,
-        exercise.isAcceptableOrUnknown(data['exercise']!, _exerciseMeta),
-      );
+      context.handle(_exerciseMeta, exercise.isAcceptableOrUnknown(data['exercise']!, _exerciseMeta));
     } else if (isInserting) {
       context.missing(_exerciseMeta);
     }
@@ -2153,18 +1787,9 @@ class $RoutineItemsTable extends RoutineItems
   RoutineItem map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return RoutineItem(
-      routine: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}routine'],
-      )!,
-      position: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}position'],
-      )!,
-      exercise: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}exercise'],
-      )!,
+      routine: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}routine'])!,
+      position: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}position'])!,
+      exercise: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}exercise'])!,
     );
   }
 
@@ -2178,11 +1803,7 @@ class RoutineItem extends DataClass implements Insertable<RoutineItem> {
   final int routine;
   final int position;
   final String exercise;
-  const RoutineItem({
-    required this.routine,
-    required this.position,
-    required this.exercise,
-  });
+  const RoutineItem({required this.routine, required this.position, required this.exercise});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -2193,17 +1814,10 @@ class RoutineItem extends DataClass implements Insertable<RoutineItem> {
   }
 
   RoutineItemsCompanion toCompanion(bool nullToAbsent) {
-    return RoutineItemsCompanion(
-      routine: Value(routine),
-      position: Value(position),
-      exercise: Value(exercise),
-    );
+    return RoutineItemsCompanion(routine: Value(routine), position: Value(position), exercise: Value(exercise));
   }
 
-  factory RoutineItem.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory RoutineItem.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return RoutineItem(
       routine: serializer.fromJson<int>(json['routine']),
@@ -2221,12 +1835,11 @@ class RoutineItem extends DataClass implements Insertable<RoutineItem> {
     };
   }
 
-  RoutineItem copyWith({int? routine, int? position, String? exercise}) =>
-      RoutineItem(
-        routine: routine ?? this.routine,
-        position: position ?? this.position,
-        exercise: exercise ?? this.exercise,
-      );
+  RoutineItem copyWith({int? routine, int? position, String? exercise}) => RoutineItem(
+    routine: routine ?? this.routine,
+    position: position ?? this.position,
+    exercise: exercise ?? this.exercise,
+  );
   RoutineItem copyWithCompanion(RoutineItemsCompanion data) {
     return RoutineItem(
       routine: data.routine.present ? data.routine.value : this.routine,
@@ -2347,9 +1960,7 @@ class $MealLogsTable extends MealLogs with TableInfo<$MealLogsTable, MealLog> {
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _dayMeta = const VerificationMeta('day');
   @override
@@ -2387,9 +1998,7 @@ class $MealLogsTable extends MealLogs with TableInfo<$MealLogsTable, MealLog> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _skippedMeta = const VerificationMeta(
-    'skipped',
-  );
+  static const VerificationMeta _skippedMeta = const VerificationMeta('skipped');
   @override
   late final GeneratedColumn<bool> skipped = GeneratedColumn<bool>(
     'skipped',
@@ -2397,9 +2006,7 @@ class $MealLogsTable extends MealLogs with TableInfo<$MealLogsTable, MealLog> {
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("skipped" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("skipped" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
   @override
@@ -2410,20 +2017,14 @@ class $MealLogsTable extends MealLogs with TableInfo<$MealLogsTable, MealLog> {
   String get actualTableName => $name;
   static const String $name = 'meal_logs';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<MealLog> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<MealLog> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('day')) {
-      context.handle(
-        _dayMeta,
-        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
-      );
+      context.handle(_dayMeta, day.isAcceptableOrUnknown(data['day']!, _dayMeta));
     } else if (isInserting) {
       context.missing(_dayMeta);
     }
@@ -2433,26 +2034,17 @@ class $MealLogsTable extends MealLogs with TableInfo<$MealLogsTable, MealLog> {
       context.missing(_atMeta);
     }
     if (data.containsKey('slot')) {
-      context.handle(
-        _slotMeta,
-        slot.isAcceptableOrUnknown(data['slot']!, _slotMeta),
-      );
+      context.handle(_slotMeta, slot.isAcceptableOrUnknown(data['slot']!, _slotMeta));
     } else if (isInserting) {
       context.missing(_slotMeta);
     }
     if (data.containsKey('meal')) {
-      context.handle(
-        _mealMeta,
-        meal.isAcceptableOrUnknown(data['meal']!, _mealMeta),
-      );
+      context.handle(_mealMeta, meal.isAcceptableOrUnknown(data['meal']!, _mealMeta));
     } else if (isInserting) {
       context.missing(_mealMeta);
     }
     if (data.containsKey('skipped')) {
-      context.handle(
-        _skippedMeta,
-        skipped.isAcceptableOrUnknown(data['skipped']!, _skippedMeta),
-      );
+      context.handle(_skippedMeta, skipped.isAcceptableOrUnknown(data['skipped']!, _skippedMeta));
     }
     return context;
   }
@@ -2463,30 +2055,12 @@ class $MealLogsTable extends MealLogs with TableInfo<$MealLogsTable, MealLog> {
   MealLog map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return MealLog(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      day: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}day'],
-      )!,
-      at: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}at'],
-      )!,
-      slot: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}slot'],
-      )!,
-      meal: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}meal'],
-      )!,
-      skipped: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}skipped'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      day: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}day'])!,
+      at: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}at'])!,
+      slot: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}slot'])!,
+      meal: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}meal'])!,
+      skipped: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}skipped'])!,
     );
   }
 
@@ -2534,10 +2108,7 @@ class MealLog extends DataClass implements Insertable<MealLog> {
     );
   }
 
-  factory MealLog.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory MealLog.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return MealLog(
       id: serializer.fromJson<int>(json['id']),
@@ -2561,14 +2132,7 @@ class MealLog extends DataClass implements Insertable<MealLog> {
     };
   }
 
-  MealLog copyWith({
-    int? id,
-    String? day,
-    DateTime? at,
-    String? slot,
-    String? meal,
-    bool? skipped,
-  }) => MealLog(
+  MealLog copyWith({int? id, String? day, DateTime? at, String? slot, String? meal, bool? skipped}) => MealLog(
     id: id ?? this.id,
     day: day ?? this.day,
     at: at ?? this.at,
@@ -2725,17 +2289,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $RoutinesTable routines = $RoutinesTable(this);
   late final $RoutineItemsTable routineItems = $RoutineItemsTable(this);
   late final $MealLogsTable mealLogs = $MealLogsTable(this);
-  late final Index loggedSetsDay = Index(
-    'logged_sets_day',
-    'CREATE INDEX logged_sets_day ON logged_sets (day)',
-  );
-  late final Index mealLogsDay = Index(
-    'meal_logs_day',
-    'CREATE INDEX meal_logs_day ON meal_logs (day)',
-  );
+  late final Index loggedSetsDay = Index('logged_sets_day', 'CREATE INDEX logged_sets_day ON logged_sets (day)');
+  late final Index mealLogsDay = Index('meal_logs_day', 'CREATE INDEX meal_logs_day ON meal_logs (day)');
   @override
-  Iterable<TableInfo<Table, Object?>> get allTables =>
-      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     loggedSets,
@@ -2752,10 +2309,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
     WritePropagation(
-      on: TableUpdateQuery.onTableName(
-        'routines',
-        limitUpdateKind: UpdateKind.delete,
-      ),
+      on: TableUpdateQuery.onTableName('routines', limitUpdateKind: UpdateKind.delete),
       result: [TableUpdate('routine_items', kind: UpdateKind.delete)],
     ),
   ]);
@@ -2788,8 +2342,7 @@ typedef $$LoggedSetsTableUpdateCompanionBuilder = LoggedSetsCompanion Function({
   Value<int?> session,
 });
 
-class $$LoggedSetsTableFilterComposer
-    extends Composer<_$AppDatabase, $LoggedSetsTable> {
+class $$LoggedSetsTableFilterComposer extends Composer<_$AppDatabase, $LoggedSetsTable> {
   $$LoggedSetsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -2797,64 +2350,35 @@ class $$LoggedSetsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get exercise => $composableBuilder(
-    column: $table.exercise,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get exercise =>
+      $composableBuilder(column: $table.exercise, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get day => $composableBuilder(
-    column: $table.day,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get day => $composableBuilder(column: $table.day, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get at => $composableBuilder(
-    column: $table.at,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get at => $composableBuilder(column: $table.at, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<double> get kg => $composableBuilder(
-    column: $table.kg,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<double> get kg => $composableBuilder(column: $table.kg, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get reps => $composableBuilder(
-    column: $table.reps,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get reps => $composableBuilder(column: $table.reps, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get seconds => $composableBuilder(
-    column: $table.seconds,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get seconds =>
+      $composableBuilder(column: $table.seconds, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get warmUp => $composableBuilder(
-    column: $table.warmUp,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get warmUp =>
+      $composableBuilder(column: $table.warmUp, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get note => $composableBuilder(
-    column: $table.note,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get note => $composableBuilder(column: $table.note, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get difficulty => $composableBuilder(
-    column: $table.difficulty,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get difficulty =>
+      $composableBuilder(column: $table.difficulty, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get session => $composableBuilder(
-    column: $table.session,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get session =>
+      $composableBuilder(column: $table.session, builder: (column) => ColumnFilters(column));
 }
 
-class $$LoggedSetsTableOrderingComposer
-    extends Composer<_$AppDatabase, $LoggedSetsTable> {
+class $$LoggedSetsTableOrderingComposer extends Composer<_$AppDatabase, $LoggedSetsTable> {
   $$LoggedSetsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -2862,64 +2386,39 @@ class $$LoggedSetsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get exercise => $composableBuilder(
-    column: $table.exercise,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get exercise =>
+      $composableBuilder(column: $table.exercise, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get day => $composableBuilder(
-    column: $table.day,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get at => $composableBuilder(
-    column: $table.at,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<double> get kg => $composableBuilder(
-    column: $table.kg,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<double> get kg => $composableBuilder(column: $table.kg, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get reps => $composableBuilder(
-    column: $table.reps,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get reps =>
+      $composableBuilder(column: $table.reps, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get seconds => $composableBuilder(
-    column: $table.seconds,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get seconds =>
+      $composableBuilder(column: $table.seconds, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get warmUp => $composableBuilder(
-    column: $table.warmUp,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get warmUp =>
+      $composableBuilder(column: $table.warmUp, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get note => $composableBuilder(
-    column: $table.note,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get difficulty => $composableBuilder(
-    column: $table.difficulty,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get difficulty =>
+      $composableBuilder(column: $table.difficulty, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get session => $composableBuilder(
-    column: $table.session,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get session =>
+      $composableBuilder(column: $table.session, builder: (column) => ColumnOrderings(column));
 }
 
-class $$LoggedSetsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $LoggedSetsTable> {
+class $$LoggedSetsTableAnnotationComposer extends Composer<_$AppDatabase, $LoggedSetsTable> {
   $$LoggedSetsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -2927,40 +2426,27 @@ class $$LoggedSetsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get exercise =>
-      $composableBuilder(column: $table.exercise, builder: (column) => column);
+  GeneratedColumn<String> get exercise => $composableBuilder(column: $table.exercise, builder: (column) => column);
 
-  GeneratedColumn<String> get day =>
-      $composableBuilder(column: $table.day, builder: (column) => column);
+  GeneratedColumn<String> get day => $composableBuilder(column: $table.day, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get at =>
-      $composableBuilder(column: $table.at, builder: (column) => column);
+  GeneratedColumn<DateTime> get at => $composableBuilder(column: $table.at, builder: (column) => column);
 
-  GeneratedColumn<double> get kg =>
-      $composableBuilder(column: $table.kg, builder: (column) => column);
+  GeneratedColumn<double> get kg => $composableBuilder(column: $table.kg, builder: (column) => column);
 
-  GeneratedColumn<int> get reps =>
-      $composableBuilder(column: $table.reps, builder: (column) => column);
+  GeneratedColumn<int> get reps => $composableBuilder(column: $table.reps, builder: (column) => column);
 
-  GeneratedColumn<int> get seconds =>
-      $composableBuilder(column: $table.seconds, builder: (column) => column);
+  GeneratedColumn<int> get seconds => $composableBuilder(column: $table.seconds, builder: (column) => column);
 
-  GeneratedColumn<bool> get warmUp =>
-      $composableBuilder(column: $table.warmUp, builder: (column) => column);
+  GeneratedColumn<bool> get warmUp => $composableBuilder(column: $table.warmUp, builder: (column) => column);
 
-  GeneratedColumn<String> get note =>
-      $composableBuilder(column: $table.note, builder: (column) => column);
+  GeneratedColumn<String> get note => $composableBuilder(column: $table.note, builder: (column) => column);
 
-  GeneratedColumn<String> get difficulty => $composableBuilder(
-    column: $table.difficulty,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get difficulty => $composableBuilder(column: $table.difficulty, builder: (column) => column);
 
-  GeneratedColumn<int> get session =>
-      $composableBuilder(column: $table.session, builder: (column) => column);
+  GeneratedColumn<int> get session => $composableBuilder(column: $table.session, builder: (column) => column);
 }
 
 class $$LoggedSetsTableTableManager
@@ -2974,10 +2460,7 @@ class $$LoggedSetsTableTableManager
           $$LoggedSetsTableAnnotationComposer,
           $$LoggedSetsTableCreateCompanionBuilder,
           $$LoggedSetsTableUpdateCompanionBuilder,
-          (
-            LoggedSet,
-            BaseReferences<_$AppDatabase, $LoggedSetsTable, LoggedSet>,
-          ),
+          (LoggedSet, BaseReferences<_$AppDatabase, $LoggedSetsTable, LoggedSet>),
           LoggedSet,
           PrefetchHooks Function()
         > {
@@ -2986,12 +2469,9 @@ class $$LoggedSetsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$LoggedSetsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$LoggedSetsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$LoggedSetsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$LoggedSetsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$LoggedSetsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$LoggedSetsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -3048,11 +2528,7 @@ class $$LoggedSetsTableTableManager
               .map(
                 (e) => (
                   e.readTable<$LoggedSetsTable, LoggedSet>(table),
-                  BaseReferences<_$AppDatabase, $LoggedSetsTable, LoggedSet>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  BaseReferences<_$AppDatabase, $LoggedSetsTable, LoggedSet>(db, table, e),
                 ),
               )
               .toList(),
@@ -3094,8 +2570,7 @@ typedef $$FoodDaysTableUpdateCompanionBuilder = FoodDaysCompanion Function({
   Value<int> rowid,
 });
 
-class $$FoodDaysTableFilterComposer
-    extends Composer<_$AppDatabase, $FoodDaysTable> {
+class $$FoodDaysTableFilterComposer extends Composer<_$AppDatabase, $FoodDaysTable> {
   $$FoodDaysTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3103,39 +2578,23 @@ class $$FoodDaysTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get day => $composableBuilder(
-    column: $table.day,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get day => $composableBuilder(column: $table.day, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get protein => $composableBuilder(
-    column: $table.protein,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get protein =>
+      $composableBuilder(column: $table.protein, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get vegFruit => $composableBuilder(
-    column: $table.vegFruit,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get vegFruit =>
+      $composableBuilder(column: $table.vegFruit, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get carbs => $composableBuilder(
-    column: $table.carbs,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get carbs => $composableBuilder(column: $table.carbs, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get water => $composableBuilder(
-    column: $table.water,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get water => $composableBuilder(column: $table.water, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get status => $composableBuilder(
-    column: $table.status,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnFilters(column));
 }
 
-class $$FoodDaysTableOrderingComposer
-    extends Composer<_$AppDatabase, $FoodDaysTable> {
+class $$FoodDaysTableOrderingComposer extends Composer<_$AppDatabase, $FoodDaysTable> {
   $$FoodDaysTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3143,39 +2602,26 @@ class $$FoodDaysTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get day => $composableBuilder(
-    column: $table.day,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get protein => $composableBuilder(
-    column: $table.protein,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get protein =>
+      $composableBuilder(column: $table.protein, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get vegFruit => $composableBuilder(
-    column: $table.vegFruit,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get vegFruit =>
+      $composableBuilder(column: $table.vegFruit, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get carbs => $composableBuilder(
-    column: $table.carbs,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get carbs =>
+      $composableBuilder(column: $table.carbs, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get water => $composableBuilder(
-    column: $table.water,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get water =>
+      $composableBuilder(column: $table.water, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get status => $composableBuilder(
-    column: $table.status,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnOrderings(column));
 }
 
-class $$FoodDaysTableAnnotationComposer
-    extends Composer<_$AppDatabase, $FoodDaysTable> {
+class $$FoodDaysTableAnnotationComposer extends Composer<_$AppDatabase, $FoodDaysTable> {
   $$FoodDaysTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3183,23 +2629,17 @@ class $$FoodDaysTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get day =>
-      $composableBuilder(column: $table.day, builder: (column) => column);
+  GeneratedColumn<String> get day => $composableBuilder(column: $table.day, builder: (column) => column);
 
-  GeneratedColumn<int> get protein =>
-      $composableBuilder(column: $table.protein, builder: (column) => column);
+  GeneratedColumn<int> get protein => $composableBuilder(column: $table.protein, builder: (column) => column);
 
-  GeneratedColumn<int> get vegFruit =>
-      $composableBuilder(column: $table.vegFruit, builder: (column) => column);
+  GeneratedColumn<int> get vegFruit => $composableBuilder(column: $table.vegFruit, builder: (column) => column);
 
-  GeneratedColumn<int> get carbs =>
-      $composableBuilder(column: $table.carbs, builder: (column) => column);
+  GeneratedColumn<int> get carbs => $composableBuilder(column: $table.carbs, builder: (column) => column);
 
-  GeneratedColumn<int> get water =>
-      $composableBuilder(column: $table.water, builder: (column) => column);
+  GeneratedColumn<int> get water => $composableBuilder(column: $table.water, builder: (column) => column);
 
-  GeneratedColumn<String> get status =>
-      $composableBuilder(column: $table.status, builder: (column) => column);
+  GeneratedColumn<String> get status => $composableBuilder(column: $table.status, builder: (column) => column);
 }
 
 class $$FoodDaysTableTableManager
@@ -3222,12 +2662,9 @@ class $$FoodDaysTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$FoodDaysTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$FoodDaysTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$FoodDaysTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$FoodDaysTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$FoodDaysTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$FoodDaysTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> day = const Value.absent(),
@@ -3268,11 +2705,7 @@ class $$FoodDaysTableTableManager
               .map(
                 (e) => (
                   e.readTable<$FoodDaysTable, FoodRow>(table),
-                  BaseReferences<_$AppDatabase, $FoodDaysTable, FoodRow>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  BaseReferences<_$AppDatabase, $FoodDaysTable, FoodRow>(db, table, e),
                 ),
               )
               .toList(),
@@ -3295,17 +2728,10 @@ typedef $$FoodDaysTableProcessedTableManager =
       FoodRow,
       PrefetchHooks Function()
     >;
-typedef $$RestDaysTableCreateCompanionBuilder = RestDaysCompanion Function({
-  required String day,
-  Value<int> rowid,
-});
-typedef $$RestDaysTableUpdateCompanionBuilder = RestDaysCompanion Function({
-  Value<String> day,
-  Value<int> rowid,
-});
+typedef $$RestDaysTableCreateCompanionBuilder = RestDaysCompanion Function({required String day, Value<int> rowid});
+typedef $$RestDaysTableUpdateCompanionBuilder = RestDaysCompanion Function({Value<String> day, Value<int> rowid});
 
-class $$RestDaysTableFilterComposer
-    extends Composer<_$AppDatabase, $RestDaysTable> {
+class $$RestDaysTableFilterComposer extends Composer<_$AppDatabase, $RestDaysTable> {
   $$RestDaysTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3313,14 +2739,10 @@ class $$RestDaysTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get day => $composableBuilder(
-    column: $table.day,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get day => $composableBuilder(column: $table.day, builder: (column) => ColumnFilters(column));
 }
 
-class $$RestDaysTableOrderingComposer
-    extends Composer<_$AppDatabase, $RestDaysTable> {
+class $$RestDaysTableOrderingComposer extends Composer<_$AppDatabase, $RestDaysTable> {
   $$RestDaysTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3328,14 +2750,11 @@ class $$RestDaysTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get day => $composableBuilder(
-    column: $table.day,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => ColumnOrderings(column));
 }
 
-class $$RestDaysTableAnnotationComposer
-    extends Composer<_$AppDatabase, $RestDaysTable> {
+class $$RestDaysTableAnnotationComposer extends Composer<_$AppDatabase, $RestDaysTable> {
   $$RestDaysTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3343,8 +2762,7 @@ class $$RestDaysTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get day =>
-      $composableBuilder(column: $table.day, builder: (column) => column);
+  GeneratedColumn<String> get day => $composableBuilder(column: $table.day, builder: (column) => column);
 }
 
 class $$RestDaysTableTableManager
@@ -3367,29 +2785,20 @@ class $$RestDaysTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$RestDaysTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$RestDaysTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$RestDaysTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$RestDaysTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$RestDaysTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$RestDaysTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback: ({
             Value<String> day = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) => RestDaysCompanion(day: day, rowid: rowid),
-          createCompanionCallback: ({
-            required String day,
-            Value<int> rowid = const Value.absent(),
-          }) => RestDaysCompanion.insert(day: day, rowid: rowid),
+          createCompanionCallback: ({required String day, Value<int> rowid = const Value.absent()}) =>
+              RestDaysCompanion.insert(day: day, rowid: rowid),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
                   e.readTable<$RestDaysTable, RestDay>(table),
-                  BaseReferences<_$AppDatabase, $RestDaysTable, RestDay>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  BaseReferences<_$AppDatabase, $RestDaysTable, RestDay>(db, table, e),
                 ),
               )
               .toList(),
@@ -3431,19 +2840,13 @@ class $$PrefsTableFilterComposer extends Composer<_$AppDatabase, $PrefsTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get key => $composableBuilder(
-    column: $table.key,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get key => $composableBuilder(column: $table.key, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get value => $composableBuilder(
-    column: $table.value,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => ColumnFilters(column));
 }
 
-class $$PrefsTableOrderingComposer
-    extends Composer<_$AppDatabase, $PrefsTable> {
+class $$PrefsTableOrderingComposer extends Composer<_$AppDatabase, $PrefsTable> {
   $$PrefsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3451,19 +2854,14 @@ class $$PrefsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get key => $composableBuilder(
-    column: $table.key,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get value => $composableBuilder(
-    column: $table.value,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => ColumnOrderings(column));
 }
 
-class $$PrefsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $PrefsTable> {
+class $$PrefsTableAnnotationComposer extends Composer<_$AppDatabase, $PrefsTable> {
   $$PrefsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3471,11 +2869,9 @@ class $$PrefsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get key =>
-      $composableBuilder(column: $table.key, builder: (column) => column);
+  GeneratedColumn<String> get key => $composableBuilder(column: $table.key, builder: (column) => column);
 
-  GeneratedColumn<String> get value =>
-      $composableBuilder(column: $table.value, builder: (column) => column);
+  GeneratedColumn<String> get value => $composableBuilder(column: $table.value, builder: (column) => column);
 }
 
 class $$PrefsTableTableManager
@@ -3498,12 +2894,9 @@ class $$PrefsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$PrefsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$PrefsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$PrefsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$PrefsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$PrefsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$PrefsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback: ({
             Value<String> key = const Value.absent(),
             Value<String> value = const Value.absent(),
@@ -3518,11 +2911,7 @@ class $$PrefsTableTableManager
               .map(
                 (e) => (
                   e.readTable<$PrefsTable, Pref>(table),
-                  BaseReferences<_$AppDatabase, $PrefsTable, Pref>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  BaseReferences<_$AppDatabase, $PrefsTable, Pref>(db, table, e),
                 ),
               )
               .toList(),
@@ -3566,8 +2955,7 @@ typedef $$SessionsTableUpdateCompanionBuilder = SessionsCompanion Function({
   Value<String?> focus,
 });
 
-class $$SessionsTableFilterComposer
-    extends Composer<_$AppDatabase, $SessionsTable> {
+class $$SessionsTableFilterComposer extends Composer<_$AppDatabase, $SessionsTable> {
   $$SessionsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3575,49 +2963,28 @@ class $$SessionsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get day => $composableBuilder(
-    column: $table.day,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get day => $composableBuilder(column: $table.day, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get startedAt => $composableBuilder(
-    column: $table.startedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get finishedAt => $composableBuilder(
-    column: $table.finishedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get finishedAt =>
+      $composableBuilder(column: $table.finishedAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get feel => $composableBuilder(
-    column: $table.feel,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get feel => $composableBuilder(column: $table.feel, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get xp => $composableBuilder(
-    column: $table.xp,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get xp => $composableBuilder(column: $table.xp, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get title => $composableBuilder(
-    column: $table.title,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get focus => $composableBuilder(
-    column: $table.focus,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get focus =>
+      $composableBuilder(column: $table.focus, builder: (column) => ColumnFilters(column));
 }
 
-class $$SessionsTableOrderingComposer
-    extends Composer<_$AppDatabase, $SessionsTable> {
+class $$SessionsTableOrderingComposer extends Composer<_$AppDatabase, $SessionsTable> {
   $$SessionsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3625,49 +2992,30 @@ class $$SessionsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get day => $composableBuilder(
-    column: $table.day,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get startedAt => $composableBuilder(
-    column: $table.startedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get finishedAt => $composableBuilder(
-    column: $table.finishedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get finishedAt =>
+      $composableBuilder(column: $table.finishedAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get feel => $composableBuilder(
-    column: $table.feel,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get feel =>
+      $composableBuilder(column: $table.feel, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get xp => $composableBuilder(
-    column: $table.xp,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get xp => $composableBuilder(column: $table.xp, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get title => $composableBuilder(
-    column: $table.title,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get focus => $composableBuilder(
-    column: $table.focus,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get focus =>
+      $composableBuilder(column: $table.focus, builder: (column) => ColumnOrderings(column));
 }
 
-class $$SessionsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $SessionsTable> {
+class $$SessionsTableAnnotationComposer extends Composer<_$AppDatabase, $SessionsTable> {
   $$SessionsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3675,31 +3023,22 @@ class $$SessionsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get day =>
-      $composableBuilder(column: $table.day, builder: (column) => column);
+  GeneratedColumn<String> get day => $composableBuilder(column: $table.day, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get startedAt =>
-      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get startedAt => $composableBuilder(column: $table.startedAt, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get finishedAt => $composableBuilder(
-    column: $table.finishedAt,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get finishedAt =>
+      $composableBuilder(column: $table.finishedAt, builder: (column) => column);
 
-  GeneratedColumn<String> get feel =>
-      $composableBuilder(column: $table.feel, builder: (column) => column);
+  GeneratedColumn<String> get feel => $composableBuilder(column: $table.feel, builder: (column) => column);
 
-  GeneratedColumn<int> get xp =>
-      $composableBuilder(column: $table.xp, builder: (column) => column);
+  GeneratedColumn<int> get xp => $composableBuilder(column: $table.xp, builder: (column) => column);
 
-  GeneratedColumn<String> get title =>
-      $composableBuilder(column: $table.title, builder: (column) => column);
+  GeneratedColumn<String> get title => $composableBuilder(column: $table.title, builder: (column) => column);
 
-  GeneratedColumn<String> get focus =>
-      $composableBuilder(column: $table.focus, builder: (column) => column);
+  GeneratedColumn<String> get focus => $composableBuilder(column: $table.focus, builder: (column) => column);
 }
 
 class $$SessionsTableTableManager
@@ -3722,12 +3061,9 @@ class $$SessionsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$SessionsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$SessionsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$SessionsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$SessionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$SessionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$SessionsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -3772,11 +3108,7 @@ class $$SessionsTableTableManager
               .map(
                 (e) => (
                   e.readTable<$SessionsTable, Session>(table),
-                  BaseReferences<_$AppDatabase, $SessionsTable, Session>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  BaseReferences<_$AppDatabase, $SessionsTable, Session>(db, table, e),
                 ),
               )
               .toList(),
@@ -3799,24 +3131,14 @@ typedef $$SessionsTableProcessedTableManager =
       Session,
       PrefetchHooks Function()
     >;
-typedef $$RoutinesTableCreateCompanionBuilder = RoutinesCompanion Function({
-  Value<int> id,
-  required String name,
-});
-typedef $$RoutinesTableUpdateCompanionBuilder = RoutinesCompanion Function({
-  Value<int> id,
-  Value<String> name,
-});
+typedef $$RoutinesTableCreateCompanionBuilder = RoutinesCompanion Function({Value<int> id, required String name});
+typedef $$RoutinesTableUpdateCompanionBuilder = RoutinesCompanion Function({Value<int> id, Value<String> name});
 
-final class $$RoutinesTableReferences
-    extends BaseReferences<_$AppDatabase, $RoutinesTable, Routine> {
+final class $$RoutinesTableReferences extends BaseReferences<_$AppDatabase, $RoutinesTable, Routine> {
   $$RoutinesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$RoutineItemsTable, List<RoutineItem>>
-  _routineItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
-    db.routineItems,
-    aliasName: 'routines__id__routine_items__routine',
-  );
+  static MultiTypedResultKey<$RoutineItemsTable, List<RoutineItem>> _routineItemsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.routineItems, aliasName: 'routines__id__routine_items__routine');
 
   $$RoutineItemsTableProcessedTableManager get routineItemsRefs {
     final manager = $$RoutineItemsTableTableManager(
@@ -3825,14 +3147,11 @@ final class $$RoutinesTableReferences
     ).filter((f) => f.routine.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_routineItemsRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 }
 
-class $$RoutinesTableFilterComposer
-    extends Composer<_$AppDatabase, $RoutinesTable> {
+class $$RoutinesTableFilterComposer extends Composer<_$AppDatabase, $RoutinesTable> {
   $$RoutinesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -3840,44 +3159,30 @@ class $$RoutinesTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
 
-  Expression<bool> routineItemsRefs(
-    Expression<bool> Function($$RoutineItemsTableFilterComposer f) f,
-  ) {
+  Expression<bool> routineItemsRefs(Expression<bool> Function($$RoutineItemsTableFilterComposer f) f) {
     final $$RoutineItemsTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.routineItems,
       getReferencedColumn: (t) => t.routine,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$RoutineItemsTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RoutineItemsTableFilterComposer(
             $db: $db,
             $table: $db.routineItems,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 }
 
-class $$RoutinesTableOrderingComposer
-    extends Composer<_$AppDatabase, $RoutinesTable> {
+class $$RoutinesTableOrderingComposer extends Composer<_$AppDatabase, $RoutinesTable> {
   $$RoutinesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -3885,19 +3190,13 @@ class $$RoutinesTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
 }
 
-class $$RoutinesTableAnnotationComposer
-    extends Composer<_$AppDatabase, $RoutinesTable> {
+class $$RoutinesTableAnnotationComposer extends Composer<_$AppDatabase, $RoutinesTable> {
   $$RoutinesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -3905,32 +3204,23 @@ class $$RoutinesTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
 
-  Expression<T> routineItemsRefs<T extends Object>(
-    Expression<T> Function($$RoutineItemsTableAnnotationComposer a) f,
-  ) {
+  Expression<T> routineItemsRefs<T extends Object>(Expression<T> Function($$RoutineItemsTableAnnotationComposer a) f) {
     final $$RoutineItemsTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.routineItems,
       getReferencedColumn: (t) => t.routine,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$RoutineItemsTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RoutineItemsTableAnnotationComposer(
             $db: $db,
             $table: $db.routineItems,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -3957,27 +3247,17 @@ class $$RoutinesTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$RoutinesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$RoutinesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$RoutinesTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$RoutinesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$RoutinesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$RoutinesTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback: ({
             Value<int> id = const Value.absent(),
             Value<String> name = const Value.absent(),
           }) => RoutinesCompanion(id: id, name: name),
-          createCompanionCallback: ({
-            Value<int> id = const Value.absent(),
-            required String name,
-          }) => RoutinesCompanion.insert(id: id, name: name),
+          createCompanionCallback: ({Value<int> id = const Value.absent(), required String name}) =>
+              RoutinesCompanion.insert(id: id, name: name),
           withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$RoutinesTable, Routine>(table),
-                  $$RoutinesTableReferences(db, table, e),
-                ),
-              )
+              .map((e) => (e.readTable<$RoutinesTable, Routine>(table), $$RoutinesTableReferences(db, table, e)))
               .toList(),
           prefetchHooksCallback: ({routineItemsRefs = false}) {
             return PrefetchHooks(
@@ -3987,20 +3267,10 @@ class $$RoutinesTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (routineItemsRefs)
-                    await $_getPrefetchedDataByColumns<
-                      Routine,
-                      $RoutinesTable,
-                      RoutineItem,
-                      $RoutineItemsTable
-                    >(
+                    await $_getPrefetchedDataByColumns<Routine, $RoutinesTable, RoutineItem, $RoutineItemsTable>(
                       currentTable: table,
-                      referencedTable: $$RoutinesTableReferences
-                          ._routineItemsRefsTable(db),
-                      managerFromTypedResult: (p0) => $$RoutinesTableReferences(
-                        db,
-                        table,
-                        p0,
-                      ).routineItemsRefs,
+                      referencedTable: $$RoutinesTableReferences._routineItemsRefsTable(db),
+                      managerFromTypedResult: (p0) => $$RoutinesTableReferences(db, table, p0).routineItemsRefs,
                       currentColumn: 'id',
                       referencedColumn: 'routine',
                       typedResults: items,
@@ -4027,23 +3297,20 @@ typedef $$RoutinesTableProcessedTableManager =
       Routine,
       PrefetchHooks Function({bool routineItemsRefs})
     >;
-typedef $$RoutineItemsTableCreateCompanionBuilder =
-    RoutineItemsCompanion Function({
-      required int routine,
-      required int position,
-      required String exercise,
-      Value<int> rowid,
-    });
-typedef $$RoutineItemsTableUpdateCompanionBuilder =
-    RoutineItemsCompanion Function({
-      Value<int> routine,
-      Value<int> position,
-      Value<String> exercise,
-      Value<int> rowid,
-    });
+typedef $$RoutineItemsTableCreateCompanionBuilder = RoutineItemsCompanion Function({
+  required int routine,
+  required int position,
+  required String exercise,
+  Value<int> rowid,
+});
+typedef $$RoutineItemsTableUpdateCompanionBuilder = RoutineItemsCompanion Function({
+  Value<int> routine,
+  Value<int> position,
+  Value<String> exercise,
+  Value<int> rowid,
+});
 
-final class $$RoutineItemsTableReferences
-    extends BaseReferences<_$AppDatabase, $RoutineItemsTable, RoutineItem> {
+final class $$RoutineItemsTableReferences extends BaseReferences<_$AppDatabase, $RoutineItemsTable, RoutineItem> {
   $$RoutineItemsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $RoutinesTable _routineTable(_$AppDatabase db) =>
@@ -4052,20 +3319,14 @@ final class $$RoutineItemsTableReferences
   $$RoutinesTableProcessedTableManager get routine {
     final $_column = $_itemColumn<int>('routine')!;
 
-    final manager = $$RoutinesTableTableManager(
-      $_db,
-      $_db.routines,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$RoutinesTableTableManager($_db, $_db.routines).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_routineTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 }
 
-class $$RoutineItemsTableFilterComposer
-    extends Composer<_$AppDatabase, $RoutineItemsTable> {
+class $$RoutineItemsTableFilterComposer extends Composer<_$AppDatabase, $RoutineItemsTable> {
   $$RoutineItemsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -4073,15 +3334,11 @@ class $$RoutineItemsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get position => $composableBuilder(
-    column: $table.position,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get exercise => $composableBuilder(
-    column: $table.exercise,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get exercise =>
+      $composableBuilder(column: $table.exercise, builder: (column) => ColumnFilters(column));
 
   $$RoutinesTableFilterComposer get routine {
     final $$RoutinesTableFilterComposer composer = $composerBuilder(
@@ -4089,26 +3346,20 @@ class $$RoutineItemsTableFilterComposer
       getCurrentColumn: (t) => t.routine,
       referencedTable: $db.routines,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$RoutinesTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RoutinesTableFilterComposer(
             $db: $db,
             $table: $db.routines,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$RoutineItemsTableOrderingComposer
-    extends Composer<_$AppDatabase, $RoutineItemsTable> {
+class $$RoutineItemsTableOrderingComposer extends Composer<_$AppDatabase, $RoutineItemsTable> {
   $$RoutineItemsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -4116,15 +3367,11 @@ class $$RoutineItemsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get position => $composableBuilder(
-    column: $table.position,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get exercise => $composableBuilder(
-    column: $table.exercise,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get exercise =>
+      $composableBuilder(column: $table.exercise, builder: (column) => ColumnOrderings(column));
 
   $$RoutinesTableOrderingComposer get routine {
     final $$RoutinesTableOrderingComposer composer = $composerBuilder(
@@ -4132,26 +3379,20 @@ class $$RoutineItemsTableOrderingComposer
       getCurrentColumn: (t) => t.routine,
       referencedTable: $db.routines,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$RoutinesTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RoutinesTableOrderingComposer(
             $db: $db,
             $table: $db.routines,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$RoutineItemsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $RoutineItemsTable> {
+class $$RoutineItemsTableAnnotationComposer extends Composer<_$AppDatabase, $RoutineItemsTable> {
   $$RoutineItemsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -4159,11 +3400,9 @@ class $$RoutineItemsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get position =>
-      $composableBuilder(column: $table.position, builder: (column) => column);
+  GeneratedColumn<int> get position => $composableBuilder(column: $table.position, builder: (column) => column);
 
-  GeneratedColumn<String> get exercise =>
-      $composableBuilder(column: $table.exercise, builder: (column) => column);
+  GeneratedColumn<String> get exercise => $composableBuilder(column: $table.exercise, builder: (column) => column);
 
   $$RoutinesTableAnnotationComposer get routine {
     final $$RoutinesTableAnnotationComposer composer = $composerBuilder(
@@ -4171,18 +3410,13 @@ class $$RoutineItemsTableAnnotationComposer
       getCurrentColumn: (t) => t.routine,
       referencedTable: $db.routines,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$RoutinesTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RoutinesTableAnnotationComposer(
             $db: $db,
             $table: $db.routines,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -4209,42 +3443,25 @@ class $$RoutineItemsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$RoutineItemsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$RoutineItemsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$RoutineItemsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<int> routine = const Value.absent(),
-                Value<int> position = const Value.absent(),
-                Value<String> exercise = const Value.absent(),
-                Value<int> rowid = const Value.absent(),
-              }) => RoutineItemsCompanion(
-                routine: routine,
-                position: position,
-                exercise: exercise,
-                rowid: rowid,
-              ),
-          createCompanionCallback:
-              ({
-                required int routine,
-                required int position,
-                required String exercise,
-                Value<int> rowid = const Value.absent(),
-              }) => RoutineItemsCompanion.insert(
-                routine: routine,
-                position: position,
-                exercise: exercise,
-                rowid: rowid,
-              ),
+          createFilteringComposer: () => $$RoutineItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$RoutineItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$RoutineItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> routine = const Value.absent(),
+            Value<int> position = const Value.absent(),
+            Value<String> exercise = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => RoutineItemsCompanion(routine: routine, position: position, exercise: exercise, rowid: rowid),
+          createCompanionCallback: ({
+            required int routine,
+            required int position,
+            required String exercise,
+            Value<int> rowid = const Value.absent(),
+          }) => RoutineItemsCompanion.insert(routine: routine, position: position, exercise: exercise, rowid: rowid),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) => (
-                  e.readTable<$RoutineItemsTable, RoutineItem>(table),
-                  $$RoutineItemsTableReferences(db, table, e),
-                ),
+                (e) =>
+                    (e.readTable<$RoutineItemsTable, RoutineItem>(table), $$RoutineItemsTableReferences(db, table, e)),
               )
               .toList(),
           prefetchHooksCallback: ({routine = false}) {
@@ -4271,11 +3488,8 @@ class $$RoutineItemsTableTableManager
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.routine,
-                        referencedTable: $$RoutineItemsTableReferences
-                            ._routineTable(db),
-                        referencedColumn: $$RoutineItemsTableReferences
-                            ._routineTable(db)
-                            .id,
+                        referencedTable: $$RoutineItemsTableReferences._routineTable(db),
+                        referencedColumn: $$RoutineItemsTableReferences._routineTable(db).id,
                       ) as T;
                     }
 
@@ -4321,8 +3535,7 @@ typedef $$MealLogsTableUpdateCompanionBuilder = MealLogsCompanion Function({
   Value<bool> skipped,
 });
 
-class $$MealLogsTableFilterComposer
-    extends Composer<_$AppDatabase, $MealLogsTable> {
+class $$MealLogsTableFilterComposer extends Composer<_$AppDatabase, $MealLogsTable> {
   $$MealLogsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -4330,39 +3543,21 @@ class $$MealLogsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get day => $composableBuilder(
-    column: $table.day,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get day => $composableBuilder(column: $table.day, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get at => $composableBuilder(
-    column: $table.at,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get at => $composableBuilder(column: $table.at, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get slot => $composableBuilder(
-    column: $table.slot,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get slot => $composableBuilder(column: $table.slot, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get meal => $composableBuilder(
-    column: $table.meal,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get meal => $composableBuilder(column: $table.meal, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get skipped => $composableBuilder(
-    column: $table.skipped,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get skipped =>
+      $composableBuilder(column: $table.skipped, builder: (column) => ColumnFilters(column));
 }
 
-class $$MealLogsTableOrderingComposer
-    extends Composer<_$AppDatabase, $MealLogsTable> {
+class $$MealLogsTableOrderingComposer extends Composer<_$AppDatabase, $MealLogsTable> {
   $$MealLogsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -4370,39 +3565,25 @@ class $$MealLogsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get day => $composableBuilder(
-    column: $table.day,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get at => $composableBuilder(
-    column: $table.at,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get slot => $composableBuilder(
-    column: $table.slot,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get slot =>
+      $composableBuilder(column: $table.slot, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get meal => $composableBuilder(
-    column: $table.meal,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get meal =>
+      $composableBuilder(column: $table.meal, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get skipped => $composableBuilder(
-    column: $table.skipped,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get skipped =>
+      $composableBuilder(column: $table.skipped, builder: (column) => ColumnOrderings(column));
 }
 
-class $$MealLogsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $MealLogsTable> {
+class $$MealLogsTableAnnotationComposer extends Composer<_$AppDatabase, $MealLogsTable> {
   $$MealLogsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -4410,23 +3591,17 @@ class $$MealLogsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get day =>
-      $composableBuilder(column: $table.day, builder: (column) => column);
+  GeneratedColumn<String> get day => $composableBuilder(column: $table.day, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get at =>
-      $composableBuilder(column: $table.at, builder: (column) => column);
+  GeneratedColumn<DateTime> get at => $composableBuilder(column: $table.at, builder: (column) => column);
 
-  GeneratedColumn<String> get slot =>
-      $composableBuilder(column: $table.slot, builder: (column) => column);
+  GeneratedColumn<String> get slot => $composableBuilder(column: $table.slot, builder: (column) => column);
 
-  GeneratedColumn<String> get meal =>
-      $composableBuilder(column: $table.meal, builder: (column) => column);
+  GeneratedColumn<String> get meal => $composableBuilder(column: $table.meal, builder: (column) => column);
 
-  GeneratedColumn<bool> get skipped =>
-      $composableBuilder(column: $table.skipped, builder: (column) => column);
+  GeneratedColumn<bool> get skipped => $composableBuilder(column: $table.skipped, builder: (column) => column);
 }
 
 class $$MealLogsTableTableManager
@@ -4449,53 +3624,30 @@ class $$MealLogsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$MealLogsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$MealLogsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$MealLogsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                Value<String> day = const Value.absent(),
-                Value<DateTime> at = const Value.absent(),
-                Value<String> slot = const Value.absent(),
-                Value<String> meal = const Value.absent(),
-                Value<bool> skipped = const Value.absent(),
-              }) => MealLogsCompanion(
-                id: id,
-                day: day,
-                at: at,
-                slot: slot,
-                meal: meal,
-                skipped: skipped,
-              ),
-          createCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                required String day,
-                required DateTime at,
-                required String slot,
-                required String meal,
-                Value<bool> skipped = const Value.absent(),
-              }) => MealLogsCompanion.insert(
-                id: id,
-                day: day,
-                at: at,
-                slot: slot,
-                meal: meal,
-                skipped: skipped,
-              ),
+          createFilteringComposer: () => $$MealLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$MealLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$MealLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> day = const Value.absent(),
+            Value<DateTime> at = const Value.absent(),
+            Value<String> slot = const Value.absent(),
+            Value<String> meal = const Value.absent(),
+            Value<bool> skipped = const Value.absent(),
+          }) => MealLogsCompanion(id: id, day: day, at: at, slot: slot, meal: meal, skipped: skipped),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String day,
+            required DateTime at,
+            required String slot,
+            required String meal,
+            Value<bool> skipped = const Value.absent(),
+          }) => MealLogsCompanion.insert(id: id, day: day, at: at, slot: slot, meal: meal, skipped: skipped),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
                   e.readTable<$MealLogsTable, MealLog>(table),
-                  BaseReferences<_$AppDatabase, $MealLogsTable, MealLog>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  BaseReferences<_$AppDatabase, $MealLogsTable, MealLog>(db, table, e),
                 ),
               )
               .toList(),
@@ -4522,20 +3674,12 @@ typedef $$MealLogsTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
-  $$LoggedSetsTableTableManager get loggedSets =>
-      $$LoggedSetsTableTableManager(_db, _db.loggedSets);
-  $$FoodDaysTableTableManager get foodDays =>
-      $$FoodDaysTableTableManager(_db, _db.foodDays);
-  $$RestDaysTableTableManager get restDays =>
-      $$RestDaysTableTableManager(_db, _db.restDays);
-  $$PrefsTableTableManager get prefs =>
-      $$PrefsTableTableManager(_db, _db.prefs);
-  $$SessionsTableTableManager get sessions =>
-      $$SessionsTableTableManager(_db, _db.sessions);
-  $$RoutinesTableTableManager get routines =>
-      $$RoutinesTableTableManager(_db, _db.routines);
-  $$RoutineItemsTableTableManager get routineItems =>
-      $$RoutineItemsTableTableManager(_db, _db.routineItems);
-  $$MealLogsTableTableManager get mealLogs =>
-      $$MealLogsTableTableManager(_db, _db.mealLogs);
+  $$LoggedSetsTableTableManager get loggedSets => $$LoggedSetsTableTableManager(_db, _db.loggedSets);
+  $$FoodDaysTableTableManager get foodDays => $$FoodDaysTableTableManager(_db, _db.foodDays);
+  $$RestDaysTableTableManager get restDays => $$RestDaysTableTableManager(_db, _db.restDays);
+  $$PrefsTableTableManager get prefs => $$PrefsTableTableManager(_db, _db.prefs);
+  $$SessionsTableTableManager get sessions => $$SessionsTableTableManager(_db, _db.sessions);
+  $$RoutinesTableTableManager get routines => $$RoutinesTableTableManager(_db, _db.routines);
+  $$RoutineItemsTableTableManager get routineItems => $$RoutineItemsTableTableManager(_db, _db.routineItems);
+  $$MealLogsTableTableManager get mealLogs => $$MealLogsTableTableManager(_db, _db.mealLogs);
 }

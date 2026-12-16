@@ -47,7 +47,10 @@ class PlannerInput {
   /// Lengths of finished workouts in minutes, oldest first. Optional: rule b falls back to set times.
   final List<int> sessionMinutes;
 
-  List<LoggedSet> get workingSets => [for (final s in sets) if (!s.warmUp) s];
+  List<LoggedSet> get workingSets => [
+    for (final s in sets)
+      if (!s.warmUp) s,
+  ];
 }
 
 DateTime dateOnly(DateTime t) => DateTime(t.year, t.month, t.day);
@@ -56,8 +59,7 @@ DateTime dateOnly(DateTime t) => DateTime(t.year, t.month, t.day);
 DateTime weekStartOf(DateTime t) => DateTime(t.year, t.month, t.day - (t.weekday - 1));
 
 /// The recovery gap, clamped to 24 to 96 hours.
-Duration clampGap(Duration gap) =>
-    Duration(hours: gap.inHours.clamp(minRecoveryHours, maxRecoveryHours));
+Duration clampGap(Duration gap) => Duration(hours: gap.inHours.clamp(minRecoveryHours, maxRecoveryHours));
 
 /// The weekly hard-set target of a group: the override (4 to 30), else the default for the
 /// experience, less 2 (minimum 6) for general fitness.
@@ -68,7 +70,9 @@ int targetFor(PlannerInput input, MuscleGroup7 g) {
   return input.goal == Goal.general ? (base - generalTargetCut).clamp(generalTargetFloor, maxTarget) : base;
 }
 
-Map<MuscleGroup7, int> weeklyTargets(PlannerInput input) => {for (final g in MuscleGroup7.values) g: targetFor(input, g)};
+Map<MuscleGroup7, int> weeklyTargets(PlannerInput input) => {
+  for (final g in MuscleGroup7.values) g: targetFor(input, g),
+};
 
 /// How much one set of [e] counts for [g]: 1 main, 0.5 helping (the weighting of muscle_stats.dart).
 double setWeight(Exercise e, MuscleGroup7 g) {

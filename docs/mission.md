@@ -1,4 +1,4 @@
-# Akhada: mission and vision (working name; 2026-12-16)
+# Ananta: mission and vision (working name; 2026-12-16)
 
 ## 1. Mission
 Help a person who lifts decide what to train today, train it with few taps, and see real progress, calmly and offline.

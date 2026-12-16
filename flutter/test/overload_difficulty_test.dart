@@ -7,17 +7,23 @@ import 'package:akhada/domain/training.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 var _id = 0;
-SetRecord set({double kg = 40, int reps = 8, Difficulty? d, Exercise e = Exercise.bench, String day = '2026-12-01', bool warm = false}) =>
-    SetRecord(
-      warmUp: warm,
-      id: ++_id,
-      exercise: e,
-      day: day,
-      at: DateTime.parse(day).add(Duration(seconds: _id)),
-      kg: kg,
-      reps: reps,
-      difficulty: d,
-    );
+SetRecord set({
+  double kg = 40,
+  int reps = 8,
+  Difficulty? d,
+  Exercise e = Exercise.bench,
+  String day = '2026-12-01',
+  bool warm = false,
+}) => SetRecord(
+  warmUp: warm,
+  id: ++_id,
+  exercise: e,
+  day: day,
+  at: DateTime.parse(day).add(Duration(seconds: _id)),
+  kg: kg,
+  reps: reps,
+  difficulty: d,
+);
 
 void main() {
   const range = (8, 12);
@@ -50,7 +56,11 @@ void main() {
   });
 
   test('warm-ups are ignored, even rated Easy at a light weight', () {
-    final t = next([set(kg: 20, reps: 12, d: Difficulty.easy, warm: true), set(kg: 40, reps: 10), set(kg: 40, reps: 10)])!;
+    final t = next([
+      set(kg: 20, reps: 12, d: Difficulty.easy, warm: true),
+      set(kg: 40, reps: 10),
+      set(kg: 40, reps: 10),
+    ])!;
     expect((t.kg, t.raised), (40, false));
     expect(next([set(kg: 20, reps: 12, d: Difficulty.easy, warm: true)]), isNull);
   });
@@ -73,7 +83,10 @@ void main() {
   test('unrated sets behave exactly as before', () {
     final random = Random(1);
     for (var i = 0; i < 100; i++) {
-      final last = [for (var j = 0; j < 1 + random.nextInt(4); j++) set(kg: 20.0 + 5 * random.nextInt(3), reps: 5 + random.nextInt(9))];
+      final last = [
+        for (var j = 0; j < 1 + random.nextInt(4); j++)
+          set(kg: 20.0 + 5 * random.nextInt(3), reps: 5 + random.nextInt(9)),
+      ];
       final a = nextTarget(last, Exercise.bench, range: range)!, b = next(last)!;
       expect((b.kg, b.reps, b.raised), (a.kg, a.reps, a.raised));
     }
@@ -81,9 +94,17 @@ void main() {
 
   test('timed exercises are unchanged', () {
     final last = [
-      SetRecord(id: ++_id, exercise: Exercise.plank, day: '2026-12-01', at: DateTime(2026, 12), seconds: 40, difficulty: Difficulty.failed),
+      SetRecord(
+        id: ++_id,
+        exercise: Exercise.plank,
+        day: '2026-12-01',
+        at: DateTime(2026, 12),
+        seconds: 40,
+        difficulty: Difficulty.failed,
+      ),
     ];
-    final a = nextTarget(last, Exercise.plank, range: (30, 60))!, b = nextTargetFor(last, Exercise.plank, range: (30, 60))!;
+    final a = nextTarget(last, Exercise.plank, range: (30, 60))!,
+        b = nextTargetFor(last, Exercise.plank, range: (30, 60))!;
     expect((b.seconds, b.kg), (a.seconds, a.kg));
   });
 

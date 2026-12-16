@@ -63,7 +63,7 @@ class ProgressScreen extends StatelessWidget {
             ),
           if (data.showXp)
             LinkRow(
-              title: 'Your akhada',
+              title: 'Your ground',
               detail: '${data.rank.label} · level ${data.level}',
               onTap: () => Navigator.of(context).pushNamed('/akhada'),
             ),

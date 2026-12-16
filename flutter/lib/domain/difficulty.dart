@@ -5,7 +5,7 @@ enum Difficulty {
   easy('Easy'),
   good('Good'),
   hard('Hard'),
-  failed('Failed');
+  failed('Too heavy');
 
   const Difficulty(this.label);
   final String label;

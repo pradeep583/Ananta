@@ -1,4 +1,4 @@
-# Akhada decisions
+# Ananta decisions
 
 Set by the owner on 2026-12-15 (R1 brief). A decided item is **not reopened or asked again**. Changing one
 needs the owner to say so. Source of each row: the owner's R1 brief, section 2. IDs match
@@ -58,3 +58,12 @@ noting its size and licence. Do not touch git unless the owner says to.
 | D9 (amended) | Every "Needs coach review" label is removed from the app UI and replaced by a sourced suggestion ("Why this?"). Where no source can be verified, the text says "General guidance", never an invented citation. |
 
 | D3 (v21 note, owner) | The bar / XP fill takes 400 ms (the one micro motion above 300 ms). Page push 380/240 slide+fade with NO drift or dim of the page below; sheet 260 ms rise; tab crossfade 160 ms; list stagger 40 ms. |
+
+## D21 (2026-12-16): name, planner-led Today, three small changes
+- **Name:** the app is called **Ananta** (owner's choice, "for now"). Only visible text changed (launcher label, intro wordmark, Setup, About). The package id `app.akhada.akhada`, the database file `akhada.sqlite` and Dart class names keep "akhada" on purpose: renaming them would stop updates installing over the old app and would hide saved data. The page "Your akhada" is now "Your ground".
+- **Today follows the planner (finding F2):** unless the user picks a routine day or muscles by hand, Today offers the week planner's next day, with the planner's minutes and reason. The routine rotation (`planFor`) is the fallback and the manual path. When the planned day is not today the hero says "Next planned · Thu".
+- **"Back to my heavy weight" (F4):** after a lighter week the aim follows the last session. If a heavier working weight was lifted in the last 8 weeks (not a warm-up, not a Too heavy set), Session offers one tap, "Back to 30 kg". A suggestion only; nothing is forced.
+- **Rating name (F6):** the fourth rating is now **Too heavy** (was "Failed"). The meaning is unchanged (D5: it earns normal XP). Internal enum name stays `failed`.
+- **Abandoned workouts (F5):** sets earn their 10 XP at once; only the 100 session bonus needs a finished workout. XP still never decreases.
+- **Add an exercise** is one row on the Change day sheet.
+- **Held:** customisation (weekly targets per muscle, training days, kg/lb, reminders, rest default) waits until the overall build is complete; Core strength index and a gentler first day after 14+ days away are deferred.

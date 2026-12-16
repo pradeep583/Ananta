@@ -39,9 +39,10 @@ void main() {
     expect([0, 5, 6, 17, 18, 60, 270].map(exerciseLevel), [1, 1, 2, 2, 3, 5, 10]);
   });
 
-  test('a session earns 100, 10 a set up to 20, and nothing until finished', () {
+  test('sets earn 10 each up to 20 even if the workout is left; finishing adds the 100', () {
     final all = sets('2026-12-14', 25);
-    expect(totalXp(run(all, goal: 7)), 0);
+    // v24: an abandoned workout still pays its sets (200), only the session bonus waits for the finish.
+    expect(totalXp(run(all, goal: 7)), 200);
     final got = run(all, finished: {'2026-12-14'}, goal: 7);
     expect(totalXp(got), 300);
     expect(got['ex:bench:2026-12-14'], 6, reason: 'at most six a day count towards practice');

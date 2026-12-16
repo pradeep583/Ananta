@@ -3,7 +3,13 @@ import 'package:akhada/domain/muscle_groups.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  const frontGroups = [MuscleGroup7.chest, MuscleGroup7.shoulders, MuscleGroup7.biceps, MuscleGroup7.core, MuscleGroup7.legs];
+  const frontGroups = [
+    MuscleGroup7.chest,
+    MuscleGroup7.shoulders,
+    MuscleGroup7.biceps,
+    MuscleGroup7.core,
+    MuscleGroup7.legs,
+  ];
   const backGroups = [MuscleGroup7.back, MuscleGroup7.shoulders, MuscleGroup7.triceps, MuscleGroup7.legs];
 
   test('every group has regions in the views where it appears', () {

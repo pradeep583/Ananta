@@ -8,6 +8,7 @@ import '../data/app_data.dart';
 import '../design/design.dart';
 import '../domain/difficulty.dart';
 import '../domain/exercises.dart';
+import '../domain/game.dart' show levelFor, setXp;
 import '../domain/log_rules.dart';
 import '../domain/muscle_groups.dart';
 import '../domain/overload.dart';
@@ -39,6 +40,7 @@ class _SessionScreenState extends State<SessionScreen> {
   /// The exercise last drawn open, and where it is, so a change can be scrolled to.
   int? _shown;
   final _openKey = GlobalKey();
+  final _rateKey = GlobalKey();
 
   /// Sets already drawn. One that is not here yet is new, and arrives gently.
   late final Set<int> _seen = {for (final s in _data.allSets) s.id};
@@ -46,6 +48,9 @@ class _SessionScreenState extends State<SessionScreen> {
 
   /// The set just ticked, whose difficulty row is open under it.
   int? _rateId;
+
+  /// The working set saved last, which wears the small "+10" XP tick.
+  int? _xpTickId;
   String? _best;
   Timer? _tick;
   int? _noteFor;
@@ -109,7 +114,20 @@ class _SessionScreenState extends State<SessionScreen> {
     }
     final target = _target(e);
     if (target == null) return null;
+    final back = _heavy[e];
+    if (back != null) return (kg: back, reps: _data.profile.repsFor(e).$1, seconds: null);
     return (kg: e.timed ? null : target.kg, reps: target.reps, seconds: target.seconds);
+  }
+
+  /// Weights the user chose with "Back to ... kg" in this workout.
+  final _heavy = <Exercise, double>{};
+
+  /// The heavier recent weight to offer for [e], before its first set today; null when none.
+  double? _heavierFor(Exercise e) {
+    if (_heavy.containsKey(e) || setsOn(_data.sets, _data.today, e).isNotEmpty) return null;
+    final target = _target(e);
+    if (target == null) return null;
+    return heavierRecently(_data.sets, e, today: _data.today, aimKg: target.kg, step: _data.stepFor(e));
   }
 
   Target? _target(Exercise e) {
@@ -144,6 +162,8 @@ class _SessionScreenState extends State<SessionScreen> {
       _selected = at < 0 || (!warmUp && count == w!.items[at].sets) ? null : at;
       _best = best ? 'Best yet: ${describeSet(record)}.' : null;
       _rateId = warmUp ? null : id;
+      _xpTickId = warmUp ? null : id;
+      if (!warmUp) _showRating();
       _warmNext = false;
       _notice = Notice(warmUp ? 'Warm-up saved' : 'Set saved', () async {
         setState(() {
@@ -185,6 +205,22 @@ class _SessionScreenState extends State<SessionScreen> {
     });
   }
 
+  /// Brings the four rating tiles into view after a set is saved (matters at large text, where they
+  /// would otherwise sit below the pinned entry bar).
+  void _showRating() {
+    final still = MediaQuery.disableAnimationsOf(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final row = _rateKey.currentContext;
+      if (!mounted || row == null) return;
+      Scrollable.ensureVisible(
+        row,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        duration: still ? Duration.zero : appearTime,
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
+
   /// Keeps the open exercise on screen when another one opens.
   void _bringIntoView() {
     final still = MediaQuery.disableAnimationsOf(context);
@@ -207,7 +243,8 @@ class _SessionScreenState extends State<SessionScreen> {
       if (mounted) Navigator.of(context).pop();
       return;
     }
-    final xpBefore = _data.xp, levelBefore = _data.level;
+    final xpBefore = _data.xpAtStartOf(w) ?? _data.xp;
+    final levelBefore = xpBefore == _data.xp ? _data.level : levelFor(xpBefore).level;
     final groups = [
       for (final g in MuscleGroup7.values)
         if (w.items.any((i) => !i.skipped && i.exercise.main.any(g.muscles.contains))) g.label,
@@ -284,7 +321,11 @@ class _SessionScreenState extends State<SessionScreen> {
         ? null
         : e.timed
         ? 'Aim: ${target.seconds} s'
-        : 'Aim: ${target.kg == 0 ? 'bodyweight' : '${show(target.kg)} kg'} × ${target.reps}'
+        : 'Aim: ${_heavy[e] != null
+                  ? '${show(_heavy[e]!)} kg'
+                  : target.kg == 0
+                  ? 'bodyweight'
+                  : '${show(target.kg)} kg'} × ${_heavy[e] != null ? low : target.reps}'
               '${target.raised ? ' (weight up)' : ''}';
     final figure = AkPress(
       label: 'How to do ${e.label}',
@@ -330,6 +371,8 @@ class _SessionScreenState extends State<SessionScreen> {
           Text(aim, style: Type.label.copyWith(color: t.accentText))
         else if (sets.isEmpty)
           Text('First time: start light', style: Type.label.copyWith(color: t.muted)),
+        if (!item.skipped && _heavierFor(e) != null)
+          AkTextAction('Back to ${show(_heavierFor(e)!)} kg', onTap: () => setState(() => _heavy[e] = _heavierFor(e)!)),
       ],
     );
     final big = MediaQuery.textScalerOf(context).scale(16) > 20;
@@ -374,7 +417,7 @@ class _SessionScreenState extends State<SessionScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: Space.s, vertical: Space.xs),
                     child: Text('Warm-up · ${describeSet(set)}', style: Type.body.copyWith(color: t.muted)),
                   )
-                : _SetRow(number: ++number, set: set),
+                : _SetRow(number: ++number, set: set, xpTick: _data.showXp && set.id == _xpTickId),
           ),
         ),
         if (set.note case final note?)
@@ -387,7 +430,10 @@ class _SessionScreenState extends State<SessionScreen> {
             key: ValueKey('rate:${set.id}'),
             child: Padding(
               padding: const EdgeInsets.only(top: Space.xs),
-              child: DifficultyRow(onSelect: (d) => _rate(set.id, d)),
+              child: KeyedSubtree(
+                key: _rateKey,
+                child: DifficultyRow(onSelect: (d) => _rate(set.id, d)),
+              ),
             ),
           ),
       ],
@@ -548,7 +594,7 @@ class _SessionScreenState extends State<SessionScreen> {
         ? const SizedBox.shrink()
         : Logger(
             // A new set or a new exercise starts the fields again.
-            key: ValueKey('${current.exercise.name}:$number'),
+            key: ValueKey('${current.exercise.name}:$number:${_heavy[current.exercise] ?? ''}'),
             exercise: current.exercise,
             last: latestSet(_data.sets, current.exercise),
             start: _start(current.exercise),
@@ -622,7 +668,7 @@ class _SessionScreenState extends State<SessionScreen> {
           ),
         // Other exercises wait until this one is done; only the next one shows meanwhile.
         for (final (i, item) in w.items.indexed)
-          if (i != index && (currentDone || i == nextIdx))
+          if (i != index && (currentDone || i == nextIdx || (!large && i > index && i <= index + 2 && !item.skipped)))
             Padding(
               padding: const EdgeInsets.only(bottom: Space.s),
               child: AkPress(
@@ -671,7 +717,7 @@ class _SessionScreenState extends State<SessionScreen> {
               constraints: const BoxConstraints(maxWidth: 480),
               child: PinnedBelow(
                 page: list,
-                maxFraction: large ? 0.6 : 0.75,
+                maxFraction: large ? 0.42 : 0.75,
                 below: [
                   quick ?? logger,
                   if (_restLeft > 0) ...[const SizedBox(height: Space.xs), rest],
@@ -688,14 +734,34 @@ class _SessionScreenState extends State<SessionScreen> {
 /// A saved set: its number, "40 kg × 8", the difficulty icon and a done tick. Bodyweight and timed
 /// sets use their own words.
 class _SetRow extends StatelessWidget {
-  const _SetRow({required this.number, required this.set});
+  const _SetRow({required this.number, required this.set, this.xpTick = false});
 
   final int number;
   final SetRecord set;
 
+  /// Show the small "+10" near the tick (game on, not calm).
+  final bool xpTick;
+
   @override
   Widget build(BuildContext context) {
     final t = Ak.tokens(context);
+    final Widget row = _row(t);
+    if (!xpTick) return row;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        row,
+        Positioned(
+          right: 64,
+          top: 0,
+          bottom: 0,
+          child: Center(child: _XpTick(key: ValueKey('xp:${set.id}'))),
+        ),
+      ],
+    );
+  }
+
+  Widget _row(Tokens t) {
     if ((set.kg ?? 0) > 0 && set.reps != null && set.seconds == null) {
       return SetTile(number: number, kg: set.kg!, reps: set.reps!, difficulty: set.difficulty, done: true);
     }
@@ -724,14 +790,34 @@ class _SetRow extends StatelessWidget {
             ],
             const Spacer(),
             DecoratedBox(
-              decoration: BoxDecoration(shape: BoxShape.circle, color: t.accent),
+              decoration: BoxDecoration(shape: BoxShape.circle, color: t.ink),
               child: SizedBox.square(
                 dimension: 36,
-                child: Center(child: Ico(AkIcon.check, size: 20, color: t.onAccent)),
+                child: Center(child: Ico(AkIcon.check, size: 20, color: t.bg)),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// "+10": the XP a saved set earned. Fades in over 200 ms, then stays; at once with reduced motion.
+class _XpTick extends StatelessWidget {
+  const _XpTick({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Ak.tokens(context);
+    final still = MediaQuery.disableAnimationsOf(context);
+    return ExcludeSemantics(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: still ? 1 : 0, end: 1),
+        duration: still ? Duration.zero : const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+        builder: (context, v, child) => Opacity(opacity: v, child: child),
+        child: Text('+$setXp', style: Type.label.copyWith(color: t.accentText)),
       ),
     );
   }
