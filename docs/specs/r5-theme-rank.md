@@ -1,0 +1,19 @@
+# R5 spec 3 of 4: Accent colour and game-style ranks (agent "ThemeRank")
+Two owner requests (docs/decisions.md D10 revised, D13). No new library. No git. Flat, no gradient/glow, no purple, no emoji.
+
+## A. Ranks: standard-game names
+Rename the five ranks to **Bronze, Silver, Gold, Platinum, Diamond** with the same level thresholds as today (read `lib/domain/game.dart`: Naya 1, Shagird 5, Pattha 12, Pehlwan 22, Ustad 50). The retired akhada names must disappear from UI text, tests, comments and docs you touch.
+- `lib/domain/game.dart`: rename enum members (bronze, silver, gold, platinum, diamond), `label`, and rewrite `meaning` and `unlock` as short plain lines a new player understands (example shape: meaning "You are getting started." unlock "a bronze badge" ). No guilt, nothing locked behind levels (D6: one cosmetic per rank step, shown in You). Rank is derived from the saved level number: check that nothing stores a rank name (grep prefs keys); if something does, keep reading the old values and tell me.
+- `lib/design/icons.dart`: rename the five rank icons (naya, shagird, pattha, pehlwan, ustad) to rankBronze ... rankDiamond and redraw them as one family: a medal or shield outline (round caps, 2 dp at 24, inside the 20 dp live area) with 1 to 5 small pips or points so the order is readable without colour. Keep the icon test passing (stroke and live area).
+- `lib/design/rank_badge.dart`, `lib/screens/akhada_screen.dart`, `lib/screens/you_screen.dart`: use the new names; remove the "working names" line. Fun but plain wording: e.g. "Next: Silver at level 5", "Gold reached." Short, 8 words or fewer.
+- Update `test/game_test.dart`, `test/you_test.dart`, `test/screen_test.dart` (small Edit calls) and any other test that mentions old names.
+
+## B. Accent colour choice
+- `lib/tokens.dart`: `enum AppAccent { orange, saffron, teal, blue, green }` with a `label`; `Tokens.resolve(AppStyle, Brightness, {AppAccent? accent})`. A null accent means the style's default (Chalk = orange, Mitti = saffron), so existing behaviour and tests do not change. Each accent supplies, per brightness: `accent` (fill), `onAccent` (text on the fill), `accentText`, `accentLine`, in the same roles as the current palettes. Pick hex values yourself and prove them: copy the maths from `docs/specs/contrast.py`; requirements: text pairs >= 4.5:1 (onAccent on accent, accentText on bg and surface), accentLine and control >= 3.0 on bg and surface, for all 5 accents x 2 styles x 2 brightness. Teal, blue and green must look clearly different from each other and from orange/saffron. Keep the existing orange and saffron values exactly.
+- `lib/design/style_scope.dart`: carry the accent as well (`Ak.tokens(context)` uses it).
+- `lib/data/app_data.dart` (small Edit additions only; another agent adds getters there too, never rewrite or format the file): `AppAccent? get accent` (null = style default), `Future<void> setAccent(AppAccent?)`, pref key `accent`. `lib/main.dart`: pass it to `StyleScope` (small Edit).
+- `lib/screens/settings_screen.dart` Look group: after Style, a row "Accent" with five swatches (circle, 48 dp target, name under it, a tick on the selected one so colour is never the only signal) plus "Match style" (null). Applies live.
+- Tests: extend `test/design_contrast_test.dart` to loop all 20 combinations and assert the thresholds above; add to `test/you_test.dart` that choosing Teal changes the live accent and persists after reopening, and that "Match style" restores the default.
+
+## Acceptance (run; raw tails max 20 lines)
+`flutter analyze lib test`; `flutter test test/game_test.dart test/design_contrast_test.dart test/design_test.dart test/you_test.dart test/screen_test.dart`. Grep lib and test for the old rank names (case-insensitive): none left. Report in 150 words, including the contrast table's lowest ratios per accent.

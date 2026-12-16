@@ -1,17 +1,20 @@
-# akhada
+# Akhada app
 
-A new Flutter project.
+Build with Flutter 3.50.3 (Dart 3.14). Put its `bin` first on PATH for the command.
 
-## Getting Started
+```
+flutter test
+flutter build apk --release --split-per-abi
+```
 
-This project is a starting point for a Flutter application.
+## Database
 
-A few resources to get you started if this is your first Flutter project:
+Tables are in `lib/data/database.dart`. After any change to them:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+1. Raise `schemaVersion` and add the step in `migration.onUpgrade`.
+2. `dart run build_runner build`
+3. `dart run drift_dev schema dump lib/data/database.dart drift_schemas/`
+4. `dart run drift_dev schema generate drift_schemas/ test/generated/`
+5. Add a test that migrates from the previous version with `SchemaVerifier`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Keep every file in `drift_schemas/`: they are how old installs are tested.

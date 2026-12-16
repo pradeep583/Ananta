@@ -15,6 +15,14 @@ abstract final class Device {
     }
   }
 
+  static Future<void> keepScreenOn(bool on) async {
+    try {
+      await _channel.invokeMethod<void>('keepScreenOn', on);
+    } on MissingPluginException {
+      // Not running on Android.
+    }
+  }
+
   static Future<Map<String, Object?>> info() async =>
       (await _channel.invokeMapMethod<String, Object?>('info')) ?? const {};
 

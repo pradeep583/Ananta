@@ -1,13 +1,77 @@
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Secrets, environment & Android signing
+.env
+.env.*
+!.env.example
+key.properties
+*.jks
+*.keystore
+*.p12
+
+# Agent / tool worktrees & scratch
+/.claude/
+
+# Logs & temp files
+*.log
+*.tmp
+*.bak
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Node / Vite / Expo (app/ and spikes/)
 node_modules/
 dist/
-*.log
-# web reference and spikes: generated output
+dist-ssr/
+*.local
+.expo/
 app/screenshots/
 spikes/results/
 spikes/**/.expo/
 spikes/**/dist*/
-# Flutter and Android build output
+
+# Python caches (mockups / contrast scripts)
+__pycache__/
+*.py[cod]
+.venv/
+
+# Flutter & Dart build output
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+.widget_preview/
 flutter/build/
-flutter/.dart_tool/
 flutter/rive/build/
+coverage/
+*.symbols
+*.map.json
+
+# Android & Gradle build output
+.gradle/
+.kotlin/
+.cxx/
+local.properties
+captures/
 *.apk
+*.aab
+*.ap_
+*.idsig
+/release/
+
+# Emulator screenshot & video captures
+/screenshots/

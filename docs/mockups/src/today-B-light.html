@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:B;src:url(file:///C:/Users/USER/Desktop/gg/flutter/assets/fonts/Barlow-Regular.ttf)}
+@font-face{font-family:B;font-weight:600;src:url(file:///C:/Users/USER/Desktop/gg/flutter/assets/fonts/Barlow-SemiBold.ttf)}
+@font-face{font-family:BC;font-weight:600;src:url(file:///C:/Users/USER/Desktop/gg/flutter/assets/fonts/BarlowCondensed-SemiBold.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:360px;height:800px;overflow:hidden;background:#F1E9DC;color:#1E1712;font:400 16px/24px B;position:relative}
+.num{font-family:B;font-weight:600;font-variant-numeric:tabular-nums}
+.t{font-family:B;font-weight:600;font-size:26px;line-height:32px}
+.h{font-weight:600;font-size:18px;line-height:24px} .l{font-weight:600;font-size:14px;line-height:20px}
+.c{font-size:13px;line-height:18px;color:#5E5245} .mu{color:#5E5245}
+.top{position:absolute;top:0;left:0;right:0;height:28px;font-size:12px;padding:6px 16px;color:#5E5245;display:flex;justify-content:space-between}
+.scr{position:absolute;top:28px;left:0;right:0;bottom:72px;padding:8px 16px;overflow:hidden}
+.tabs{position:absolute;bottom:0;left:0;right:0;height:72px;background:#F1E9DC;border-top:1px solid #DDD0BC;display:flex}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#5E5245;font-weight:600;font-size:12px;position:relative}
+.tab.on{color:#1E1712}
+.tab.on:before{content:"";position:absolute;top:6px;width:56px;height:32px;border-radius:16px;background:#E6DCCB;z-index:0}.tab *{position:relative;z-index:1}
+.btn{height:56px;background:#E9A21B;color:#1E1712;font-weight:600;font-size:18px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:28px}
+.row{display:flex;align-items:center;gap:12px;min-height:56px;}
+.pan{background:#FAF5EB;border:1px solid #DDD0BC;border-radius:20px;padding:12px 16px;margin-bottom:8px}
+.blk{background:#FAF5EB;border:1px solid #DDD0BC;border-radius:20px;padding:12px 16px;margin-bottom:8px}
+.bar{height:10px;background:#E6DCCB;border-radius:10px;overflow:hidden} .bar i{display:block;height:100%;background:#A66A00}
+.chip{display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 10px;border-radius:14px;background:#E6DCCB;font-weight:600;font-size:13px}
+.chip.i{height:32px}
+.demo{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:10px;color:#837564;letter-spacing:.04em}
+.acc{color:#7A4E00} .ico{display:flex;width:24px;justify-content:center;color:#1E1712}
+.fill{width:36px;height:8px;background:#E6DCCB;border-radius:4px;overflow:hidden} .fill i{display:block;height:100%;background:#E9A21B}
+.diff{display:flex;gap:8px} .diff div{flex:1;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:13px;background:#E6DCCB;border-radius:16px}
+.diff .s{background:#E9A21B;color:#1E1712}
+</style><div class="top"><span>9:41</span><span></span></div><div class="demo">DEMO DATA</div><div class="scr">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><div class="t">Legs today</div><div class="chip i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="8"/><path d="M12 7v10M8 11l4-4 4 4"/></svg><span class="num">Level 7</span></div></div>
+<div class="c" style="margin:2px 0 12px">5 exercises · about 45 min</div>
+<div class="btn">Start</div>
+<div style="margin-top:12px" class="blk"><div style="display:flex;justify-content:space-between"><span class="h">Last time: Pull</span><span class="c">3 days ago</span></div>
+<div class="c" style="margin:4px 0 6px">How hard it felt, 10 sets</div>
+<div style="display:flex;gap:6px"><span class="chip i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 17V7M13 17V7"/></svg>Good 6</span><span class="chip i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M6 17V7M11 17V7M16 17V7"/></svg>Hard 3</span><span class="chip i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 17V7"/></svg>Easy 1</span></div></div>
+<div class="blk"><div style="display:flex;justify-content:space-between;align-items:center"><span class="h">Strength, 4 weeks</span><span class="chip i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 19h18M4 15l5-5 4 3 7-8"/><circle cx="20" cy="5" r="1" fill="currentColor"/></svg>+7.5 kg</span></div>
+<div style="margin-top:6px"><div style="display:flex;align-items:center;gap:10px;height:28px"><span class="l" style="width:64px">Legs</span><div class="bar" style="flex:1"><i style="width:80%"></i></div><span class="num" style="width:44px;text-align:right">Lv 6</span></div><div style="display:flex;align-items:center;gap:10px;height:28px"><span class="l" style="width:64px">Back</span><div class="bar" style="flex:1"><i style="width:62%"></i></div><span class="num" style="width:44px;text-align:right">Lv 5</span></div><div style="display:flex;align-items:center;gap:10px;height:28px"><span class="l" style="width:64px">Chest</span><div class="bar" style="flex:1"><i style="width:45%"></i></div><span class="num" style="width:44px;text-align:right">Lv 4</span></div></div></div>
+<div class="row" style="min-height:52px"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 12h16a8 8 0 0 1-16 0zM9 8c0-2 1.5-2.5 1.5-4M14 8c0-2 1.5-2.5 1.5-4"/></svg></span><span class="l" style="flex:1">Before: banana, peanut butter</span><span class="l acc">Change</span></div>
+<div class="row" style="min-height:44px;border:0"><span class="ico mu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/></svg></span><span class="c" style="flex:1;color:#1E1712">Rest two days between hard leg days.</span></div>
+</div><div class="tabs"><div class="tab on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 12h18M6 8v8M18 8v8M3.5 10v4M20.5 10v4"/></svg><span>Today</span></div><div class="tab "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="5" r="2.5"/><path d="M6 20v-8l3-3h6l3 3v8M12 9v5"/></svg><span>Muscles</span></div><div class="tab "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 19h18M4 15l5-5 4 3 7-8"/><circle cx="20" cy="5" r="1" fill="currentColor"/></svg><span>Growth</span></div><div class="tab "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg><span>You</span></div></div>

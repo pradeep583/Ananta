@@ -15,9 +15,13 @@ Where this file disagrees with those documents, this file wins. In particular, f
 portions, so the calorie, macro and body-weight parts of ui-principles.md do not apply.
 
 ## How we work
-- Work in phases. At the end of each phase: commit, update docs/progress.md, paste raw command
+- **Do not touch git unless the owner says to** (no commit, add, branch or anything else).
+- Use free and open-source tools and free service tiers. Ask before anything that could cost money.
+- Work in phases. At the end of each phase: update docs/progress.md, paste raw command
   output (tests, build size, profiling), list what is unverified, then **STOP and wait for an OK**.
 - Never claim something works without running it. Report only what you ran.
+- Name phone builds `release/akhada-v<N>.apk`, raising N and the pubspec version each time. Keep old ones.
+- APK size is not a strict limit; quality and performance are.
 - **Ask before adding any library.** Note its size and licence.
 - Measure on the owner's real Android phone in release or profile mode, not only the emulator.
 - Run the anti-slop checklist (docs/design-taste.md) before showing any screen. Show screenshots in

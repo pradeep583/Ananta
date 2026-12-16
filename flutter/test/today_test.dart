@@ -1,0 +1,169 @@
+import 'package:akhada/data/app_data.dart';
+import 'package:akhada/data/database.dart';
+import 'package:akhada/design/design.dart';
+import 'package:akhada/main.dart';
+import 'package:akhada/tokens.dart';
+import 'package:drift/drift.dart' show DatabaseConnection, Value;
+import 'package:drift/native.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+Future<AppData> boot(WidgetTester tester, {double textScale = 1, bool dark = false}) async {
+  tester.view.physicalSize = const Size(1080, 2340);
+  tester.view.devicePixelRatio = 3;
+  tester.platformDispatcher.textScaleFactorTestValue = textScale;
+  tester.platformDispatcher.platformBrightnessTestValue = dark ? Brightness.dark : Brightness.light;
+  addTearDown(tester.view.reset);
+  addTearDown(tester.platformDispatcher.clearAllTestValues);
+  final db = AppDatabase(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
+  db.into(db.prefs).insert(PrefsCompanion.insert(key: 'onboarded', value: '1'));
+  final data = AppData(db, clock: () => DateTime(2026, 12, 14, 18));
+  addTearDown(() async {
+    data.dispose();
+    await data.db.close();
+  });
+  await tester.pumpWidget(AkhadaApp(data: data, intro: false));
+  await settle(tester);
+  return data;
+}
+
+/// A set on an earlier day, so Today has a recap and the strength panel has something to show.
+Future<void> earlier(AppData data, String day, String exercise, String? difficulty, {double kg = 40}) async {
+  await data.db
+      .into(data.db.loggedSets)
+      .insert(
+        LoggedSetsCompanion.insert(
+          exercise: exercise,
+          day: day,
+          at: DateTime.parse('${day}T10:00:00'),
+          kg: Value(kg),
+          reps: const Value(8),
+          difficulty: Value(difficulty),
+        ),
+      );
+}
+
+void main() {
+  testWidgets('Today shows the plan title and Start, and a short subtitle', (tester) async {
+    await boot(tester);
+    expect(find.text('Good evening'), findsOneWidget);
+    expect(find.text('Monday'), findsOneWidget);
+    expect(find.text('Start workout'), findsOneWidget);
+    expect(find.textContaining(' exercises, about '), findsOneWidget);
+    expect(find.text('Change day'), findsOneWidget);
+    expect(find.text('Make today a rest day'), findsNothing, reason: 'it lives in the Change day sheet');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the recap shows how the last session felt', (tester) async {
+    final data = await boot(tester);
+    for (final d in ['good', 'good', 'hard', 'easy']) {
+      await earlier(data, '2026-12-11', 'squat', d);
+    }
+    await settle(tester);
+    expect(find.text('Last time: Training'), findsOneWidget);
+    expect(find.text('3 days ago'), findsOneWidget);
+    expect(find.text('Good 2'), findsOneWidget);
+    expect(find.text('Good 2').evaluate().length, 1);
+    expect(find.text('Hard 1'), findsOneWidget);
+    expect(find.text('Easy 1'), findsOneWidget);
+    expect(find.text('Failed 0'), findsNothing);
+    expect(find.text('Strength, 4 weeks'), findsOneWidget);
+    expect(find.byType(RankBadge), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the first day has no recap and no strength panel', (tester) async {
+    await boot(tester);
+    expect(find.text('Your first session starts the fills.'), findsOneWidget);
+    expect(find.text('Strength, 4 weeks'), findsNothing);
+    expect(find.text('Start workout'), findsOneWidget);
+  });
+
+  testWidgets('a rest day reads Rest day and offers Train anyway', (tester) async {
+    final data = await boot(tester);
+    await data.setRest(true);
+    await settle(tester);
+    expect(find.text('Rest day'), findsOneWidget);
+    expect(find.text('Start workout'), findsNothing);
+    await tester.tap(find.text('Train anyway'));
+    await settle(tester);
+    expect(data.restToday, isFalse);
+    expect(data.workout, isNotNull);
+  });
+
+  testWidgets('with the game off the rank chip and strength panel are hidden', (tester) async {
+    final data = await boot(tester);
+    await earlier(data, '2026-12-11', 'squat', 'good');
+    await settle(tester);
+    expect(find.byType(RankBadge), findsOneWidget);
+    await data.setGame(false);
+    await settle(tester);
+    expect(find.byType(RankBadge), findsNothing);
+    expect(find.text('Strength, 4 weeks'), findsNothing);
+    expect(find.text('Last time: Training'), findsOneWidget, reason: 'recap and plan stay');
+    expect(find.text('Start workout'), findsOneWidget);
+    await data.setGame(true);
+    await data.setCalm(true);
+    await settle(tester);
+    expect(find.byType(RankBadge), findsNothing);
+    expect(find.text('Strength, 4 weeks'), findsNothing);
+  });
+
+  testWidgets('Mitti builds, light and dark, at large text', (tester) async {
+    final data = await boot(tester, textScale: 2, dark: true);
+    await data.setStyle(AppStyle.mitti);
+    await earlier(data, '2026-12-11', 'squat', 'hard');
+    await settle(tester);
+    expect(find.text('Start workout'), findsOneWidget);
+    expect(find.text('Hard 1'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Change day opens a sheet that switches the routine day', (tester) async {
+    final data = await boot(tester);
+    final before = data.plan!.dayIndex;
+    final days = data.routineDays;
+    await tester.tap(find.text('Change day'));
+    await settle(tester);
+    expect(find.text('Choose muscles'), findsOneWidget);
+    expect(find.text('See exercises'), findsOneWidget);
+    expect(find.text('Make today a rest day'), findsOneWidget);
+    final other = (before! + 1) % days.length;
+    await tester.tap(find.text(days[other].name).last);
+    await settle(tester);
+    expect(data.plan!.dayIndex, other);
+    expect(find.text('Choose muscles'), findsNothing, reason: 'the sheet closed');
+  });
+
+  testWidgets('the Change day sheet can make today a rest day', (tester) async {
+    final data = await boot(tester);
+    await tester.tap(find.text('Change day'));
+    await settle(tester);
+    await tester.tap(find.text('Make today a rest day'));
+    await settle(tester);
+    expect(data.restToday, isTrue);
+    expect(find.text('Rest day'), findsOneWidget);
+  });
+
+  testWidgets('a bar shows only for a group with progress; an empty bar is not drawn', (tester) async {
+    final data = await boot(tester);
+    await earlier(data, '2026-12-11', 'squat', 'good');
+    await settle(tester);
+    final rows = data.muscleLevels.values.toList()
+      ..sort((a, b) {
+        final byLevel = b.level.compareTo(a.level);
+        return byLevel != 0 ? byLevel : (b.setsIntoLevel / b.setsForNext).compareTo(a.setsIntoLevel / a.setsForNext);
+      });
+    expect(find.textContaining('Lv '), findsNWidgets(3));
+    final withProgress = rows.take(3).where((m) => m.setsIntoLevel > 0).length;
+    expect(find.byType(AkBar), findsNWidgets(withProgress));
+    expect(tester.takeException(), isNull);
+  });
+}

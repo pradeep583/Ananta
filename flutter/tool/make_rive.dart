@@ -68,7 +68,7 @@ void main() {
   final work = Directory.systemTemp.createTempSync('akhada-rive');
   final artboards = StringBuffer();
 
-  for (final (index, exercise) in Exercise.values.indexed) {
+  for (final (index, exercise) in const [Exercise.squat, Exercise.bench].indexed) {
     final name = exercise == Exercise.squat ? 'Squat' : 'Bench';
     final svg = File('${work.path}/$name.svg')..writeAsStringSync(_svg(exercise));
     final result = Process.runSync(rive, ['svg', svg.path], workingDirectory: work.path);
