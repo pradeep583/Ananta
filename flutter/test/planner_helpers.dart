@@ -6,8 +6,16 @@ import 'package:akhada/domain/training.dart';
 
 int _id = 0;
 
-SetRecord logSet(Exercise e, DateTime at, {Difficulty? difficulty, bool warmUp = false}) =>
-    SetRecord(id: ++_id, exercise: e, day: dayKey(at), at: at, kg: 20, reps: 10, difficulty: difficulty, warmUp: warmUp);
+SetRecord logSet(Exercise e, DateTime at, {Difficulty? difficulty, bool warmUp = false}) => SetRecord(
+  id: ++_id,
+  exercise: e,
+  day: dayKey(at),
+  at: at,
+  kg: 20,
+  reps: 10,
+  difficulty: difficulty,
+  warmUp: warmUp,
+);
 
 List<SetRecord> logSets(Exercise e, DateTime at, int n, {Difficulty? difficulty}) => [
   for (var i = 0; i < n; i++) logSet(e, at.add(Duration(minutes: 3 * i)), difficulty: difficulty),

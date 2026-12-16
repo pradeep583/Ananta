@@ -167,6 +167,51 @@ void main() {
     expect(again.theme, ThemeChoice.dark);
   });
 
+  testWidgets('every Settings switch sets and is remembered', (tester) async {
+    final db = memory();
+    addTearDown(db.close);
+    final data = await openYou(tester, db: db);
+    await tap(tester, find.text('Settings'));
+    final before = (data.gameOn, data.calm, data.haptics, data.dailyLineOn, data.motionMode);
+    for (final label in ['Game', 'Calm mode', 'Vibration', 'Daily line']) {
+      await tap(tester, find.bySemanticsLabel(label).first);
+    }
+    await tap(tester, find.bySemanticsLabel('Off').first);
+    expect(data.gameOn, !before.$1);
+    expect(data.calm, !before.$2);
+    expect(data.haptics, !before.$3);
+    expect(data.dailyLineOn, !before.$4);
+    expect(data.motionMode, MotionMode.off);
+    await tester.pumpWidget(const SizedBox());
+    _release[data]!();
+    data.dispose();
+    final again = AppData(db, clock: () => DateTime(2026, 12, 14, 18));
+    addTearDown(again.dispose);
+    await tester.pumpWidget(AkhadaApp(data: again, intro: false));
+    await settle(tester);
+    expect(again.gameOn, !before.$1);
+    expect(again.calm, !before.$2);
+    expect(again.haptics, !before.$3);
+    expect(again.dailyLineOn, !before.$4);
+    expect(again.motionMode, MotionMode.off);
+  });
+
+  testWidgets('Settings touch targets are at least 48 dp', (tester) async {
+    await openYou(tester);
+    await tap(tester, find.text('Settings'));
+    for (final label in ['Light', 'Dark', 'Game', 'Calm mode', 'Vibration', 'Daily line']) {
+      if (find.bySemanticsLabel(label).evaluate().isEmpty) {
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -500));
+        await settle(tester);
+      }
+      final f = find.bySemanticsLabel(label);
+      final n = f.evaluate().length;
+      expect(n, greaterThan(0), reason: 'found $label');
+      final size = tester.getSize(f.first);
+      expect(size.height, greaterThanOrEqualTo(48), reason: label);
+    }
+  });
+
   testWidgets('Delete everything still asks first', (tester) async {
     final data = await openYou(tester);
     await data.addSet(Exercise.squat, kg: 40, reps: 8);

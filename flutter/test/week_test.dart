@@ -63,7 +63,8 @@ Future<void> tap(WidgetTester tester, Finder f) async {
 }
 
 String allText(WidgetTester tester) => [
-  for (final w in tester.widgetList<Text>(find.byType(Text, skipOffstage: false))) w.data ?? w.textSpan?.toPlainText() ?? '',
+  for (final w in tester.widgetList<Text>(find.byType(Text, skipOffstage: false)))
+    w.data ?? w.textSpan?.toPlainText() ?? '',
 ].join('\n');
 
 final banned = RegExp(r'\b(missed|behind|lazy|fail|failed|penalty|should have)\b', caseSensitive: false);
@@ -75,7 +76,7 @@ void main() {
     for (final g in ['Chest', 'Back', 'Shoulders', 'Biceps', 'Triceps', 'Legs', 'Core']) {
       expect(find.text(g, skipOffstage: false), findsWidgets, reason: g);
     }
-    expect(find.textContaining(RegExp(r'\d+ of \d+ sets'), skipOffstage: false), findsNWidgets(7));
+    expect(find.textContaining(RegExp(r'^\d+ of \d+ sets$'), skipOffstage: false), findsNWidgets(7));
     expect(find.textContaining('Untrained', skipOffstage: false), findsNWidgets(7));
     expect(find.text('Start'), findsOneWidget);
     await reveal(tester, find.text('Suggestions use only the data on this phone.'));
@@ -99,7 +100,10 @@ void main() {
   testWidgets('Skip this day moves the plan, with calm words', (tester) async {
     await openWeek(tester);
     await tap(tester, find.text('Skip this day'));
-    await tester.drag(find.byWidgetPredicate((w) => w is Scrollable && w.axis == Axis.vertical).first, const Offset(0, 6000));
+    await tester.drag(
+      find.byWidgetPredicate((w) => w is Scrollable && w.axis == Axis.vertical).first,
+      const Offset(0, 6000),
+    );
     await settle(tester);
     expect(find.textContaining('Moved to'), findsWidgets);
     expect(banned.hasMatch(allText(tester)), isFalse, reason: allText(tester));

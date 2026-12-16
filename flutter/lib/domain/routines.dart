@@ -26,7 +26,10 @@ class Day {
 
   Day withExercise(Exercise exercise) => exercises.contains(exercise) ? this : Day(name, [...exercises, exercise]);
 
-  Day withoutExercise(Exercise exercise) => Day(name, [for (final e in exercises) if (e != exercise) e]);
+  Day withoutExercise(Exercise exercise) => Day(name, [
+    for (final e in exercises)
+      if (e != exercise) e,
+  ]);
 
   /// Moves the exercise at [from] so it ends up at [to].
   Day moveExercise(int from, int to) {

@@ -41,8 +41,14 @@ Color bodyFill(Tokens t, int step) => bodyFillAt(t, step.toDouble());
 /// [bodyFill] between steps: fades in from nothing below step 1, a blend above.
 Color bodyFillAt(Tokens t, double step) {
   final dark = t.bg.computeLuminance() < 0.5;
-  final mix = dark ? const [0.0, 0.72, 0.81, 0.9, 1.0] : const [0.0, 0.32, 0.52, 0.76, 1.0];
-  Color at(int s) => Color.lerp(t.pressed, t.accent, mix[s.clamp(0, 4)])!;
+  final mix = dark ? const [0.0, 0.5, 0.72, 0.9, 1.0] : const [0.0, 0.32, 0.52, 0.76, 1.0];
+  Color at(int s) {
+    final m = mix[s.clamp(0, 4)];
+    // Dark: the top step is a lighter tint of the accent so Lv 5+ reads apart from Lv 3 to 4.
+    if (dark && s >= 4) return Color.lerp(t.accent, t.ink, 0.38)!;
+    return Color.lerp(t.pressed, t.accent, m)!;
+  }
+
   if (step <= 0) return t.pressed;
   if (step < 1) return Color.lerp(t.pressed, at(1), step)!;
   final lo = step.floor().clamp(1, 4), hi = step.ceil().clamp(1, 4);

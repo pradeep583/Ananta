@@ -63,7 +63,9 @@ Future<void> _demo(AppDatabase db) async {
     for (final (e, kg) in [('bench', 30.0 + week * 2.5), ('squat', 40.0), ('pulldown', 30.0 + week * 2.5)]) {
       for (var set = 0; set < 3; set++) {
         final at = day.add(Duration(minutes: set * 3));
-        await db.into(db.loggedSets).insert(
+        await db
+            .into(db.loggedSets)
+            .insert(
               LoggedSetsCompanion.insert(
                 exercise: e,
                 day: '${at.year}-${'${at.month}'.padLeft(2, '0')}-${'${at.day}'.padLeft(2, '0')}',
@@ -104,7 +106,12 @@ Future<void> _run(
     data.dispose();
     await db.close();
   });
-  await tester.pumpWidget(RepaintBoundary(key: _key, child: AkhadaApp(data: data, intro: false)));
+  await tester.pumpWidget(
+    RepaintBoundary(
+      key: _key,
+      child: AkhadaApp(data: data, intro: false),
+    ),
+  );
   await _settle(tester);
   await data.setStyle(style);
   await _settle(tester);
@@ -150,8 +157,12 @@ void main() {
     final tag = '${style.name}-${dark ? 'dark' : 'light'}';
     testWidgets('r3 shots $tag', (tester) => _run(tester, tag, dark: dark, style: style));
   }
-  testWidgets('r3 shots today 200% text', (tester) =>
-      _run(tester, 'chalk-light-200pct', dark: false, style: AppStyle.chalk, scale: 2, todayOnly: true));
-  testWidgets('r3 shots today reduced motion', (tester) =>
-      _run(tester, 'chalk-light-reduced', dark: false, style: AppStyle.chalk, reduced: true, todayOnly: true));
+  testWidgets(
+    'r3 shots today 200% text',
+    (tester) => _run(tester, 'chalk-light-200pct', dark: false, style: AppStyle.chalk, scale: 2, todayOnly: true),
+  );
+  testWidgets(
+    'r3 shots today reduced motion',
+    (tester) => _run(tester, 'chalk-light-reduced', dark: false, style: AppStyle.chalk, reduced: true, todayOnly: true),
+  );
 }

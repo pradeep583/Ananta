@@ -69,7 +69,9 @@ Future<void> _demo(AppDatabase db, bool demo) async {
     ]) {
       for (var set = 0; set < n; set++) {
         final at = day.add(Duration(minutes: set * 3));
-        await db.into(db.loggedSets).insert(
+        await db
+            .into(db.loggedSets)
+            .insert(
               LoggedSetsCompanion.insert(
                 exercise: e,
                 day: '${at.year}-${'${at.month}'.padLeft(2, '0')}-${'${at.day}'.padLeft(2, '0')}',
@@ -110,7 +112,12 @@ Future<void> _run(
     data.dispose();
     await db.close();
   });
-  await tester.pumpWidget(RepaintBoundary(key: _key, child: AkhadaApp(data: data, intro: false)));
+  await tester.pumpWidget(
+    RepaintBoundary(
+      key: _key,
+      child: AkhadaApp(data: data, intro: false),
+    ),
+  );
   await _settle(tester);
   await data.setStyle(style);
   if (gameOff) await data.setGame(false);
@@ -148,10 +155,16 @@ void main() {
     final tag = '${style.name}-${dark ? 'dark' : 'light'}';
     testWidgets('r4 shots $tag', (tester) => _run(tester, tag, dark: dark, style: style));
   }
-  testWidgets('r4 empty', (tester) =>
-      _run(tester, 'chalk-light-empty', dark: false, style: AppStyle.chalk, demo: false, musclesOnly: true));
-  testWidgets('r4 200pct', (tester) =>
-      _run(tester, 'chalk-light-200pct', dark: false, style: AppStyle.chalk, scale: 2));
-  testWidgets('r4 game off', (tester) =>
-      _run(tester, 'chalk-light-gameoff', dark: false, style: AppStyle.chalk, gameOff: true));
+  testWidgets(
+    'r4 empty',
+    (tester) => _run(tester, 'chalk-light-empty', dark: false, style: AppStyle.chalk, demo: false, musclesOnly: true),
+  );
+  testWidgets(
+    'r4 200pct',
+    (tester) => _run(tester, 'chalk-light-200pct', dark: false, style: AppStyle.chalk, scale: 2),
+  );
+  testWidgets(
+    'r4 game off',
+    (tester) => _run(tester, 'chalk-light-gameoff', dark: false, style: AppStyle.chalk, gameOff: true),
+  );
 }

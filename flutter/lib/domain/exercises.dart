@@ -66,8 +66,7 @@ enum Exercise {
     gear: Gear.barbell,
     level: Level.medium,
     equipment: 'Barbell, bench and rack',
-    movement:
-        'Lying on a bench, the lifter lowers the bar to the chest, then presses.',
+    movement: 'Lying on a bench, the lifter lowers the bar to the chest, then presses.',
     cues: [
       'Feet planted, shoulder blades pulled back and down.',
       'Lower the bar to mid-chest, forearms upright.',
@@ -221,8 +220,7 @@ enum Exercise {
     gear: Gear.dumbbell,
     level: Level.easy,
     equipment: 'Dumbbells and bench',
-    movement:
-        'Lying on a bench, the lifter lowers two dumbbells to the chest, then presses.',
+    movement: 'Lying on a bench, the lifter lowers two dumbbells to the chest, then presses.',
     cues: [
       'Feet planted, shoulder blades pulled back.',
       'Lower with your forearms upright.',
@@ -290,8 +288,7 @@ enum Exercise {
     gear: Gear.bodyweight,
     level: Level.hard,
     equipment: 'Pull-up bar',
-    movement:
-        'Hanging from a bar, the lifter pulls the chin over it, then lowers.',
+    movement: 'Hanging from a bar, the lifter pulls the chin over it, then lowers.',
     cues: [
       'Grip a little wider than your shoulders.',
       'Pull your elbows down to your ribs.',
@@ -359,8 +356,7 @@ enum Exercise {
     gear: Gear.bodyweight,
     level: Level.easy,
     equipment: 'Back extension bench',
-    movement:
-        'With hips on the pad, the lifter folds forward, then returns to straight.',
+    movement: 'With hips on the pad, the lifter folds forward, then returns to straight.',
     cues: ['Set the pad just below your hip bones.', 'Fold forward slowly.', 'Come up to a straight line, not beyond.'],
     main: {Muscle.lowerBack},
     helping: {Muscle.glutes, Muscle.hamstrings},
@@ -390,8 +386,7 @@ enum Exercise {
     gear: Gear.dumbbell,
     level: Level.easy,
     equipment: 'Dumbbells and upright bench',
-    movement:
-        'Seated, the lifter presses two dumbbells from the shoulders overhead.',
+    movement: 'Seated, the lifter presses two dumbbells from the shoulders overhead.',
     cues: ['Sit with your back against the pad.', 'Press up without arching your back.', 'Lower to about ear height.'],
     main: {Muscle.frontShoulders},
     helping: {Muscle.triceps},
@@ -405,11 +400,7 @@ enum Exercise {
     level: Level.easy,
     equipment: 'Dumbbells',
     movement: 'Standing, the lifter raises both dumbbells out to shoulder height.',
-    cues: [
-      'Soft elbows, small weights.',
-      'Raise out to the sides, to shoulder height.',
-      'Lower slower than you lift.',
-    ],
+    cues: ['Soft elbows, small weights.', 'Raise out to the sides, to shoulder height.', 'Lower slower than you lift.'],
     main: {Muscle.frontShoulders},
     helping: {Muscle.upperBack},
     startKg: 2.5,
@@ -449,11 +440,7 @@ enum Exercise {
     level: Level.easy,
     equipment: 'Cable machine, low pulley',
     movement: 'At a low cable, the lifter curls the handle towards the chest.',
-    cues: [
-      'Stand close, elbows by your sides.',
-      'Curl without leaning back.',
-      'Let the handle down slowly.',
-    ],
+    cues: ['Stand close, elbows by your sides.', 'Curl without leaning back.', 'Let the handle down slowly.'],
     main: {Muscle.biceps},
     helping: {},
     startKg: 10,
@@ -499,8 +486,7 @@ enum Exercise {
     gear: Gear.barbell,
     level: Level.hard,
     equipment: 'EZ bar and bench',
-    movement:
-        'Lying on a bench, the lifter lowers a bar to the forehead, then straightens.',
+    movement: 'Lying on a bench, the lifter lowers a bar to the forehead, then straightens.',
     cues: [
       'Start light and keep a firm grip.',
       'Only your forearms move.',
@@ -518,11 +504,7 @@ enum Exercise {
     level: Level.easy,
     equipment: 'Leg press machine',
     movement: 'Seated, the lifter pushes the platform away, then lets the knees bend.',
-    cues: [
-      'Feet flat, about hip width.',
-      'Push through your whole foot.',
-      'Stop before your lower back lifts.',
-    ],
+    cues: ['Feet flat, about hip width.', 'Push through your whole foot.', 'Stop before your lower back lifts.'],
     main: {Muscle.quadriceps, Muscle.glutes},
     helping: {Muscle.hamstrings, Muscle.innerThighs},
     startKg: 40,
@@ -569,11 +551,7 @@ enum Exercise {
     level: Level.easy,
     equipment: 'One dumbbell',
     movement: 'Holding a dumbbell at the chest, the lifter squats down, then stands.',
-    cues: [
-      'Hold the weight close to your chest.',
-      'Sit down between your hips.',
-      'Stand up, whole foot on the floor.',
-    ],
+    cues: ['Hold the weight close to your chest.', 'Sit down between your hips.', 'Stand up, whole foot on the floor.'],
     main: {Muscle.quadriceps, Muscle.glutes},
     helping: {Muscle.innerThighs, Muscle.abs},
     startKg: 7.5,
@@ -828,8 +806,7 @@ enum Exercise {
     gear: Gear.dumbbell,
     level: Level.easy,
     equipment: 'One dumbbell and a bench',
-    movement:
-        'Seated, elbow on the inner thigh, the lifter curls one dumbbell.',
+    movement: 'Seated, elbow on the inner thigh, the lifter curls one dumbbell.',
     cues: [
       'Elbow rests against your inner thigh.',
       'Curl up, turning your little finger up.',
@@ -846,8 +823,7 @@ enum Exercise {
     gear: Gear.bodyweight,
     level: Level.easy,
     equipment: 'A sturdy bench or chair',
-    movement:
-        'Hands on a bench behind the body, the lifter bends the elbows, then presses.',
+    movement: 'Hands on a bench behind the body, the lifter bends the elbows, then presses.',
     cues: [
       'Hands on the edge, fingers forward, hips close.',
       'Bend your elbows straight back.',
@@ -988,8 +964,7 @@ enum Exercise {
     gear: Gear.bodyweight,
     level: Level.easy,
     equipment: 'Floor',
-    movement:
-        'Feet shoulder width apart, the lifter sits the hips back and down, then stands.',
+    movement: 'Feet shoulder width apart, the lifter sits the hips back and down, then stands.',
     cues: [
       'Feet shoulder width, arms forward for balance.',
       'Sit down and back, knees following your toes.',
@@ -1006,8 +981,7 @@ enum Exercise {
     gear: Gear.bodyweight,
     level: Level.easy,
     equipment: 'Floor',
-    movement:
-        'On the back, arms and knees up, the lifter lowers opposite arm and leg.',
+    movement: 'On the back, arms and knees up, the lifter lowers opposite arm and leg.',
     cues: [
       'Press your lower back into the floor.',
       'Lower one arm and the opposite leg slowly.',
@@ -1075,8 +1049,7 @@ enum Exercise {
     gear: Gear.bodyweight,
     level: Level.easy,
     equipment: 'Floor',
-    movement:
-        'Face down, the lifter lifts arms, chest and legs slightly, then lowers.',
+    movement: 'Face down, the lifter lifts arms, chest and legs slightly, then lowers.',
     cues: [
       'Arms long in front, legs straight.',
       'Lift a little, looking at the floor.',

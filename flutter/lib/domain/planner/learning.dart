@@ -57,10 +57,18 @@ String weekdayName(int weekday) => _dayNames[weekday - 1];
 /// Days with at least one working set, up to today, oldest first.
 List<String> _sessionDays(PlannerInput input) {
   final to = dayKey(input.today);
-  return ({for (final s in input.workingSets) if (s.day.compareTo(to) <= 0) s.day}.toList()..sort());
+  return ({
+    for (final s in input.workingSets)
+      if (s.day.compareTo(to) <= 0) s.day,
+  }.toList()..sort());
 }
 
-Suggestions learn(PlannerInput input) {
+/// One answer per input object, so the planner asks the same question once, not once per muscle.
+final _learnMemo = Expando<Suggestions>('learn');
+
+Suggestions learn(PlannerInput input) => _learnMemo[input] ??= _learn(input);
+
+Suggestions _learn(PlannerInput input) {
   final days = _sessionDays(input);
   if (days.length < learnMinSessions) return Suggestions.empty;
   final notes = <String>[];
@@ -151,7 +159,9 @@ Suggestions learn(PlannerInput input) {
     if (last.every((r) => r.every((d) => d == Difficulty.easy))) {
       heavier.add(e);
       notes.add('${e.label} felt easy $difficultyRun sessions running. A little more weight is next.');
-    } else if (last.every((r) => r.where((d) => d == Difficulty.hard || d == Difficulty.failed).length * 2 >= r.length)) {
+    } else if (last.every(
+      (r) => r.where((d) => d == Difficulty.hard || d == Difficulty.failed).length * 2 >= r.length,
+    )) {
       hold.add(e);
       notes.add('${e.label} felt hard $difficultyRun sessions running. Hold this weight for now.');
     }
@@ -198,7 +208,10 @@ List<int> _lastSessionLengths(PlannerInput input, List<String> days) {
   return [
     for (final d in recent)
       () {
-        final times = [for (final s in input.workingSets) if (s.day == d) s.at]..sort();
+        final times = [
+          for (final s in input.workingSets)
+            if (s.day == d) s.at,
+        ]..sort();
         return times.last.difference(times.first).inMinutes + 2;
       }(),
   ];

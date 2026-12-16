@@ -1,4 +1,4 @@
-# Akhada progress
+# Ananta progress
 
 ## Phase 1: research and spike (2026-12-14)
 
@@ -776,3 +776,39 @@ R-phases paused (D18 to D20). Built: planner engine (lib/domain/planner, 51 test
 Evidence did NOT support: 48 h recovery gap, rest-interval figures, beginner/intermediate/advanced set tiers, "all muscles 2x a week". They ship as "App default, adjustable".
 Release: release/akhada-v20.apk (arm64), akhada-v20-32bit.apk. Not run on a phone. Not seen on emulator. Today/Session v19 defects (Strength +kg format) were fixed by the stopped fixer; layout items (dead space on Session, empty Chest bar) NOT re-checked.
 Log: docs/specs/s1-final.log.
+
+## v21 Look and feel foundation + game-look Today (2026-12-16)
+
+Done in this order, targeted tests per step, full suite once at the end (log: docs/specs/v21-final.log).
+1. Sheet bug: reproduced in test/sheet_drift_test.dart (page behind moved x 16 to -74), fixed in lib/motion.dart: page below no longer drifts or dims; canTransitionTo false.
+2. Dark-first tokens (your values), default theme dark, light kept; new `ready` teal token. Contrast: all text/line checks pass; only failure was my own tone-step test: bg/surface/raised of the dark palette step by about 1.09:1 (below my old 1.12 target), so Chalk dark is held to 1.06. Hero is now a raised-tone card; accent only on Start. Orange dark preset updated to #FF6B2C.
+3. Buttons in one file (lib/design/button.dart): AkButton primary/secondary, AkTextAction, AkIconButton (48 dp), AkPill chip (selected = accent, no black pills); haptic on primary; press 0.97/100 ms already existed.
+4. Icons: added up/down (54 icons); row end "+" is a drawn icon; rest bar plus/minus are 48 dp icon buttons with spoken labels. Kept the typographic "x" between sets and reps.
+5. Motion: page 380/240 slide+fade, no drift; sheet 260; tab 160; bar/XP fill 400 (D3 note); stagger 40.
+6. Adjust sheet: bottom Done, live summary line, "Rest per muscle"; This week plan line is the hero; empty state "Nothing logged yet. One set fills a muscle." Today already had its empty line.
+7. Today game look: XP bar, planner reason under the hero title, week as seven rings (fill = done/target, teal when target met, teal dot = rested and ready, dimmed = recovering).
+Screens: docs/mockups/u-v21-today.png, -week, -adjust, -adjust-200 (demo data).
+Not verified: phone, TalkBack, speed. Seen defects left: Energy chips at the right edge on Today; plan says "54 sets over 2 days" for the demo, which looks heavy (check the planner on real data).
+
+## v22 + v23 (2026-12-16) — APK v23 (v22 superseded)
+
+v22 (layout fixes): text-scale cap for pinned bars and tab bar (CapTextScale 1.3), less pinned height at large text, rating tiles scroll into view after a set is saved, no empty bar for zero progress. Its APK was built before a scroll fix; use v23.
+v23 (two tasks in parallel, delivered together): A = Session (next exercises listed, +XP tick 200 ms, calm/game-off hide it) and Summary in the game look (rank emblem, one reward, 400 ms XP bar, read-only week rings, three stats). B = light palette reviewed (no defects seen), body-map ramp widened, Growth "Too early" wording, Settings off-switch outline and tests for every switch, 48 dp target test. Bar track lifted for dark.
+[ran] analyze clean; full suite +647 passed; release/akhada-v23.apk 18.75 MB (versionName 23.0.0). Logs: docs/specs/v23-final.log.
+Left: blocky hands/feet on the body map; Today Energy chips close to the right edge; muscle-page back label depends on shell state (seen only in test script); none of this seen on a phone.
+Next: docs/specs/v24-simulation.md (one-week customer simulation).
+
+## v24 (2026-12-16): leftovers fixed + week / 3-month / 6-month simulation
+
+Fix agent: body-map hands and feet redrawn (smooth mittens, arched feet); Today "Change day" and Energy rows fit at 16 dp and wrap at 200%; light theme of Today/Session/Summary and Growth sub-pages rendered, no defects; test/tap_targets_test.dart (label + 48 dp on Today, This week, Session). TalkBack itself NOT run.
+Simulation (docs/research/week-simulation.md, logs in docs/research/sim-logs/, tests test/simulation_*_test.dart; 4 weeks in the normal suite, 12/26 weeks with --dart-define=SIM_WEEKS=12|26): 3 personas, XP/level/muscle level never fell in 3x182 days, no banned wording, no overflow at 100%/200%, dark/light.
+Fixed from findings: F1 slow Today (planner memoised per input, planner input cached 60 s, learn() no longer per muscle group: PC 12-week 11-page tour 1.7 s, planner calls 0 ms; was 14.4 s for Today alone; phone speed unverified); F3 learning notes flip-flop (root cause: unseen plans counted as "planned"; now recorded only when a planned day is started from This week); F5 abandoned workout earned 0 XP (sets now pay at once, 100 session bonus still needs a finish; Summary measures XP from workout start); F11 week rings caption "12 of 56 sets. Teal dot: rested."; F12 "last trained N days ago" for gaps over 7 days.
+Open for owner decision: F2 Today vs This week plan mismatch; F4 weights after a deload; F6 "Failed" wording; F7 add-exercise taps; F9 Core index; F10 gentler first day back; settings proposals (targets, days, kg/lb, reminders, rest default).
+[ran] analyze clean; full suite +655; release/akhada-v24.apk 18.8 MB (24.0.0). Not run on a phone.
+
+## v25 (2026-12-16): Ananta, planner-led Today, three owner-approved changes
+Owner decisions applied (see decisions.md D21): rename to Ananta (visible text only; package id, database file and class names unchanged); Today follows the week planner (F2); "Back to my heavy weight" (F4); rating "Failed" shown as "Too heavy" (F6); one-tap Add an exercise on the Change day sheet (F7). Customisation held for later. Core index (F9) and gentler first day after a long gap (F10) deferred.
+Changes: `AppData.plan` builds Today from `planWeek` unless a day or muscles were picked by hand (rotation `planFor` stays as fallback and manual path), with the planner's minutes and a "Next planned · Thu" label when the day is not today; new `dayTitle`, `heavierRecently` (pure Dart, 4 tests), `Plan.minutes/date`; Session shows "Back to N kg"; Change day sheet list cap 40% to 60% of the screen and a new "Add an exercise" row.
+Tests: two new Today tests (Today = planner's day, minutes equal; manual day = routine); helpers pin the routine day for tests that are about logging; XP/label expectations updated.
+[ran] `flutter analyze`: No issues found. `flutter test`: 01:02 +661: All tests passed! `flutter build apk --release --split-per-abi`: arm64 17.9 MB. aapt: package app.akhada.akhada, versionCode 2025, versionName 25.0.0, label 'Ananta'. `release/ananta-v25.apk` 18,816,951 bytes (md5 differs from v24); `ananta-v25-32bit.apk` 16,382,455 bytes.
+[unverified] Not run on a phone or emulator. Today's planner-led plan was tested in widget tests only, not looked at on screen (no new screenshots for the "Next planned" label, the Back-to-weight text action or the taller sheet). Speed with months of real data is unverified.

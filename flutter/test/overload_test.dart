@@ -1,3 +1,4 @@
+import 'package:akhada/domain/difficulty.dart';
 import 'package:akhada/domain/exercises.dart';
 import 'package:akhada/domain/overload.dart';
 import 'package:akhada/domain/session.dart';
@@ -16,6 +17,7 @@ SetRecord on(String day, {Exercise e = Exercise.bench, double? kg = 40, int? rep
 );
 
 void main() {
+  heavierRecentlyTests();
   group('next target', () {
     const range = (8, 12);
     Target? next(List<SetRecord> last, [Exercise e = Exercise.bench]) => nextTarget(last, e, range: range);
@@ -156,6 +158,42 @@ void main() {
       expect(back.day, '2026-12-14');
       expect(workout.move(0, -1).items.first.exercise, Exercise.bench);
       expect(Workout.decode('not a workout'), isNull);
+    });
+  });
+}
+
+void heavierRecentlyTests() {
+  group('heavierRecently', () {
+    SetRecord s(int id, String day, double kg, {bool warm = false, Difficulty? d}) => SetRecord(
+      id: id,
+      exercise: Exercise.bench,
+      day: day,
+      at: DateTime.parse(day),
+      kg: kg,
+      reps: 8,
+      difficulty: d,
+      warmUp: warm,
+    );
+    test('offers the heavier weight after a lighter week', () {
+      final all = [s(1, '2026-11-20', 30), s(2, '2026-12-08', 22.5)];
+      expect(heavierRecently(all, Exercise.bench, today: '2026-12-14', aimKg: 22.5, step: 2.5), 30);
+    });
+    test('nothing when the aim is already as heavy', () {
+      final all = [s(1, '2026-11-20', 30), s(2, '2026-12-08', 30)];
+      expect(heavierRecently(all, Exercise.bench, today: '2026-12-14', aimKg: 30, step: 2.5), isNull);
+    });
+    test('ignores warm-ups, Failed sets and anything older than 8 weeks', () {
+      final all = [
+        s(1, '2026-12-01', 60, warm: true),
+        s(2, '2026-12-02', 50, d: Difficulty.failed),
+        s(3, '2026-09-01', 40),
+        s(4, '2026-12-08', 22.5),
+      ];
+      expect(heavierRecently(all, Exercise.bench, today: '2026-12-14', aimKg: 22.5, step: 2.5), isNull);
+    });
+    test('needs at least one step more, and never looks at today', () {
+      final all = [s(1, '2026-12-08', 23), s(2, '2026-12-14', 80)];
+      expect(heavierRecently(all, Exercise.bench, today: '2026-12-14', aimKg: 22.5, step: 2.5), isNull);
     });
   });
 }

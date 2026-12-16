@@ -20,7 +20,8 @@ Iterable<SetRecord> _inWindow(Iterable<SetRecord> sets, DateTime now, Duration? 
 bool _mainIn(SetRecord s, MuscleGroup7 g) => s.exercise.main.any(g.muscles.contains);
 
 /// How much one set counts for a group: 1 for a main muscle, 0.5 for a helping one, else 0.
-double _weight(SetRecord s, MuscleGroup7 g) => _mainIn(s, g) ? 1 : (s.exercise.helping.any(g.muscles.contains) ? 0.5 : 0);
+double _weight(SetRecord s, MuscleGroup7 g) =>
+    _mainIn(s, g) ? 1 : (s.exercise.helping.any(g.muscles.contains) ? 0.5 : 0);
 
 double? _best(Iterable<SetRecord> sets, MuscleGroup7 g) {
   final perExercise = <Exercise, double>{};

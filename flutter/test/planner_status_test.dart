@@ -23,7 +23,10 @@ void main() {
     });
 
     test('an override is clamped to 4 to 30', () {
-      final i = pl.PlannerInput(today: wed, targetOverride: {MuscleGroup7.chest: 40, MuscleGroup7.core: 1, MuscleGroup7.legs: 18});
+      final i = pl.PlannerInput(
+        today: wed,
+        targetOverride: {MuscleGroup7.chest: 40, MuscleGroup7.core: 1, MuscleGroup7.legs: 18},
+      );
       expect(pl.targetFor(i, MuscleGroup7.chest), 30);
       expect(pl.targetFor(i, MuscleGroup7.core), 4);
       expect(pl.targetFor(i, MuscleGroup7.legs), 18);
@@ -70,11 +73,13 @@ void main() {
 
     test('easy sets and warm-ups do not count; remaining never goes under 0', () {
       final s = pl.weekStatus(
-        input(sets: [
-          ...logSets(Exercise.bench, DateTime(2026, 12, 14, 18), 20),
-          logSet(Exercise.squat, DateTime(2026, 12, 14, 18), warmUp: true),
-          logSet(Exercise.squat, DateTime(2026, 12, 14, 19), difficulty: Difficulty.easy),
-        ]),
+        input(
+          sets: [
+            ...logSets(Exercise.bench, DateTime(2026, 12, 14, 18), 20),
+            logSet(Exercise.squat, DateTime(2026, 12, 14, 18), warmUp: true),
+            logSet(Exercise.squat, DateTime(2026, 12, 14, 19), difficulty: Difficulty.easy),
+          ],
+        ),
       );
       expect(s.muscles[MuscleGroup7.chest]!.remaining, 0);
       expect(s.muscles[MuscleGroup7.chest]!.nextExercise, isNull);
@@ -84,7 +89,10 @@ void main() {
 
     test('recovery gap is configurable and clamped', () {
       final base = [logSet(Exercise.bench, wed.subtract(const Duration(hours: 30)))];
-      pl.Recovery at(Duration gap) => pl.weekStatus(pl.PlannerInput(today: wed, sets: base, recoveryGap: gap)).muscles[MuscleGroup7.chest]!.recovery;
+      pl.Recovery at(Duration gap) => pl
+          .weekStatus(pl.PlannerInput(today: wed, sets: base, recoveryGap: gap))
+          .muscles[MuscleGroup7.chest]!
+          .recovery;
       expect(at(const Duration(hours: 48)), pl.Recovery.recovering);
       expect(at(const Duration(hours: 24)), pl.Recovery.rested);
       expect(at(const Duration(hours: 1)), pl.Recovery.rested); // clamped up to 24
@@ -115,8 +123,15 @@ void main() {
 
     test('equipment filter, and exercises done before come first', () {
       final bodyOnly = pl.PlannerInput(today: wed, equipment: {pl.Equipment.bodyweight});
-      expect(pl.closeTheGap(MuscleGroup7.chest, 6, bodyOnly).every((i) => i.exercise.gear == pl.Equipment.bodyweight), isTrue);
-      final before = pl.closeTheGap(MuscleGroup7.chest, 3, input(sets: [logSet(Exercise.dips, DateTime(2026, 12, 1, 10))]));
+      expect(
+        pl.closeTheGap(MuscleGroup7.chest, 6, bodyOnly).every((i) => i.exercise.gear == pl.Equipment.bodyweight),
+        isTrue,
+      );
+      final before = pl.closeTheGap(
+        MuscleGroup7.chest,
+        3,
+        input(sets: [logSet(Exercise.dips, DateTime(2026, 12, 1, 10))]),
+      );
       expect(before.first.exercise, Exercise.dips);
     });
 

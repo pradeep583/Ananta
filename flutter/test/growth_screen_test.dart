@@ -31,30 +31,34 @@ Future<AppData> open(
   await db.into(db.prefs).insert(PrefsCompanion.insert(key: 'onboarded', value: '1'));
   if (style == AppStyle.mitti) await db.into(db.prefs).insert(PrefsCompanion.insert(key: 'style', value: 'mitti'));
   if (seed) {
-    Future<void> set(String ex, String day, double kg, int reps, String? d) => db.into(db.loggedSets).insert(
-      LoggedSetsCompanion.insert(
-        exercise: ex,
-        day: day,
-        at: DateTime.parse('${day}T18:00:00'),
-        kg: Value(kg),
-        reps: Value(reps),
-        difficulty: Value(d),
-      ),
-    );
+    Future<void> set(String ex, String day, double kg, int reps, String? d) => db
+        .into(db.loggedSets)
+        .insert(
+          LoggedSetsCompanion.insert(
+            exercise: ex,
+            day: day,
+            at: DateTime.parse('${day}T18:00:00'),
+            kg: Value(kg),
+            reps: Value(reps),
+            difficulty: Value(d),
+          ),
+        );
     await set('bench', '2026-09-01', 30, 8, 'easy');
     await set('bench', '2026-11-05', 40, 8, 'good');
     await set('bench', '2026-11-20', 45, 8, 'hard');
     await set('bench', '2026-12-10', 50, 8, 'hard');
     await set('row', '2026-12-10', 40, 8, 'failed');
     await set('row', '2026-12-12', 45, 8, null);
-    await db.into(db.sessions).insert(
-      SessionsCompanion.insert(
-        day: '2026-12-10',
-        startedAt: DateTime(2026, 12, 10, 7, 30),
-        finishedAt: Value(DateTime(2026, 12, 10, 8, 18)),
-        title: const Value('Push day'),
-      ),
-    );
+    await db
+        .into(db.sessions)
+        .insert(
+          SessionsCompanion.insert(
+            day: '2026-12-10',
+            startedAt: DateTime(2026, 12, 10, 7, 30),
+            finishedAt: Value(DateTime(2026, 12, 10, 8, 18)),
+            title: const Value('Push day'),
+          ),
+        );
   }
   final data = AppData(db, clock: () => DateTime(2026, 12, 14, 18));
   addTearDown(() async {
@@ -138,7 +142,7 @@ void main() {
   testWidgets('hard felt: legend has icons and counts are text', (tester) async {
     await open(tester);
     await openRow(tester, 'How hard it felt');
-    for (final l in ['Easy', 'Good', 'Hard', 'Failed']) {
+    for (final l in ['Easy', 'Good', 'Hard', 'Too heavy']) {
       expect(find.text(l), findsWidgets, reason: l);
     }
     expect(find.byType(Ico), findsAtLeastNWidgets(4));
@@ -167,7 +171,11 @@ void main() {
       await open(tester, textScale: c.scale, dark: c.dark, reduced: c.reduced, style: c.style);
       expect(tester.takeException(), isNull);
       for (final row in ['Lifts', 'Personal bests', 'How hard it felt', 'Session calendar']) {
-        await tester.scrollUntilVisible(find.text(row), 300, scrollable: find.descendant(of: find.byType(GrowthScreen), matching: find.byType(Scrollable)).first);
+        await tester.scrollUntilVisible(
+          find.text(row),
+          300,
+          scrollable: find.descendant(of: find.byType(GrowthScreen), matching: find.byType(Scrollable)).first,
+        );
         await openRow(tester, row);
         expect(tester.takeException(), isNull, reason: row);
         await tester.tap(find.bySemanticsLabel("Back").first);

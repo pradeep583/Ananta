@@ -18,10 +18,10 @@ enum GrowthRange {
 
   /// Null means all time.
   Duration? get window => switch (this) {
-        GrowthRange.weeks4 => const Duration(days: 28),
-        GrowthRange.weeks12 => const Duration(days: 84),
-        GrowthRange.all => null,
-      };
+    GrowthRange.weeks4 => const Duration(days: 28),
+    GrowthRange.weeks12 => const Duration(days: 84),
+    GrowthRange.all => null,
+  };
 }
 
 class MuscleGrowth {
@@ -53,8 +53,7 @@ Iterable<SetRecord> _working(Iterable<SetRecord> sets, DateTime now, Duration? w
 
 bool _main(SetRecord s, MuscleGroup7 g) => s.exercise.main.any(g.muscles.contains);
 
-double _w(SetRecord s, MuscleGroup7 g) =>
-    _main(s, g) ? 1 : (s.exercise.helping.any(g.muscles.contains) ? 0.5 : 0);
+double _w(SetRecord s, MuscleGroup7 g) => _main(s, g) ? 1 : (s.exercise.helping.any(g.muscles.contains) ? 0.5 : 0);
 
 /// All 7 groups in fixed order. Weekly averages divide by the weeks in the range (all time: weeks
 /// since the first working set, at least 1).
@@ -111,8 +110,7 @@ List<LiftPoint> liftSeries(Iterable<SetRecord> sets, Exercise e, GrowthRange ran
   }
   final days = best.keys.toList()..sort();
   return [
-    for (final d in days)
-      LiftPoint(day: d, e1rm: best[d]!.$1, topKg: best[d]!.$2.kg ?? 0, reps: best[d]!.$2.reps ?? 0),
+    for (final d in days) LiftPoint(day: d, e1rm: best[d]!.$1, topKg: best[d]!.$2.kg ?? 0, reps: best[d]!.$2.reps ?? 0),
   ];
 }
 

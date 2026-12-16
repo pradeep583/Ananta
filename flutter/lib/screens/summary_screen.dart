@@ -5,6 +5,8 @@ import '../data/app_data.dart';
 import '../design/design.dart';
 import '../domain/difficulty.dart';
 import '../domain/game.dart';
+import '../domain/muscle_groups.dart';
+import '../domain/planner/planner.dart' as pl;
 import '../domain/overload.dart';
 import '../domain/session.dart';
 import '../domain/training.dart';
@@ -41,43 +43,93 @@ class _SummaryScreenState extends State<SummaryScreen> {
   // Taken once: the summary is of the moment the workout was finished.
   late final DateTime _finished = widget.data.now;
 
-  /// The one reward: XP count-up, the level bar and where it stands. A level-up is the same moment.
+  /// The one reward moment: the rank emblem, the level (a level-up is this same moment, played once),
+  /// the XP gained counting up and the bar filling. Nothing else celebrates.
   Widget _xp(Tokens t) {
     final data = widget.data;
-    final at = levelFor(data.xp);
     final leveled = data.level > widget.levelBefore;
     final newRank = Rank.at(data.level) != Rank.at(widget.levelBefore);
     if (leveled && !_clicked) {
       _clicked = true;
       Haptics.click();
     }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Center(
+          child: RankBadge(rank: data.rank.index, level: data.level, large: true),
+        ),
+        const SizedBox(height: Space.s),
+        Center(
+          child: leveled
+              ? LevelUp(level: data.level)
+              : Text('${data.rank.label} · Level ${data.level}', style: Type.label.copyWith(color: t.muted)),
+        ),
+        if (leveled && newRank)
+          Text(
+            '${data.rank.label} now.',
+            style: Type.heading.copyWith(color: t.ink),
+            textAlign: TextAlign.center,
+          ),
+      ],
+    );
+  }
+
+  /// The XP gained, counting up, and the bar filling over 400 ms.
+  Widget _xpPanel(Tokens t) {
+    final data = widget.data;
+    final at = levelFor(data.xp);
     final gained = data.xp - widget.xpBefore;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AkPanel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                label: '+$gained XP',
+                excludeSemantics: true,
+                child: CountUp(
+                  value: gained,
+                  builder: (context, shown) => Text('+$shown XP', style: Type.big.copyWith(color: t.accentText)),
+                ),
+              ),
+              const SizedBox(height: Space.s),
+              AkBar(
+                value: at.step == 0 ? 0 : at.into / at.step,
+                count: '${at.into} of ${at.step} to level ${data.level + 1}',
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// The week as seven rings, read-only: where each muscle stands now.
+  Widget _rings(Tokens t) {
+    final data = widget.data;
+    if (!data.loaded) return const SizedBox.shrink();
+    final status = pl.weekStatus(data.plannerInputs());
+    final items = <RingItem>[
+      for (final g in MuscleGroup7.values)
+        RingItem(
+          icon: AkIcon.values.asNameMap()[g.name]!,
+          label: '${g.label}, ${status.muscles[g]!.done.round()} of ${status.muscles[g]!.target.round()} sets',
+          fraction: status.muscles[g]!.target <= 0 ? 0 : status.muscles[g]!.done / status.muscles[g]!.target,
+          recovering: status.muscles[g]!.recovery == pl.Recovery.recovering,
+          ready: status.muscles[g]!.recovery != pl.Recovery.recovering && status.muscles[g]!.remaining > 0,
+        ),
+    ];
     return AkPanel(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Semantics(
-            label: '+$gained XP',
-            excludeSemantics: true,
-            child: CountUp(
-              value: gained,
-              builder: (context, shown) => Text('+$shown XP', style: Type.big.copyWith(color: t.accentText)),
-            ),
-          ),
-          const SizedBox(height: Space.m),
-          if (leveled) ...[
-            Center(child: LevelUp(level: data.level)),
-            if (newRank)
-              Padding(
-                padding: const EdgeInsets.only(top: Space.s),
-                child: Text('${data.rank.label} now.', style: Type.heading, textAlign: TextAlign.center),
-              ),
-            const SizedBox(height: Space.m),
-          ],
-          AkBar(
-            value: at.step == 0 ? 0 : at.into / at.step,
-            count: '${data.rank.label} · Level ${data.level} · ${at.into} of ${at.step} to level ${data.level + 1}',
-          ),
+          Text('This week', style: Type.heading.copyWith(color: t.ink)),
+          const SizedBox(height: Space.s),
+          WeekRings(items: items),
         ],
       ),
     );
@@ -168,13 +220,16 @@ class _SummaryScreenState extends State<SummaryScreen> {
     ];
     final gained = widget.data.xp - widget.xpBefore;
     final large = MediaQuery.textScalerOf(context).scale(16) > 20;
-    final sets = '${today.length} ${today.length == 1 ? 'set' : 'sets'}';
+    final game = widget.data.showXp && gained > 0;
     final stats = [
-      AkPanel(
-        child: AkStat(big: '$hard', caption: hard == 1 ? 'Hard set' : 'Hard sets'),
+      CountUp(
+        value: today.length,
+        builder: (_, shown) => AkStat(big: '$shown', caption: today.length == 1 ? 'Set' : 'Sets'),
       ),
-      AkPanel(
-        child: AkStat(big: '${today.length}', caption: today.length == 1 ? 'Set' : 'Sets'),
+      AkStat(big: '$hard', caption: hard == 1 ? 'Hard set' : 'Hard sets'),
+      CountUp(
+        value: minutes,
+        builder: (_, shown) => AkStat(big: '$shown', caption: 'Min'),
       ),
     ];
     final note = growth ?? (bests.isNotEmpty ? 'Best yet: ${bests.first}' : null);
@@ -183,8 +238,8 @@ class _SummaryScreenState extends State<SummaryScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(child: _TickDisc()),
-          const SizedBox(height: Space.l),
+          if (game) _xp(t) else Center(child: _TickDisc()),
+          const SizedBox(height: Space.m),
           Semantics(
             header: true,
             child: Text(
@@ -193,21 +248,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
               textAlign: TextAlign.center,
             ),
           ),
-          const SizedBox(height: Space.xs),
-          Semantics(
-            label: '${w.title} · $minutes min · $sets',
-            excludeSemantics: true,
-            child: CountUp(
-              value: minutes,
-              builder: (context, shownMinutes) => CountUp(
-                value: today.length,
-                builder: (context, shownSets) => Text(
-                  '${w.title} · $shownMinutes min · $shownSets ${today.length == 1 ? 'set' : 'sets'}',
-                  style: Type.body.copyWith(color: t.muted),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ),
+          Text(
+            w.title,
+            style: Type.body.copyWith(color: t.muted),
+            textAlign: TextAlign.center,
           ),
           if (widget.data.problem != null)
             Text(
@@ -215,21 +259,25 @@ class _SummaryScreenState extends State<SummaryScreen> {
               style: Type.body.copyWith(color: t.muted),
               textAlign: TextAlign.center,
             ),
-          if (widget.data.showXp && gained > 0) ...[const SizedBox(height: Space.xl), _xp(t)],
+          if (game) ...[const SizedBox(height: Space.m), _xpPanel(t), const SizedBox(height: Space.m), _rings(t)],
           const SizedBox(height: Space.m),
-          if (large) ...[
-            stats[0],
-            const SizedBox(height: Space.s),
-            stats[1],
-          ] else
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: stats[0]),
-                const SizedBox(width: Space.m),
-                Expanded(child: stats[1]),
-              ],
-            ),
+          AkPanel(
+            child: large
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final s in stats)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: Space.s),
+                          child: s,
+                        ),
+                    ],
+                  )
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [for (final s in stats) Expanded(child: s)],
+                  ),
+          ),
           if (note != null) ...[
             const SizedBox(height: Space.m),
             Text(

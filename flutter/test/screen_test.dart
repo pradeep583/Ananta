@@ -26,6 +26,7 @@ Future<AppData> open(
   bool seenToday = false,
   bool firstRun = false,
   bool highContrast = false,
+  bool rotation = true,
 }) async {
   tester.view.physicalSize = const Size(1080, 2340);
   tester.view.devicePixelRatio = 3;
@@ -40,6 +41,9 @@ Future<AppData> open(
   final db = AppDatabase(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
   // Queued before the app starts listening, so the first read already sees it.
   if (!firstRun) db.into(db.prefs).insert(PrefsCompanion.insert(key: 'onboarded', value: '1'));
+  // Most tests are about logging and screens, so they pin today's routine day (a manual pick) to stay
+  // deterministic. Pass rotation: false to see what the week planner offers.
+  if (rotation) db.into(db.prefs).insert(PrefsCompanion.insert(key: 'dayIndex', value: '2026-12-14:0'));
   final data = AppData(db, clock: () => DateTime(2026, 12, 14, 18));
   addTearDown(() async {
     data.dispose();
@@ -105,6 +109,20 @@ Future<void> scrollTo(WidgetTester tester, Finder finder) async {
   await settle(tester);
 }
 
+/// The header's Options pill scrolls away with the page when an exercise is brought into view;
+/// scroll up (then down) until it is built.
+Future<void> revealOptions(WidgetTester tester, Finder f) async {
+  final list = find.byType(Scrollable).first;
+  for (var i = 0; i < 12 && f.evaluate().isEmpty; i++) {
+    await tester.drag(list, const Offset(0, 300));
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  for (var i = 0; i < 12 && f.evaluate().isEmpty; i++) {
+    await tester.drag(list, const Offset(0, -300));
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+}
+
 void main() {
   // Tests get no "first frame is on screen" report, so the intro starts on its 2 s fallback.
   Future<void> startIntro(WidgetTester tester) => tester.pump(const Duration(milliseconds: 1500));
@@ -113,11 +131,11 @@ void main() {
     await open(tester, intro: true);
     await startIntro(tester);
     await settle(tester);
-    expect(find.text('AKHADA'), findsOneWidget, reason: 'still playing 0.5 s in');
+    expect(find.text('ANANTA'), findsOneWidget, reason: 'still playing 0.5 s in');
     for (var i = 0; i < 5; i++) {
       await tester.pump(const Duration(milliseconds: 500));
     }
-    expect(find.text('AKHADA'), findsNothing);
+    expect(find.text('ANANTA'), findsNothing);
     expect(find.text('Start workout'), findsOneWidget);
   });
 
@@ -125,23 +143,23 @@ void main() {
     await open(tester, intro: true, seenToday: true);
     await startIntro(tester);
     await settle(tester);
-    expect(find.text('AKHADA'), findsNothing);
+    expect(find.text('ANANTA'), findsNothing);
     expect(find.text('Start workout'), findsOneWidget);
   });
 
   testWidgets('a tap skips the intro', (tester) async {
     await open(tester, intro: true);
-    await tap(tester, find.text('AKHADA'));
-    expect(find.text('AKHADA'), findsNothing);
+    await tap(tester, find.text('ANANTA'));
+    expect(find.text('ANANTA'), findsNothing);
     // The fallback must not start it again.
     await startIntro(tester);
     await settle(tester);
-    expect(find.text('AKHADA'), findsNothing);
+    expect(find.text('ANANTA'), findsNothing);
   });
 
   testWidgets('no intro when animations are removed', (tester) async {
     await open(tester, intro: true, reduced: true);
-    expect(find.text('AKHADA'), findsNothing);
+    expect(find.text('ANANTA'), findsNothing);
     expect(find.text('Start workout'), findsOneWidget);
   });
 
@@ -320,6 +338,7 @@ void main() {
     await tester.ensureVisible(find.textContaining(second.label));
     await settle(tester);
     await tap(tester, find.textContaining(second.label));
+    await revealOptions(tester, find.bySemanticsLabel('Options for ${second.label}'));
     await tester.ensureVisible(find.bySemanticsLabel('Options for ${second.label}'));
     await settle(tester);
     await tap(tester, find.bySemanticsLabel('Options for ${second.label}'));
@@ -344,6 +363,7 @@ void main() {
     await tap(tester, find.bySemanticsLabel('Log set'));
     expect(data.sets.single.exercise, second);
     expect(find.bySemanticsLabel('Log set'), findsOneWidget);
+    await revealOptions(tester, find.bySemanticsLabel('Options for ${second.label}'));
     expect(find.bySemanticsLabel('Options for ${second.label}'), findsOneWidget);
   });
 
@@ -399,7 +419,7 @@ void main() {
     await scrollTo(tester, find.text('Start workout'));
     await tap(tester, find.text('Start workout'));
     await tap(tester, find.bySemanticsLabel('Log set'));
-    expect(data.xp, 0, reason: 'nothing until finished');
+    expect(data.xp, 10, reason: 'v24: a set pays 10 at once; the 100 session bonus waits for the finish');
     await tapFinish(tester);
     expect(data.xp, 110);
     await settle(tester);
@@ -459,7 +479,11 @@ void main() {
     expect(data.workout!.items.single.sets, 1);
     await tap(tester, find.bySemanticsLabel('Log set'));
     await tapFinish(tester);
-    expect(data.xp, 260, reason: 'session 100, one set 10, welcome back 150');
+    expect(
+      data.xp,
+      270,
+      reason: 'the old set 10 (v24: sets pay even unfinished), session 100, one set 10, welcome back 150',
+    );
   });
 
   testWidgets('opening the keyboard keeps the field and what was typed', (tester) async {
@@ -506,7 +530,9 @@ void main() {
   testWidgets('a quick tap still shows as pressed', (tester) async {
     await open(tester);
     double shown() => tester
-        .widget<AnimatedOpacity>(find.ancestor(of: find.text('Change day'), matching: find.byType(AnimatedOpacity)).first)
+        .widget<AnimatedOpacity>(
+          find.ancestor(of: find.text('Change day'), matching: find.byType(AnimatedOpacity)).first,
+        )
         .opacity;
     await tester.tap(find.text('Change day'));
     await tester.pump(const Duration(milliseconds: 16));
@@ -607,7 +633,9 @@ void main() {
     for (var set = 1; set <= items.first.sets; set++) {
       await tap(tester, find.bySemanticsLabel('Log set'));
     }
-    final next = find.text(items[1].exercise.label); // the open exercise's name; the header above may have scrolled away
+    final next = find.text(
+      items[1].exercise.label,
+    ); // the open exercise's name; the header above may have scrolled away
     expect(next, findsOneWidget);
     expect(tester.getTopLeft(next).dy, inInclusiveRange(0, 400));
     expect(tester.takeException(), isNull);

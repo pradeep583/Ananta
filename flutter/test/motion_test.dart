@@ -20,7 +20,10 @@ Widget host(Widget child, {bool still = false}) => MediaQuery(
     textDirection: TextDirection.ltr,
     child: StyleScope(
       style: AppStyle.chalk,
-      child: Align(alignment: Alignment.topLeft, child: SizedBox(width: 360, child: child)),
+      child: Align(
+        alignment: Alignment.topLeft,
+        child: SizedBox(width: 360, child: child),
+      ),
     ),
   ),
 );
@@ -85,8 +88,10 @@ void main() {
   });
 
   testWidgets('count-up ends on the exact value; reduced motion shows it at once', (tester) async {
-    Widget count(int v, {bool still = false}) =>
-        host(CountUp(value: v, builder: (_, n) => Text('n=$n')), still: still);
+    Widget count(int v, {bool still = false}) => host(
+      CountUp(value: v, builder: (_, n) => Text('n=$n')),
+      still: still,
+    );
     await tester.pumpWidget(count(137));
     expect(find.text('n=0'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 150));
@@ -116,9 +121,7 @@ void main() {
   });
 
   testWidgets('body map fill eases between steps in 260 ms and leaves no ticker', (tester) async {
-    Widget map(int step) => host(
-      BodyMap(steps: {MuscleGroup7.values.first: step}, onTap: (_) {}),
-    );
+    Widget map(int step) => host(BodyMap(steps: {MuscleGroup7.values.first: step}, onTap: (_) {}));
     await tester.pumpWidget(map(1));
     await tester.pump(const Duration(milliseconds: 270));
     await tester.pumpWidget(map(3));
@@ -180,10 +183,11 @@ void main() {
     await tester.pumpWidget(
       host(SummaryScreen(data: data, workout: workout, session: id!, xpBefore: 0, levelBefore: 1)),
     );
-    expect(find.text('Push · 0 min · 0 sets'), findsOneWidget);
+    expect(find.text('Push'), findsOneWidget);
     expect(find.text('+0 XP'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 320));
-    expect(find.text('Push · 25 min · 4 sets'), findsOneWidget);
+    expect(find.text('25'), findsOneWidget, reason: 'minutes');
+    expect(find.text('4'), findsOneWidget, reason: 'sets');
     expect(find.text('+140 XP'), findsOneWidget);
   });
 }

@@ -79,6 +79,10 @@ Map<String, int> earned({
     for (final key in ledger.keys)
       if (key.startsWith('back:')) key.substring(5),
   ];
+  // Sets count even when the workout was left unfinished; the session bonus needs a finished one.
+  for (final day in trained) {
+    if (!done.contains(day)) out['sets:$day'] = setXp * (byDay[day]! > setsPerDay ? setsPerDay : byDay[day]!);
+  }
   for (final day in done) {
     out['session:$day'] = sessionXp;
     out['sets:$day'] = setXp * (byDay[day]! > setsPerDay ? setsPerDay : byDay[day]!);

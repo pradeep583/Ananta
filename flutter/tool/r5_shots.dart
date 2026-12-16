@@ -63,7 +63,9 @@ Future<void> _demo(AppDatabase db, bool demo) async {
   var day = DateTime(2026, 11, 5, 7, 30);
   for (var week = 0; week < 6; week++) {
     final dayStr = '${day.year}-${'${day.month}'.padLeft(2, '0')}-${'${day.day}'.padLeft(2, '0')}';
-    await db.into(db.sessions).insert(
+    await db
+        .into(db.sessions)
+        .insert(
           SessionsCompanion.insert(
             day: dayStr,
             startedAt: day,
@@ -79,7 +81,9 @@ Future<void> _demo(AppDatabase db, bool demo) async {
     ]) {
       for (var set = 0; set < n; set++) {
         final at = day.add(Duration(minutes: set * 3));
-        await db.into(db.loggedSets).insert(
+        await db
+            .into(db.loggedSets)
+            .insert(
               LoggedSetsCompanion.insert(
                 exercise: e,
                 day: dayStr,
@@ -123,7 +127,12 @@ Future<void> _run(
     data.dispose();
     await db.close();
   });
-  await tester.pumpWidget(RepaintBoundary(key: _key, child: AkhadaApp(data: data, intro: false)));
+  await tester.pumpWidget(
+    RepaintBoundary(
+      key: _key,
+      child: AkhadaApp(data: data, intro: false),
+    ),
+  );
   await _settle(tester);
   await data.setStyle(style);
   if (accent != null) await data.setAccent(accent);
@@ -164,10 +173,27 @@ void main() {
     (AppStyle.mitti, true),
   ]) {
     final tag = '${style.name}-${dark ? 'dark' : 'light'}';
-    testWidgets('r5 shots $tag', (tester) => _run(tester, tag, dark: dark, style: style, growthPages: style == AppStyle.chalk && !dark));
+    testWidgets(
+      'r5 shots $tag',
+      (tester) => _run(tester, tag, dark: dark, style: style, growthPages: style == AppStyle.chalk && !dark),
+    );
   }
-  testWidgets('r5 empty', (tester) => _run(tester, 'chalk-light-empty', dark: false, style: AppStyle.chalk, demo: false, growthPages: false));
-  testWidgets('r5 200pct', (tester) => _run(tester, 'chalk-light-200pct', dark: false, style: AppStyle.chalk, scale: 2, growthPages: true));
-  testWidgets('r5 reduced', (tester) => _run(tester, 'chalk-light-reduced', dark: false, style: AppStyle.chalk, reduced: true, growthPages: true));
-  testWidgets('r5 teal', (tester) => _run(tester, 'chalk-light-teal', dark: false, style: AppStyle.chalk, accent: AppAccent.teal, growthPages: true));
+  testWidgets(
+    'r5 empty',
+    (tester) => _run(tester, 'chalk-light-empty', dark: false, style: AppStyle.chalk, demo: false, growthPages: false),
+  );
+  testWidgets(
+    'r5 200pct',
+    (tester) => _run(tester, 'chalk-light-200pct', dark: false, style: AppStyle.chalk, scale: 2, growthPages: true),
+  );
+  testWidgets(
+    'r5 reduced',
+    (tester) =>
+        _run(tester, 'chalk-light-reduced', dark: false, style: AppStyle.chalk, reduced: true, growthPages: true),
+  );
+  testWidgets(
+    'r5 teal',
+    (tester) =>
+        _run(tester, 'chalk-light-teal', dark: false, style: AppStyle.chalk, accent: AppAccent.teal, growthPages: true),
+  );
 }

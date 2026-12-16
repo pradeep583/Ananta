@@ -34,7 +34,7 @@ enum AkIcon {
   easy('Easy'),
   good('Good'),
   hard('Hard'),
-  failed('Failed'),
+  failed('Too heavy'),
   // Exercise level
   levelEasy('Easy exercise'),
   levelMedium('Medium exercise'),

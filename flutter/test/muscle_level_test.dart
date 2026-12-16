@@ -7,7 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 var _id = 0;
 List<SetRecord> sets(Exercise e, int n, {bool warm = false}) => [
-  for (var i = 0; i < n; i++) SetRecord(id: ++_id, exercise: e, day: '2026-12-01', at: DateTime(2026, 12), kg: 40, reps: 8, warmUp: warm),
+  for (var i = 0; i < n; i++)
+    SetRecord(id: ++_id, exercise: e, day: '2026-12-01', at: DateTime(2026, 12), kg: 40, reps: 8, warmUp: warm),
 ];
 
 void main() {

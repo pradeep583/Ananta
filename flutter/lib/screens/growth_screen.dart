@@ -241,7 +241,7 @@ class _Hero extends StatelessWidget {
   }
 }
 
-/// "Easy 2, Good 5, Hard 3, Failed 1".
+/// "Easy 2, Good 5, Hard 3, Too heavy 1".
 String countsLine(HardnessWeek w) => [for (final e in w.counts.entries) '${e.key.label} ${e.value}'].join(', ');
 
 /// "Mon 14 Dec, Evening, 48 min".
@@ -279,8 +279,9 @@ class _MuscleRow extends StatelessWidget {
     final t = Ak.tokens(context);
     final g = growth.group;
     final b = growth.before, a = growth.after;
+    final g0 = growth.hardSets.round();
     final chip = (b == null || a == null)
-        ? Text('no data yet', style: Type.label.copyWith(color: t.muted))
+        ? Text(g0 > 0 ? 'Too early' : 'no data yet', style: Type.label.copyWith(color: t.muted))
         : DeltaChip(kg: a.roundToDouble() - b.roundToDouble());
     final big = MediaQuery.textScalerOf(context).scale(16) > 24;
     return AkPress(

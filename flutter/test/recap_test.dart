@@ -71,8 +71,18 @@ void main() {
       [s('2026-12-13')],
       before: today,
       sessions: [
-        (day: '2026-12-12', title: 'Other', startedAt: DateTime(2026, 12, 12, 9), finishedAt: DateTime(2026, 12, 12, 10)),
-        (day: '2026-12-13', title: 'Push day', startedAt: DateTime(2026, 12, 13, 9), finishedAt: DateTime(2026, 12, 13, 9, 47)),
+        (
+          day: '2026-12-12',
+          title: 'Other',
+          startedAt: DateTime(2026, 12, 12, 9),
+          finishedAt: DateTime(2026, 12, 12, 10),
+        ),
+        (
+          day: '2026-12-13',
+          title: 'Push day',
+          startedAt: DateTime(2026, 12, 13, 9),
+          finishedAt: DateTime(2026, 12, 13, 9, 47),
+        ),
       ],
     )!;
     expect(r.title, 'Push day');

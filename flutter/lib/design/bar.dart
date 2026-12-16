@@ -29,7 +29,7 @@ class AkBar extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            ColoredBox(color: t.pressed),
+            ColoredBox(color: Color.lerp(t.pressed, t.ink, 0.12)!),
             if (v > 0)
               TweenAnimationBuilder<double>(
                 tween: Tween(begin: still ? v : 0, end: v),

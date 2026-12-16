@@ -8,7 +8,9 @@ void main() {
   for (final (name, scale) in [('100% text', 1.0)]) {
     testWidgets('Adjust sheet leaves the page behind in place: $name', (tester) async {
       await w.openWeek(tester, textScale: scale);
-      final title = find.descendant(of: find.byType(WeekScreen), matching: find.text('This week', skipOffstage: false)).first;
+      final title = find
+          .descendant(of: find.byType(WeekScreen), matching: find.text('This week', skipOffstage: false))
+          .first;
       final before = tester.getTopLeft(title);
       final sizeBefore = tester.getSize(title);
       await tester.tap(find.text('Adjust').first, warnIfMissed: false);
