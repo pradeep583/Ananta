@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same mark as lib/logo/logo.dart. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M34,81L74,81" android:strokeColor="#161513" android:strokeWidth="2" android:strokeLineCap="round" android:strokeAlpha="0.35" />
+    <path android:pathData="M38,77L54,32L70,77" android:strokeColor="#161513" android:strokeWidth="9" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M26,58h56a2,2 0 0 1 2,2v0a2,2 0 0 1 -2,2h-56a2,2 0 0 1 -2,-2v-0a2,2 0 0 1 2,-2z" android:fillColor="#E8541E" />
+    <path android:pathData="M31,48h2a2,2 0 0 1 2,2v20a2,2 0 0 1 -2,2h-2a2,2 0 0 1 -2,-2v-20a2,2 0 0 1 2,-2z" android:fillColor="#E8541E" />
+    <path android:pathData="M75,48h2a2,2 0 0 1 2,2v20a2,2 0 0 1 -2,2h-2a2,2 0 0 1 -2,-2v-20a2,2 0 0 1 2,-2z" android:fillColor="#E8541E" />
+    <path android:pathData="M25.95,53h0.5a2,2 0 0 1 2,2v10a2,2 0 0 1 -2,2h-0.5a2,2 0 0 1 -2,-2v-10a2,2 0 0 1 2,-2z" android:fillColor="#E8541E" />
+    <path android:pathData="M81.55,53h0.5a2,2 0 0 1 2,2v10a2,2 0 0 1 -2,2h-0.5a2,2 0 0 1 -2,-2v-10a2,2 0 0 1 2,-2z" android:fillColor="#E8541E" />
+</vector>

@@ -9,13 +9,11 @@ import 'scene.dart';
 /// The looping figure with pause and half speed. With "remove animations" on, it shows the start
 /// and bottom positions side by side until the reader asks for motion.
 class FormFigure extends StatefulWidget {
-  const FormFigure({super.key, required this.exercise, required this.description, this.loop, this.controls = true});
+  const FormFigure({super.key, required this.exercise, required this.description, this.controls = true});
 
   final Exercise exercise;
   final String description;
 
-  /// Replaces the painted loop (used by the Rive comparison).
-  final Widget Function(bool paused, bool slow)? loop;
   final bool controls;
 
   @override
@@ -33,7 +31,7 @@ class _FormFigureState extends State<FormFigure> with SingleTickerProviderStateM
   bool get _reduced => MediaQuery.disableAnimationsOf(context) && !_forceMotion;
 
   void _run() {
-    if (_paused || _reduced || widget.loop != null) {
+    if (_paused || _reduced) {
       _controller.stop();
     } else {
       _controller.duration = cycle * (_slow ? 2 : 1);
@@ -86,7 +84,10 @@ class _FormFigureState extends State<FormFigure> with SingleTickerProviderStateM
           child: reduced
               ? Row(
                   children: [
-                    for (final (name, depth) in const [('Start', 0.0), ('Bottom', 1.0)])
+                    for (final (name, depth) in [
+                      (widget.exercise.startLabel, 0.0),
+                      if (!widget.exercise.timed) (widget.exercise.endLabel, 1.0),
+                    ])
                       Expanded(
                         child: Column(
                           children: [
@@ -97,9 +98,7 @@ class _FormFigureState extends State<FormFigure> with SingleTickerProviderStateM
                       ),
                   ],
                 )
-              : widget.loop == null
-              ? _stage(t)
-              : AspectRatio(aspectRatio: stageWidth / stageHeight, child: widget.loop!(_paused, _slow)),
+              : _stage(t),
         ),
         if (widget.controls)
           Padding(

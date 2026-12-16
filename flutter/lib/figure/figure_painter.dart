@@ -47,6 +47,15 @@ class FigurePainter extends CustomPainter {
 
     final paint = Paint()..strokeCap = StrokeCap.round;
     for (final (part, layers) in _partsOf(exercise)) {
+      if (part.line?.call(depth) case (final from, final to)) {
+        final layer = layers.first.$1;
+        paint
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = layer.width
+          ..color = _color(layer.stroke!);
+        canvas.drawLine(Offset(from.$1, from.$2), Offset(to.$1, to.$2), paint);
+        continue;
+      }
       final at = part.at?.call(depth) ?? Placed.none;
       canvas.save();
       canvas.translate(at.x, at.y);
