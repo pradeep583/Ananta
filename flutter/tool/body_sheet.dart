@@ -38,7 +38,16 @@ void _icons() {
     tester.view.physicalSize = const Size(1300, 520);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    const names = [AkIcon.chest, AkIcon.back, AkIcon.shoulders, AkIcon.biceps, AkIcon.triceps, AkIcon.legs, AkIcon.core, AkIcon.settings];
+    const names = [
+      AkIcon.chest,
+      AkIcon.back,
+      AkIcon.shoulders,
+      AkIcon.biceps,
+      AkIcon.triceps,
+      AkIcon.legs,
+      AkIcon.core,
+      AkIcon.settings,
+    ];
     Widget row(AppStyle style, Brightness b) => ColoredBox(
       color: Tokens.resolve(style, b).bg,
       child: StyleScope(
@@ -52,7 +61,15 @@ void _icons() {
                 for (final size in [20.0, 24.0, 32.0, 56.0])
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: Row(children: [for (final n in names) Padding(padding: const EdgeInsets.only(right: 12), child: Ico(n, size: size))]),
+                    child: Row(
+                      children: [
+                        for (final n in names)
+                          Padding(
+                            padding: const EdgeInsets.only(right: 12),
+                            child: Ico(n, size: size),
+                          ),
+                      ],
+                    ),
                   ),
               ],
             ),
@@ -111,7 +128,9 @@ void _sheet(String name, Tokens t, {bool empty = false}) {
               color: t.surface,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [for (final w in [240.0, 150.0, 28.0]) ...[body(w, true), body(w, false)]],
+                children: [
+                  for (final w in [240.0, 150.0, 28.0]) ...[body(w, true), body(w, false)],
+                ],
               ),
             ),
           ),

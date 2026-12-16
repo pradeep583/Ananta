@@ -71,10 +71,11 @@ Target? nextTargetFor(List<SetRecord> all, Exercise e, {required (int, int) rang
   final base = nextTarget(last, e, range: range, step: step);
   if (base == null || e.timed) return base;
   final (low, high) = range;
-  final sets = [...last]..sort((a, b) {
-    final t = a.at.compareTo(b.at);
-    return t != 0 ? t : a.id.compareTo(b.id);
-  });
+  final sets = [...last]
+    ..sort((a, b) {
+      final t = a.at.compareTo(b.at);
+      return t != 0 ? t : a.id.compareTo(b.id);
+    });
   final kg = _topKg(sets);
   int fewestAt(double w, Iterable<SetRecord> from) =>
       from.where((s) => (s.kg ?? 0) == w).fold(1000, (m, s) => (s.reps ?? 0) < m ? (s.reps ?? 0) : m);
@@ -99,6 +100,29 @@ Target? nextTargetFor(List<SetRecord> all, Exercise e, {required (int, int) rang
     }
   }
   return base;
+}
+
+/// A heavier working weight lifted in the 8 weeks before [today] than [aimKg], by at least one [step],
+/// or null. The aim follows the last session, so after a lighter week it stays low; this lets the
+/// user go back to the heavier weight with one tap. A suggestion only: never forced, never lowers
+/// anything. Warm-ups, Failed sets, timed and bodyweight work do not count.
+double? heavierRecently(
+  Iterable<SetRecord> all,
+  Exercise e, {
+  required String today,
+  required double aimKg,
+  required double step,
+}) {
+  if (e.timed) return null;
+  final from = DateTime.parse(today).subtract(const Duration(days: 56));
+  double best = 0;
+  for (final s in all) {
+    if (s.exercise != e || s.warmUp || s.difficulty == Difficulty.failed) continue;
+    if (s.day.compareTo(today) >= 0 || DateTime.parse(s.day).isBefore(from)) continue;
+    final kg = s.kg ?? 0;
+    if (kg > best) best = kg;
+  }
+  return best >= aimKg + step - 1e-9 && best > 0 ? best : null;
 }
 
 /// Epley's estimate of a one-rep best. Only for 1 to 10 reps, where the formulas roughly agree.

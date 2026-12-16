@@ -110,7 +110,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       blocks: [
         YouRow(
           flat: true,
-          icon: AkIcon.check,
+          icon: AkIcon.today,
           label: 'Sessions a week',
           control: _Stepper(value: _data.weeklyGoal, onChange: (by) => _data.setWeeklyGoal(_data.weeklyGoal + by)),
         ),
@@ -396,7 +396,12 @@ class _Switch extends StatelessWidget {
           child: Container(
             width: 52,
             height: 32,
-            decoration: BoxDecoration(color: value ? t.ink : t.pressed, borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(
+              color: value ? t.ink : t.pressed,
+              borderRadius: BorderRadius.circular(16),
+              // Off: a 3:1 outline so the track reads on a light card too.
+              border: value ? null : Border.all(color: t.control, width: 2),
+            ),
             child: AnimatedAlign(
               duration: still ? Duration.zero : const Duration(milliseconds: 200),
               curve: Curves.easeOutCubic,

@@ -12,7 +12,7 @@ import 'parts.dart' show Tick, tickMark;
 import 'settings_screen.dart';
 
 /// Shown in About. Keep in step with pubspec.yaml.
-const akhadaVersion = '20.0.0';
+const akhadaVersion = '25.0.0';
 
 class YouScreen extends StatelessWidget {
   const YouScreen({super.key, required this.data});
@@ -393,7 +393,7 @@ class AboutScreen extends StatelessWidget {
         const YouRow(
           icon: AkIcon.offline,
           label: 'Stored on this phone',
-          detail: 'No account. Akhada sends nothing, but your phone\'s Google backup may keep a copy.',
+          detail: 'No account. Ananta sends nothing, but your phone\'s Google backup may keep a copy.',
         ),
         const YouRow(icon: AkIcon.good, label: 'For people 18 and over.'),
         const YouRow(icon: AkIcon.info, label: 'General guidance for healthy adults, not medical advice.'),

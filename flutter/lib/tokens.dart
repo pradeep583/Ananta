@@ -194,11 +194,8 @@ class Tokens {
     );
   }
 
-  static Tokens of(BuildContext context) => resolve(
-    StyleScope.of(context),
-    MediaQuery.platformBrightnessOf(context),
-    accent: StyleScope.accentOf(context),
-  );
+  static Tokens of(BuildContext context) =>
+      resolve(StyleScope.of(context), MediaQuery.platformBrightnessOf(context), accent: StyleScope.accentOf(context));
 }
 
 /// Spacing scale: nothing outside it.

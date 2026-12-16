@@ -23,6 +23,6 @@ List<Exercise> exercisesFor(Set<MuscleGroup7> groups, {Set<Gear>? gear}) {
 
 /// The groups of an exercise's main muscles.
 Set<MuscleGroup7> groupsOf(Exercise e) => {
-      for (final g in MuscleGroup7.values)
-        if (g.muscles.any(e.main.contains)) g,
-    };
+  for (final g in MuscleGroup7.values)
+    if (g.muscles.any(e.main.contains)) g,
+};

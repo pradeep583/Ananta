@@ -128,7 +128,7 @@ class _SetupScreenState extends State<SetupScreen> {
   };
 
   Widget _welcomePage(Tokens t) => YouPage(
-    title: 'Akhada',
+    title: 'Ananta',
     back: false,
     footer: Column(
       mainAxisSize: MainAxisSize.min,

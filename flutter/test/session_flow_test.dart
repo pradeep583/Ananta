@@ -1,7 +1,11 @@
 import 'package:akhada/data/app_data.dart';
 import 'package:akhada/data/database.dart';
 import 'package:akhada/domain/difficulty.dart';
+import 'package:akhada/design/week_rings.dart';
+import 'package:akhada/domain/exercises.dart';
 import 'package:akhada/level_up.dart';
+import 'package:akhada/screens/summary_screen.dart';
+import 'package:akhada/design/rank_badge.dart';
 import 'package:akhada/main.dart';
 import 'package:akhada/screens/today_screen.dart';
 import 'package:akhada/tokens.dart';
@@ -118,7 +122,7 @@ void main() {
     final data = await boot(tester);
     await start(tester);
     await tap(tester, tick);
-    await tap(tester, find.text('Failed'));
+    await tap(tester, find.text('Too heavy'));
     expect(data.sets.single.difficulty, Difficulty.failed);
     expect(find.textContaining('fail'), findsNothing, reason: 'no negative words beyond the button');
     await finish(tester);
@@ -134,7 +138,11 @@ void main() {
     await tap(tester, find.text('Hard'));
     await finish(tester);
     expect(find.text('Good session.'), findsOneWidget);
-    expect(find.textContaining('2 sets'), findsOneWidget);
+    expect(find.text('Sets'), findsOneWidget);
+    expect(find.text('2'), findsOneWidget, reason: 'two sets');
+    expect(find.text('Min'), findsOneWidget);
+    expect(find.byType(LevelUp), findsNothing, reason: 'no level-up, so exactly one reward: the XP');
+    expect(find.byType(WeekRings), findsOneWidget);
     expect(find.text('Hard set'), findsOneWidget, reason: 'one hard set, shown as a neutral stat');
     expect(find.text('+110 XP'), findsNothing, reason: 'two sets earn more than one');
     expect(find.textContaining(' XP'), findsOneWidget);
@@ -173,6 +181,59 @@ void main() {
     expect(find.text('7'), findsOneWidget);
     expect(tester.widget<Opacity>(find.byType(Opacity)).opacity, 1);
     expect(tester.hasRunningAnimations, isFalse, reason: 'it plays once and stops');
+  });
+
+  testWidgets('the +10 XP tick shows after a set, and not in calm mode', (tester) async {
+    final data = await boot(tester);
+    await start(tester);
+    await tap(tester, tick);
+    expect(find.text('+10'), findsOneWidget);
+    await data.setCalm(true);
+    await settle(tester);
+    expect(find.text('+10'), findsNothing, reason: 'calm hides XP');
+  });
+
+  testWidgets('calm mode: the summary has the stats only, no XP, emblem or rings', (tester) async {
+    final data = await boot(tester);
+    await data.setCalm(true);
+    await start(tester);
+    await tap(tester, tick);
+    await finish(tester);
+    expect(find.text('Good session.'), findsOneWidget);
+    expect(find.textContaining(' XP'), findsNothing);
+    expect(find.byType(RankBadge), findsNothing);
+    expect(find.byType(WeekRings), findsNothing);
+    expect(find.text('Set'), findsOneWidget);
+  });
+
+  testWidgets('a level-up shows once, as the only reward, and does not replay on a rebuild', (tester) async {
+    final data = await boot(tester);
+    await start(tester);
+    await tap(tester, tick);
+    for (var i = 0; i < 9; i++) {
+      await data.addSet(Exercise.bench, kg: 40, reps: 8);
+    }
+    final w = data.workout!;
+    final id = (await tester.runAsync(() => data.finishWorkout(w)))!;
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: MediaQuery(
+          data: const MediaQueryData(size: Size(360, 800)),
+          child: SummaryScreen(data: data, workout: w, session: id, xpBefore: 0, levelBefore: 1),
+        ),
+      ),
+    );
+    await settle(tester);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(LevelUp), findsOneWidget);
+    expect(find.byType(RankBadge), findsOneWidget);
+    expect(find.text('+200 XP'), findsOneWidget);
+    expect(tester.hasRunningAnimations, isFalse, reason: 'every step has ended; nothing loops');
+    final first = tester.state(find.byType(LevelUp));
+    await data.setGame(true);
+    await settle(tester);
+    expect(tester.state(find.byType(LevelUp)), same(first), reason: 'a rebuild keeps the same, finished animation');
   });
 
   for (final style in AppStyle.values) {

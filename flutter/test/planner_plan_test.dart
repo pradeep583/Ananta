@@ -7,9 +7,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'planner_helpers.dart';
 
 int groupSets(pl.WeekPlan p, MuscleGroup7 g) => [
-  for (final d in p.days) for (final i in d.items) if (i.primary == g) i.sets,
+  for (final d in p.days)
+    for (final i in d.items)
+      if (i.primary == g) i.sets,
 ].fold(0, (a, b) => a + b);
-
 
 final day12 = [
   ...logSets(Exercise.bench, DateTime(2026, 12, 14, 18), 3),
@@ -95,7 +96,10 @@ void main() {
   test('a muscle is not hit twice inside the gap when days allow', () {
     final plan = pl.planWeek(input(days: 3));
     for (final g in MuscleGroup7.values) {
-      final dates = [for (final d in plan.days) if (d.items.any((i) => i.primary == g)) d.day];
+      final dates = [
+        for (final d in plan.days)
+          if (d.items.any((i) => i.primary == g)) d.day,
+      ];
       for (var a = 0; a < dates.length; a++) {
         for (var b = a + 1; b < dates.length; b++) {
           expect(dates[b].difference(dates[a]).inHours, greaterThanOrEqualTo(48), reason: g.label);
@@ -105,7 +109,18 @@ void main() {
   });
 
   test('sets per muscle never exceed ceil(target) and a finished week plans nothing', () {
-    final all = [for (final e in [Exercise.bench, Exercise.squat, Exercise.row, Exercise.press, Exercise.curl, Exercise.pushdown, Exercise.plank]) ...logSets(e, DateTime(2026, 12, 14, 18), 30)];
+    final all = [
+      for (final e in [
+        Exercise.bench,
+        Exercise.squat,
+        Exercise.row,
+        Exercise.press,
+        Exercise.curl,
+        Exercise.pushdown,
+        Exercise.plank,
+      ])
+        ...logSets(e, DateTime(2026, 12, 14, 18), 30),
+    ];
     final plan = pl.planWeek(input(sets: all));
     expect(plan.days, isEmpty);
     expect(plan.carryToNextWeek, isEmpty);
@@ -113,7 +128,9 @@ void main() {
   });
 
   test('deterministic', () {
-    String show(pl.WeekPlan p) => [for (final d in p.days) '${d.day}:${[for (final i in d.items) '${i.exercise.name}x${i.sets}']}'].join('|');
+    String show(pl.WeekPlan p) => [
+      for (final d in p.days) '${d.day}:${[for (final i in d.items) '${i.exercise.name}x${i.sets}']}',
+    ].join('|');
     expect(show(pl.planWeek(input(sets: day12))), show(pl.planWeek(input(sets: day12))));
   });
 
@@ -128,7 +145,9 @@ void main() {
   });
 
   test('planned history round trips', () {
-    final text = pl.encodePlanned([pl.PlannedDay(DateTime(2026, 12, 14), [Exercise.bench, Exercise.squat])]);
+    final text = pl.encodePlanned([
+      pl.PlannedDay(DateTime(2026, 12, 14), [Exercise.bench, Exercise.squat]),
+    ]);
     final back = pl.decodePlanned(text);
     expect(back.single.exercises, [Exercise.bench, Exercise.squat]);
     expect(back.single.day, DateTime(2026, 12, 14));

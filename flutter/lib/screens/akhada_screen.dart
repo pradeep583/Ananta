@@ -1,4 +1,4 @@
-// "Your akhada": the ground you build by showing up, the next rank, and at most one optional quest.
+// "Your ground": the ground you build by showing up, the next rank, and at most one optional quest.
 import 'package:flutter/widgets.dart';
 
 import '../data/app_data.dart';
@@ -20,7 +20,7 @@ class AkhadaScreen extends StatelessWidget {
     final muted = t.body.copyWith(color: t.muted);
     if (!data.showXp) {
       return YouPage(
-        title: 'Your akhada',
+        title: 'Your ground',
         children: [
           Text(
             data.gameOn ? 'Calm mode is on. Settings turns it off.' : 'The game is off. Settings turns it back on.',
@@ -33,7 +33,7 @@ class AkhadaScreen extends StatelessWidget {
     final next = data.rank.next;
     final (quest, _, taken) = data.quest;
     return YouPage(
-      title: 'Your akhada',
+      title: 'Your ground',
       children: [
         AkhadaGround(level: data.level),
         const SizedBox(height: Space.m),
@@ -87,7 +87,7 @@ class AkhadaGround extends StatelessWidget {
     final things = [for (final r in Rank.values.take(rank.index + 1)) r.unlock].join(', ');
     return Semantics(
       image: true,
-      label: 'Your akhada: $things',
+      label: 'Your ground: $things',
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 360),
         child: AspectRatio(aspectRatio: 2, child: CustomPaint(painter: _Ground(rank, t))),

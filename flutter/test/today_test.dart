@@ -1,6 +1,7 @@
 import 'package:akhada/data/app_data.dart';
 import 'package:akhada/data/database.dart';
 import 'package:akhada/design/design.dart';
+import 'package:akhada/domain/planner/planner.dart' as pl;
 import 'package:akhada/main.dart';
 import 'package:akhada/tokens.dart';
 import 'package:drift/drift.dart' show DatabaseConnection, Value;
@@ -14,7 +15,7 @@ Future<void> settle(WidgetTester tester) async {
   }
 }
 
-Future<AppData> boot(WidgetTester tester, {double textScale = 1, bool dark = false}) async {
+Future<AppData> boot(WidgetTester tester, {double textScale = 1, bool dark = false, bool rotation = true}) async {
   tester.view.physicalSize = const Size(1080, 2340);
   tester.view.devicePixelRatio = 3;
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
@@ -23,6 +24,7 @@ Future<AppData> boot(WidgetTester tester, {double textScale = 1, bool dark = fal
   addTearDown(tester.platformDispatcher.clearAllTestValues);
   final db = AppDatabase(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
   db.into(db.prefs).insert(PrefsCompanion.insert(key: 'onboarded', value: '1'));
+  if (rotation) db.into(db.prefs).insert(PrefsCompanion.insert(key: 'dayIndex', value: '2026-12-14:0'));
   final data = AppData(db, clock: () => DateTime(2026, 12, 14, 18));
   addTearDown(() async {
     data.dispose();
@@ -73,7 +75,7 @@ void main() {
     expect(find.text('Good 2').evaluate().length, 1);
     expect(find.text('Hard 1'), findsOneWidget);
     expect(find.text('Easy 1'), findsOneWidget);
-    expect(find.text('Failed 0'), findsNothing);
+    expect(find.text('Too heavy 0'), findsNothing);
     expect(find.text('Strength, 4 weeks'), findsOneWidget);
     expect(find.byType(RankBadge), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -134,6 +136,7 @@ void main() {
     await settle(tester);
     expect(find.text('Choose muscles'), findsOneWidget);
     expect(find.text('See exercises'), findsOneWidget);
+    expect(find.text('Add an exercise'), findsOneWidget, reason: 'v25: one tap fewer to add');
     expect(find.text('Make today a rest day'), findsOneWidget);
     final other = (before! + 1) % days.length;
     await tester.tap(find.text(days[other].name).last);
@@ -163,7 +166,26 @@ void main() {
       });
     expect(find.textContaining('Lv '), findsNWidgets(3));
     final withProgress = rows.take(3).where((m) => m.setsIntoLevel > 0).length;
-    expect(find.byType(AkBar), findsNWidgets(withProgress));
+    // v21: plus the one XP bar under the greeting (game on, calm off).
+    expect(find.byType(AkBar), findsNWidgets(withProgress + 1));
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Today offers the week planner\'s day, the same exercises This week starts', (tester) async {
+    final data = await boot(tester, rotation: false);
+    final plan = data.plan!;
+    final first = pl.planWeek(data.plannerInputs()).days.firstWhere((d) => d.items.isNotEmpty);
+    expect(plan.date, first.day);
+    expect([for (final i in plan.items) i.exercise], [for (final i in first.items) i.exercise]);
+    expect(plan.minutes, first.minutes, reason: 'one length figure on Today and This week');
+    expect(plan.dayIndex, isNull);
+    expect(find.text(plan.title), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('choosing a routine day by hand still gives the routine, not the planner', (tester) async {
+    final data = await boot(tester);
+    expect(data.plan!.dayIndex, 0);
+    expect(data.plan!.date, isNull);
   });
 }

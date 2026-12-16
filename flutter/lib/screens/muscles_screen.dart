@@ -70,7 +70,8 @@ class MusclesScreen extends StatelessWidget {
                       icon: AkIcon.values.asNameMap()[g.name]!,
                       name: g.label,
                       level: levels[g]!.level,
-                      progress: groupHasSets(data.sets, g)
+                      // No bar at all when nothing is in progress (never an empty track).
+                      progress: groupHasSets(data.sets, g) && levels[g]!.setsIntoLevel > 0
                           ? (levels[g]!.setsIntoLevel / levels[g]!.setsForNext).clamp(0.0, 1.0)
                           : null,
                       onTap: () => open(g),

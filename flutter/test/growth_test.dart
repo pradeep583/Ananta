@@ -85,8 +85,8 @@ void main() {
 
   test('time of day buckets', () {
     String at(int h, int m) => calendarEntries([
-          (day: '2026-12-14', title: null, startedAt: DateTime(2026, 12, 14, h, m), finishedAt: null),
-        ], const []).single.timeOfDay;
+      (day: '2026-12-14', title: null, startedAt: DateTime(2026, 12, 14, h, m), finishedAt: null),
+    ], const []).single.timeOfDay;
     expect(at(4, 59), 'Night');
     expect(at(5, 0), 'Morning');
     expect(at(11, 59), 'Morning');
@@ -105,11 +105,10 @@ void main() {
       finishedAt: DateTime(2026, 12, 10, 18, 52),
     );
     final SessionInfo b = (day: '2026-12-14', title: null, startedAt: DateTime(2026, 12, 14, 7), finishedAt: null);
-    final out = calendarEntries([a, b], [
-      s(Exercise.bench, '2026-12-10'),
-      s(Exercise.bench, '2026-12-10'),
-      s(Exercise.bench, '2026-12-10', warm: true),
-    ]);
+    final out = calendarEntries(
+      [a, b],
+      [s(Exercise.bench, '2026-12-10'), s(Exercise.bench, '2026-12-10'), s(Exercise.bench, '2026-12-10', warm: true)],
+    );
     expect(out.map((e) => e.day), ['2026-12-14', '2026-12-10']);
     expect(out[0].minutes, isNull);
     expect(out[0].sets, 0);

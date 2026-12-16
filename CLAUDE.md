@@ -1,7 +1,7 @@
-# Akhada
+# Ananta
 
 A native Android gym + calm nutrition tracker in **Flutter**. No WebView, no Capacitor, no wrapping.
-Android first, web later. "Akhada" is a working name.
+Android first, web later. "Ananta" is the current name (renamed from the working name "Akhada"; the package id and database file keep the old name so installs and saved data are not lost).
 
 - App: `flutter/`. Progress log: `docs/progress.md`.
 - `app/` is the earlier Vite slice: **reference only** (tokens, copy, animation timing). Don't reuse its code.
@@ -20,7 +20,7 @@ portions, so the calorie, macro and body-weight parts of ui-principles.md do not
 - Work in phases. At the end of each phase: update docs/progress.md, paste raw command
   output (tests, build size, profiling), list what is unverified, then **STOP and wait for an OK**.
 - Never claim something works without running it. Report only what you ran.
-- Name phone builds `release/akhada-v<N>.apk`, raising N and the pubspec version each time. Keep old ones.
+- Name phone builds `release/ananta-v<N>.apk`, raising N and the pubspec version each time. Keep old ones.
 - APK size is not a strict limit; quality and performance are.
 - **Ask before adding any library.** Note its size and licence.
 - Measure on the owner's real Android phone in release or profile mode, not only the emulator.

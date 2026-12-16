@@ -175,7 +175,7 @@ class Trail extends NavigatorObserver {
       '/exercises' => 'All exercises',
       '/routine' => 'Routine',
       '/focus' => 'Change',
-      '/akhada' => 'Your akhada',
+      '/akhada' => 'Your ground',
       _ => 'Back',
     };
   }

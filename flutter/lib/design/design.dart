@@ -18,3 +18,4 @@ export 'skeleton.dart';
 export 'spring.dart';
 export 'style_scope.dart';
 export 'tab_bar.dart';
+export 'week_rings.dart';

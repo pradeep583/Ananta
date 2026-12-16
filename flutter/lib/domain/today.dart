@@ -26,7 +26,7 @@ class Planned {
 }
 
 class Plan {
-  const Plan(this.title, this.items, {this.nudge, this.dayIndex, this.dayCount = 0});
+  const Plan(this.title, this.items, {this.nudge, this.dayIndex, this.dayCount = 0, this.minutes, this.date});
   final String title;
   final List<Planned> items;
   final String? nudge;
@@ -36,6 +36,12 @@ class Plan {
 
   /// Total usable days in the split (0 when built from [focus]).
   final int dayCount;
+
+  /// Length from the week planner when the plan came from it, else null (Today estimates its own).
+  final int? minutes;
+
+  /// The day the week planner put these exercises on, when the plan came from it.
+  final DateTime? date;
 }
 
 /// Gap after which a muscle group is worth mentioning.

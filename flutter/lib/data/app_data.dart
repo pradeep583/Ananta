@@ -116,7 +116,9 @@ class AppData extends ChangeNotifier {
   r.Recap? get lastRecap => r.lastRecap(
     sets,
     before: today,
-    sessions: [for (final s in sessions) (day: s.day, title: s.title, startedAt: s.startedAt, finishedAt: s.finishedAt)],
+    sessions: [
+      for (final s in sessions) (day: s.day, title: s.title, startedAt: s.startedAt, finishedAt: s.finishedAt),
+    ],
   );
 
   /// The group whose strength index rose most over 4 weeks, or null when none rose.
@@ -208,10 +210,13 @@ class AppData extends ChangeNotifier {
         Experience.years => pl.Experience.advanced,
       };
 
-  int get plannerDaysPerWeek => (int.tryParse(_prefs['pl.days'] ?? '') ?? weeklyGoal).clamp(minWeeklyGoal, maxWeeklyGoal);
+  int get plannerDaysPerWeek =>
+      (int.tryParse(_prefs['pl.days'] ?? '') ?? weeklyGoal).clamp(minWeeklyGoal, maxWeeklyGoal);
   int get plannerSessionCap => (int.tryParse(_prefs['pl.cap'] ?? '') ?? pl.defaultSessionCapMinutes).clamp(10, 240);
-  int get plannerRecoveryHours =>
-      (int.tryParse(_prefs['pl.recovery'] ?? '') ?? pl.defaultRecoveryHours).clamp(pl.minRecoveryHours, pl.maxRecoveryHours);
+  int get plannerRecoveryHours => (int.tryParse(_prefs['pl.recovery'] ?? '') ?? pl.defaultRecoveryHours).clamp(
+    pl.minRecoveryHours,
+    pl.maxRecoveryHours,
+  );
 
   /// Per-group weekly targets the user changed, e.g. "chest=14,legs=10".
   Map<MuscleGroup7, int> get plannerTargets => {
@@ -230,6 +235,16 @@ class AppData extends ChangeNotifier {
   Future<void> setPlannerTargets(Map<MuscleGroup7, int> targets) =>
       _setNow('pl.targets', [for (final e in targets.entries) '${e.key.name}=${e.value}'].join(','));
 
+  /// Records the planned exercises of the day the user actually started from This week, so only plans
+  /// that were really offered to train count as "planned" (an unseen plan is never "skipped").
+  Future<void> savePlannedStarted(DateTime day, List<Exercise> exercises) {
+    final kept = {for (final d in pl.decodePlanned(_prefs['pl.planned'])) dayKey(d.day): d};
+    kept[dayKey(day)] = pl.PlannedDay(day, exercises);
+    final days = kept.values.toList()..sort((a, b) => a.day.compareTo(b.day));
+    final last = days.length > 28 ? days.sublist(days.length - 28) : days;
+    return _setNow('pl.planned', pl.encodePlanned(last));
+  }
+
   /// Remembers what was planned, so the planner can see which exercises are never done. Keeps the last 28 days.
   Future<void> savePlanned(pl.WeekPlan plan) {
     final kept = {for (final d in pl.decodePlanned(_prefs['pl.planned'])) dayKey(d.day): d};
@@ -242,7 +257,23 @@ class AppData extends ChangeNotifier {
   }
 
   /// Everything the planner reads, taken from the saved sets, workouts and settings.
-  pl.PlannerInput plannerInputs() => pl.PlannerInput(
+  pl.PlannerInput plannerInputs() {
+    final cached = _inputsCache;
+    if (cached != null && _inputsAt != null && now.difference(_inputsAt!).inSeconds.abs() < 60) return cached;
+    _inputsAt = now;
+    return _inputsCache = _buildPlannerInputs();
+  }
+
+  pl.PlannerInput? _inputsCache;
+  DateTime? _inputsAt;
+
+  @override
+  void notifyListeners() {
+    _inputsCache = null;
+    super.notifyListeners();
+  }
+
+  pl.PlannerInput _buildPlannerInputs() => pl.PlannerInput(
     today: now,
     goal: plannerGoal,
     experience: plannerExperience,
@@ -284,7 +315,43 @@ class AppData extends ChangeNotifier {
   /// Usable days in the active split.
   List<Day> get routineDays => daysOf(split, profile, custom: savedDays).where((d) => d.exercises.isNotEmpty).toList();
 
-  Plan? get plan => planFor(
+  /// What Today offers. When the user has not picked a day or muscles, it is the week planner's next
+  /// day, so Today and This week always agree. A pick, a chosen routine day or no history falls back
+  /// to the routine rotation (planFor).
+  Plan? get plan {
+    final base = _rotationPlan;
+    if (focus.isNotEmpty || todayDayIndex != null) return base;
+    final days = [
+      for (final d in pl.planWeek(plannerInputs()).days)
+        if (d.items.isNotEmpty) d,
+    ];
+    if (days.isEmpty) return base;
+    final d = days.first;
+    final low = energy == Energy.low;
+    final items = <Planned>[
+      for (final i in d.items)
+        if (!todayRemoved.contains(i.exercise)) Planned(i.exercise, low && i.sets > 1 ? i.sets - 1 : i.sets),
+    ];
+    for (final e in todayAdded) {
+      if (!items.any((p) => p.exercise == e)) items.add(Planned(e, profile.sets));
+    }
+    if (energy == Energy.high && base != null) {
+      for (final p in base.items) {
+        if (p.extra && !items.any((x) => x.exercise == p.exercise)) items.add(p);
+      }
+    }
+    if (items.isEmpty) return base;
+    return Plan(
+      pl.dayTitle(d),
+      items,
+      nudge: base?.nudge,
+      dayCount: routineDays.length,
+      minutes: d.minutes,
+      date: d.day,
+    );
+  }
+
+  Plan? get _rotationPlan => planFor(
     profile: profile,
     split: split,
     sets: sets,
@@ -695,28 +762,27 @@ class AppData extends ChangeNotifier {
     bool warmUp = false,
     Difficulty? difficulty,
     int? session,
-  }) =>
-      _write(() async {
-        final at = now;
-        final id = await db
-            .into(db.loggedSets)
-            .insert(
-              LoggedSetsCompanion.insert(
-                exercise: exercise.name,
-                day: dayKey(at),
-                at: at,
-                kg: Value(kg),
-                reps: Value(reps),
-                seconds: Value(seconds),
-                warmUp: Value(warmUp),
-                difficulty: Value(difficulty?.name),
-                session: Value(session),
-              ),
-            );
-        // Logging a set means today is a training day after all.
-        await (db.delete(db.restDays)..where((r) => r.day.equals(dayKey(at)))).go();
-        return id;
-      });
+  }) => _write(() async {
+    final at = now;
+    final id = await db
+        .into(db.loggedSets)
+        .insert(
+          LoggedSetsCompanion.insert(
+            exercise: exercise.name,
+            day: dayKey(at),
+            at: at,
+            kg: Value(kg),
+            reps: Value(reps),
+            seconds: Value(seconds),
+            warmUp: Value(warmUp),
+            difficulty: Value(difficulty?.name),
+            session: Value(session),
+          ),
+        );
+    // Logging a set means today is a training day after all.
+    await (db.delete(db.restDays)..where((r) => r.day.equals(dayKey(at)))).go();
+    return id;
+  });
 
   Future<void> deleteSet(SetRecord set) =>
       _write(() => (db.delete(db.loggedSets)..where((s) => s.id.equals(set.id))).go());
@@ -744,7 +810,9 @@ class AppData extends ChangeNotifier {
 
   /// Rates a set. Null clears the rating.
   Future<void> setDifficulty(int setId, Difficulty? d) => _write(
-    () => (db.update(db.loggedSets)..where((s) => s.id.equals(setId))).write(LoggedSetsCompanion(difficulty: Value(d?.name))),
+    () => (db.update(
+      db.loggedSets,
+    )..where((s) => s.id.equals(setId))).write(LoggedSetsCompanion(difficulty: Value(d?.name))),
   );
 
   Future<void> setNote(int id, String note) => _write(
@@ -763,9 +831,24 @@ class AppData extends ChangeNotifier {
 
   /// Shown at once and saved behind, so quick taps build on each other.
   Future<void> saveWorkout(Workout value) {
-    _prefs = {..._prefs, 'session': value.encode()};
+    // The XP at the moment a workout begins, so the Summary can show everything earned in it
+    // (sets now pay at once, before the finish).
+    final isNew = (_prefs['session'] ?? '').isEmpty;
+    final mark = isNew ? '${value.startedAt.microsecondsSinceEpoch}:$xp' : null;
+    _prefs = {..._prefs, 'session': value.encode(), 'xpmark': ?mark};
     notifyListeners();
-    return _write(() => _put('session', value.encode()));
+    return _write(() async {
+      await _put('session', value.encode());
+      if (mark != null) await _put('xpmark', mark);
+    });
+  }
+
+  /// The XP this workout started with, or null when it was not recorded (an older workout).
+  int? xpAtStartOf(Workout value) {
+    final raw = _prefs['xpmark'];
+    final prefix = '${value.startedAt.microsecondsSinceEpoch}:';
+    if (raw == null || !raw.startsWith(prefix)) return null;
+    return int.tryParse(raw.substring(prefix.length));
   }
 
   /// Closes the workout and returns the id of its record, or null if it could not be saved.
@@ -783,9 +866,8 @@ class AppData extends ChangeNotifier {
             ),
           );
       // The day's sets logged since the workout began belong to it.
-      await (db.update(db.loggedSets)..where(
-            (s) => s.day.equals(value.day) & s.at.isBiggerOrEqualValue(value.startedAt) & s.session.isNull(),
-          ))
+      await (db.update(db.loggedSets)
+            ..where((s) => s.day.equals(value.day) & s.at.isBiggerOrEqualValue(value.startedAt) & s.session.isNull()))
           .write(LoggedSetsCompanion(session: Value(id)));
       await _put('session', '');
       return id;
@@ -843,7 +925,8 @@ class AppData extends ChangeNotifier {
       );
 
   /// All meal choices, oldest first, updated as they change.
-  Stream<List<MealLog>> mealLogs() => (db.select(db.mealLogs)..orderBy([(m) => OrderingTerm(expression: m.id)])).watch();
+  Stream<List<MealLog>> mealLogs() =>
+      (db.select(db.mealLogs)..orderBy([(m) => OrderingTerm(expression: m.id)])).watch();
 
   Future<void> saveFood(FoodDay value) => _write(
     () => db

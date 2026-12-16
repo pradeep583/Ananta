@@ -9,13 +9,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'planner_helpers.dart';
 
 List<SetRecord> sessionOn(DateTime day, {Exercise e = Exercise.squat, int n = 3, int minutes = 20, Difficulty? d}) => [
-  for (var i = 0; i < n; i++) logSet(e, day.add(Duration(minutes: n == 1 ? 0 : (minutes - 2) * i ~/ (n - 1))), difficulty: d),
+  for (var i = 0; i < n; i++)
+    logSet(e, day.add(Duration(minutes: n == 1 ? 0 : (minutes - 2) * i ~/ (n - 1))), difficulty: d),
 ];
 
 void main() {
   group('gate', () {
     test('under 5 sessions: empty and silent', () {
-      final sets = [for (final d in [1, 2, 3, 4]) ...sessionOn(DateTime(2026, 12, d, 18))];
+      final sets = [
+        for (final d in [1, 2, 3, 4]) ...sessionOn(DateTime(2026, 12, d, 18)),
+      ];
       final s = pl.learn(input(sets: sets));
       expect(s.isEmpty, isTrue);
       expect(s.notes, isEmpty);
@@ -27,7 +30,13 @@ void main() {
     test('same weekday in 3 of the last 4 weeks', () {
       // Tuesdays 15 Dec, 8 Dec, 1 Dec, plus two other days.
       final sets = [
-        for (final d in [DateTime(2026, 12, 15, 18), DateTime(2026, 12, 8, 18), DateTime(2026, 12, 1, 18), DateTime(2026, 12, 10, 18), DateTime(2026, 11, 28, 18)])
+        for (final d in [
+          DateTime(2026, 12, 15, 18),
+          DateTime(2026, 12, 8, 18),
+          DateTime(2026, 12, 1, 18),
+          DateTime(2026, 12, 10, 18),
+          DateTime(2026, 11, 28, 18),
+        ])
           ...sessionOn(d),
       ];
       final s = pl.learn(input(sets: sets));
@@ -36,14 +45,26 @@ void main() {
     });
     test('only 2 of the last 4 weeks: nothing', () {
       final sets = [
-        for (final d in [DateTime(2026, 12, 15, 18), DateTime(2026, 12, 8, 18), DateTime(2026, 12, 10, 18), DateTime(2026, 12, 4, 18), DateTime(2026, 11, 28, 18)])
+        for (final d in [
+          DateTime(2026, 12, 15, 18),
+          DateTime(2026, 12, 8, 18),
+          DateTime(2026, 12, 10, 18),
+          DateTime(2026, 12, 4, 18),
+          DateTime(2026, 11, 28, 18),
+        ])
           ...sessionOn(d),
       ];
       expect(pl.learn(input(sets: sets)).preferredWeekday, isNull);
     });
     test('the planner uses that weekday for its first group when it is open', () {
       final sets = [
-        for (final d in [DateTime(2026, 12, 8, 18), DateTime(2026, 12, 1, 18), DateTime(2026, 11, 24, 18), DateTime(2026, 12, 10, 18), DateTime(2026, 11, 28, 18)])
+        for (final d in [
+          DateTime(2026, 12, 8, 18),
+          DateTime(2026, 12, 1, 18),
+          DateTime(2026, 11, 24, 18),
+          DateTime(2026, 12, 10, 18),
+          DateTime(2026, 11, 28, 18),
+        ])
           ...sessionOn(d),
       ];
       final i = input(today: DateTime(2026, 12, 14, 8), sets: sets, days: 3);
@@ -65,7 +86,10 @@ void main() {
         expect(d.minutes, lessThanOrEqualTo(35));
       }
     });
-    test('median 50 min under a 60 min cap: no suggestion', () => expect(pl.learn(input(sets: sessions(48))).suggestedCapMinutes, isNull));
+    test(
+      'median 50 min under a 60 min cap: no suggestion',
+      () => expect(pl.learn(input(sets: sessions(48))).suggestedCapMinutes, isNull),
+    );
     test('saved workout lengths are used when given', () {
       final s = pl.learn(input(sets: sessions(48), sessionMinutes: [25, 30, 28, 32, 26]));
       expect(s.suggestedCapMinutes, 35);
@@ -77,9 +101,13 @@ void main() {
   });
 
   group('rule c: skipped exercise', () {
-    final trainedDays = [for (final d in [1, 3, 5, 8, 10]) DateTime(2026, 12, d, 18)];
+    final trainedDays = [
+      for (final d in [1, 3, 5, 8, 10]) DateTime(2026, 12, d, 18),
+    ];
     final sets = [for (final d in trainedDays) ...sessionOn(d)]; // squat only
-    List<pl.PlannedDay> planned(List<int> days) => [for (final d in days) pl.PlannedDay(DateTime(2026, 12, d), [Exercise.squat, Exercise.bench])];
+    List<pl.PlannedDay> planned(List<int> days) => [
+      for (final d in days) pl.PlannedDay(DateTime(2026, 12, d), [Exercise.squat, Exercise.bench]),
+    ];
 
     test('planned and not logged 3 trained sessions in a row: dropped and replaced', () {
       final s = pl.learn(input(sets: sets, planned: planned([3, 5, 8, 10])));
@@ -87,7 +115,12 @@ void main() {
       final r = s.replacements[Exercise.bench]!;
       expect(r, isNot(Exercise.bench));
       expect(groupsOf(r), contains(MuscleGroup7.chest));
-      expect(pl.closeTheGap(MuscleGroup7.chest, 6, input(sets: sets, planned: planned([3, 5, 8, 10]))).any((i) => i.exercise == Exercise.bench), isFalse);
+      expect(
+        pl
+            .closeTheGap(MuscleGroup7.chest, 6, input(sets: sets, planned: planned([3, 5, 8, 10])))
+            .any((i) => i.exercise == Exercise.bench),
+        isFalse,
+      );
     });
     test('only 2 times: kept', () => expect(pl.learn(input(sets: sets, planned: planned([5, 8]))).dropped, isEmpty));
     test('logged in between breaks the run', () {
@@ -102,7 +135,9 @@ void main() {
   group('rule d: repeated difficulty', () {
     List<SetRecord> run(Difficulty d, int sessions) => [
       for (var i = 0; i < sessions; i++) ...sessionOn(DateTime(2026, 12, 2 + 2 * i, 18), e: Exercise.bench, d: d),
-      ...[for (final day in [1, 3]) ...sessionOn(DateTime(2026, 11, day, 18))],
+      ...[
+        for (final day in [1, 3]) ...sessionOn(DateTime(2026, 11, day, 18)),
+      ],
     ];
     test('easy 3 times: heavier note', () {
       final s = pl.learn(input(sets: run(Difficulty.easy, 3)));
@@ -134,7 +169,8 @@ void main() {
     // Weeks of 30 Nov and 7 Dec: two sessions each, legs only.
     List<SetRecord> weeks({int perWeek = 3}) => [
       for (final w in [DateTime(2026, 11, 30), DateTime(2026, 12, 7)])
-        for (var k = 0; k < perWeek; k++) ...sessionOn(DateTime(w.year, w.month, w.day + 2 * k, 18), e: Exercise.squat, n: 6),
+        for (var k = 0; k < perWeek; k++)
+          ...sessionOn(DateTime(w.year, w.month, w.day + 2 * k, 18), e: Exercise.squat, n: 6),
     ];
     test('under 60% of target in 2 weeks in a row: boosted', () {
       final s = pl.learn(input(sets: weeks()));

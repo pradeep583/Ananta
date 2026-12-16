@@ -9,6 +9,8 @@ import '../domain/difficulty.dart';
 import '../domain/exercises.dart';
 import '../domain/game.dart';
 import '../domain/log_rules.dart' show formatKgDelta;
+import '../domain/muscle_groups.dart';
+import '../domain/planner/planner.dart' as pl;
 import '../domain/profile.dart';
 import '../domain/routines.dart';
 import '../domain/session.dart';
@@ -19,7 +21,6 @@ import '../tokens.dart';
 import '../widgets.dart';
 import 'parts.dart';
 import 'week_screen.dart' show weekSummary;
-import 'you_screen.dart' show YouRow;
 
 /// Asks the shell to show another tab. The shell listens to this and clears it; until it does, the
 /// request is only recorded. Tabs: 0 Today, 1 Muscles, 2 Growth, 3 You.
@@ -207,6 +208,7 @@ class _TodayScreenState extends State<TodayScreen> {
         },
         onMuscles: () => Navigator.of(context).pushNamed('/focus'),
         onToggleList: () => setState(() => _open = !_open),
+        onAdd: plan == null || data.restToday ? null : () => _openAddExercise(context, plan),
       ),
     );
   }
@@ -229,7 +231,6 @@ class _TodayScreenState extends State<TodayScreen> {
   Widget _energyCheckIn(Tokens t) => Wrap(
     spacing: Space.xs,
     runSpacing: 0,
-    alignment: WrapAlignment.end,
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
       Text('Energy?', style: Type.label.copyWith(color: t.muted)),
@@ -240,6 +241,92 @@ class _TodayScreenState extends State<TodayScreen> {
   String _ago(String day) {
     final n = parseDay(data.today).difference(parseDay(day)).inDays;
     return n <= 1 ? 'yesterday' : '$n days ago';
+  }
+
+  /// "Today", or "Next planned · Thu" when the week plan puts these exercises on another day.
+  String _heroLabel(Plan? plan) {
+    final d = plan?.date;
+    if (d == null || data.restToday) return 'Today';
+    final same = d.year == data.now.year && d.month == data.now.month && d.day == data.now.day;
+    return same ? 'Today' : 'Next planned · ${pl.shortDay(d)}';
+  }
+
+  /// The planner's one-line reason for the first planned day, or null when nothing is planned.
+  String? _planReason() {
+    if (!data.loaded) return null;
+    final days = pl.planWeek(data.plannerInputs()).days;
+    return days.isEmpty ? null : days.first.reason;
+  }
+
+  /// Level progress as a bar and one plain line. Only while the game is on and calm mode is off.
+  Widget _xpStrip(Tokens t) {
+    final p = levelFor(data.xp);
+    return Semantics(
+      container: true,
+      label: 'Level ${p.level}, ${p.into} of ${p.step} XP',
+      child: ExcludeSemantics(
+        child: Row(
+          children: [
+            Expanded(child: AkBar(value: p.step == 0 ? 0 : p.into / p.step)),
+            const SizedBox(width: Space.m),
+            Text('${p.into} / ${p.step} XP', style: Type.caption.copyWith(color: t.muted)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// "12 of 56 sets. Teal dot: rested." so a beginner sees the week move, not only the names left.
+  String _ringsCaption(pl.WeekStatus? status) {
+    if (status == null) return 'Teal dot: rested and ready.';
+    var done = 0.0, target = 0.0;
+    for (final m in status.muscles.values) {
+      done += m.done > m.target ? m.target : m.done;
+      target += m.target;
+    }
+    return '${done.round()} of ${target.round()} sets. Teal dot: rested.';
+  }
+
+  /// The week as seven rings (one per muscle) with the status line; tapping opens This week.
+  Widget _weekPanel(Tokens t, VoidCallback onOpen) {
+    final status = data.loaded ? pl.weekStatus(data.plannerInputs()) : null;
+    final items = <RingItem>[
+      for (final g in MuscleGroup7.values)
+        if (status != null)
+          RingItem(
+            icon: AkIcon.values.asNameMap()[g.name]!,
+            label: '${g.label}, ${status.muscles[g]!.done.round()} of ${status.muscles[g]!.target.round()} sets',
+            fraction: status.muscles[g]!.target <= 0 ? 0 : status.muscles[g]!.done / status.muscles[g]!.target,
+            recovering: status.muscles[g]!.recovery == pl.Recovery.recovering,
+            ready: status.muscles[g]!.recovery != pl.Recovery.recovering && status.muscles[g]!.remaining > 0,
+          ),
+    ];
+    return AkPress(
+      onTap: onOpen,
+      label: 'This week. ${weekSummary(data)}',
+      radius: t.radiusPanel,
+      minHeight: 48,
+      child: AkPanel(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text('This week', style: Type.heading.copyWith(color: t.ink)),
+                ),
+                Ico(AkIcon.goForward, size: 20, color: t.muted),
+              ],
+            ),
+            const SizedBox(height: Space.xs),
+            Text(weekSummary(data), style: Type.body.copyWith(color: t.muted)),
+            if (items.isNotEmpty) ...[const SizedBox(height: Space.m), WeekRings(items: items)],
+            const SizedBox(height: Space.s),
+            Text(_ringsCaption(status), style: Type.caption.copyWith(color: t.muted)),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _recap(Tokens t) {
@@ -391,7 +478,7 @@ class _TodayScreenState extends State<TodayScreen> {
       body = _Welcome(data: data, onSmallStart: () => _smallStart(context), onNormal: data.closeWelcome);
     } else {
       final items = plan?.items ?? const <Planned>[];
-      final minutes = plan == null ? null : _minutes(plan);
+      final minutes = plan == null ? null : (plan.minutes ?? _minutes(plan));
       final title = data.restToday
           ? 'Rest day'
           : plan == null
@@ -405,7 +492,7 @@ class _TodayScreenState extends State<TodayScreen> {
                 '${minutes == null ? '' : ', about $minutes min'}';
       final badge = data.showXp
           ? Tap(
-              label: 'Level ${data.level}. Open your akhada.',
+              label: 'Level ${data.level}. Open your ground.',
               onTap: () => open('/akhada'),
               child: RankBadge(rank: data.rank.index, level: data.level),
             )
@@ -457,6 +544,7 @@ class _TodayScreenState extends State<TodayScreen> {
                 badge,
               ],
             ),
+          if (data.showXp) ...[const SizedBox(height: Space.s), _xpStrip(t)],
           const SizedBox(height: Space.m),
           Arrive(
             id: 'today.start',
@@ -466,10 +554,14 @@ class _TodayScreenState extends State<TodayScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Today', style: Type.label.copyWith(color: t.ink)),
+                  Text(_heroLabel(plan), style: Type.label.copyWith(color: t.ink)),
                   Text(title, style: t.hero.copyWith(color: t.ink)),
                   const SizedBox(height: Space.xs),
                   Text(line, style: Type.body.copyWith(color: t.ink)),
+                  if (_planReason() != null) ...[
+                    const SizedBox(height: Space.xs),
+                    Text(_planReason()!, style: Type.body.copyWith(color: t.muted)),
+                  ],
                   const SizedBox(height: Space.l),
                   AkButton(label: buttonLabel, onPressed: onStart),
                 ],
@@ -478,33 +570,19 @@ class _TodayScreenState extends State<TodayScreen> {
           ),
           Builder(
             builder: (context) {
-              final change = AkTextAction('Change day', onTap: () => _changeDay(context, plan));
+              // The action pads its text by Space.m for the 48 dp target; shift it so the text lines up with the 16 dp margin.
+              final change = Transform.translate(
+                offset: const Offset(-Space.m, 0),
+                child: AkTextAction('Change day', onTap: () => _changeDay(context, plan)),
+              );
               if (data.restToday || data.energy != null || plan == null) {
                 return Align(alignment: Alignment.centerLeft, child: change);
               }
-              if (big) {
-                return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [change, _energyCheckIn(t)]);
-              }
-              return Row(
-                children: [
-                  change,
-                  const SizedBox(width: Space.s),
-                  Expanded(child: _energyCheckIn(t)),
-                ],
-              );
+              return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [change, _energyCheckIn(t)]);
             },
           ),
           const SizedBox(height: Space.s),
-          Arrive(
-            id: 'today.week',
-            order: 2,
-            child: YouRow(
-              icon: AkIcon.today,
-              label: 'This week',
-              detail: weekSummary(data),
-              onTap: () => open('/week'),
-            ),
-          ),
+          Arrive(id: 'today.week', order: 2, child: _weekPanel(t, () => open('/week'))),
           Arrive(id: 'today.recap', order: 2, child: _recap(t)),
           if (strength != null) ...[
             const SizedBox(height: Space.m),
@@ -808,7 +886,7 @@ class _AddExerciseSheetState extends State<_AddExerciseSheet> {
                         ),
                         const SizedBox(height: Space.s),
                         ConstrainedBox(
-                          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.4),
+                          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.6),
                           child: matches.isEmpty
                               ? Padding(
                                   padding: const EdgeInsets.symmetric(vertical: Space.l),
@@ -878,6 +956,7 @@ class _ChangeSheet extends StatelessWidget {
     required this.onPick,
     required this.onMuscles,
     required this.onToggleList,
+    this.onAdd,
   });
 
   final List<Day> days;
@@ -885,6 +964,9 @@ class _ChangeSheet extends StatelessWidget {
   final bool showList, canList, canRest;
   final ValueChanged<int> onPick;
   final VoidCallback onMuscles, onToggleList, onRest;
+
+  /// Opens the add-exercise picker for today's plan; null when there is no plan.
+  final VoidCallback? onAdd;
 
   @override
   Widget build(BuildContext context) {
@@ -918,7 +1000,7 @@ class _ChangeSheet extends StatelessWidget {
                         ],
                       ),
                       ConstrainedBox(
-                        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.4),
+                        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.6),
                         child: ListView(
                           shrinkWrap: true,
                           children: [
@@ -941,6 +1023,15 @@ class _ChangeSheet extends StatelessWidget {
                                 onMuscles();
                               },
                             ),
+                            if (onAdd != null)
+                              LinkRow(
+                                title: 'Add an exercise',
+                                detail: 'To today only',
+                                onTap: () {
+                                  close();
+                                  onAdd!();
+                                },
+                              ),
                             if (canList)
                               LinkRow(
                                 title: showList ? 'Hide exercises' : 'See exercises',

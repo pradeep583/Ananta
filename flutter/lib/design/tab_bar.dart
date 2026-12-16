@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../tokens.dart';
 import 'icons.dart';
+import 'panel.dart' show CapTextScale;
 import 'press.dart';
 import 'spring.dart';
 import 'style_scope.dart';
@@ -50,48 +51,50 @@ class _AkTabBarState extends State<AkTabBar> with SingleTickerProviderStateMixin
   @override
   Widget build(BuildContext context) {
     final t = Ak.tokens(context);
-    return ColoredBox(
-      color: t.bg,
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: LayoutBuilder(
-              builder: (context, box) {
-                final cell = box.maxWidth / _tabs.length;
-                const w = 64.0;
-                return AnimatedBuilder(
-                  animation: _pos,
-                  builder: (context, _) => Align(
-                    alignment: Alignment.topLeft,
-                    child: Transform.translate(
-                      offset: Offset(cell * (_pos.value + 0.5) - w / 2, Space.s),
-                      child: SizedBox(
-                        width: w,
-                        height: 32,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(color: t.pressed, borderRadius: BorderRadius.circular(16)),
+    return CapTextScale(
+      child: ColoredBox(
+        color: t.bg,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final cell = box.maxWidth / _tabs.length;
+                  const w = 64.0;
+                  return AnimatedBuilder(
+                    animation: _pos,
+                    builder: (context, _) => Align(
+                      alignment: Alignment.topLeft,
+                      child: Transform.translate(
+                        offset: Offset(cell * (_pos.value + 0.5) - w / 2, Space.s),
+                        child: SizedBox(
+                          width: w,
+                          height: 32,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(color: t.pressed, borderRadius: BorderRadius.circular(16)),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
-          ),
-          Row(
-            children: [
-              for (var i = 0; i < _tabs.length; i++)
-                Expanded(
-                  child: _Tab(
-                    icon: _tabs[i].$1,
-                    label: _tabs[i].$2,
-                    active: i == widget.index,
-                    onTap: () => widget.onTap(i),
+            Row(
+              children: [
+                for (var i = 0; i < _tabs.length; i++)
+                  Expanded(
+                    child: _Tab(
+                      icon: _tabs[i].$1,
+                      label: _tabs[i].$2,
+                      active: i == widget.index,
+                      onTap: () => widget.onTap(i),
+                    ),
                   ),
-                ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

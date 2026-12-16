@@ -101,7 +101,7 @@ class _IntroState extends State<Intro> with TickerProviderStateMixin {
             behavior: HitTestBehavior.opaque,
             onTap: _leave.forward,
             child: Semantics(
-              label: 'Akhada. Tap to skip.',
+              label: 'Ananta. Tap to skip.',
               button: true,
               child: FadeTransition(
                 opacity: ReverseAnimation(_leave),
@@ -146,7 +146,7 @@ class IntroView extends StatelessWidget {
                 animation: progress,
                 child: ExcludeSemantics(
                   child: Text(
-                    'AKHADA',
+                    'ANANTA',
                     textScaler: TextScaler.noScaling,
                     style: Type.title.copyWith(color: t.ink, fontSize: 40, letterSpacing: 6),
                   ),

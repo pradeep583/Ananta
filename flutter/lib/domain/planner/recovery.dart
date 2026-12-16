@@ -49,7 +49,11 @@ DateTime? lastHardOf(PlannerInput input, MuscleGroup7 g) {
 /// Done, remaining and recovery for each of the 7 groups, for the week (Monday to Sunday) of today.
 /// Recovery: `recovering` when the last hard set is inside the gap (any week), `untrained` when there
 /// is no hard set this week, else `rested`.
-WeekStatus weekStatus(PlannerInput input) {
+final _statusMemo = Expando<WeekStatus>('weekStatus');
+
+WeekStatus weekStatus(PlannerInput input) => _statusMemo[input] ??= _weekStatus(input);
+
+WeekStatus _weekStatus(PlannerInput input) {
   final gap = clampGap(input.recoveryGap);
   final start = weekStartOf(input.today);
   final out = <MuscleGroup7, MuscleWeek>{};

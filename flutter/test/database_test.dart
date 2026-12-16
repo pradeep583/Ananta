@@ -219,6 +219,9 @@ void main() {
     var data = await open();
     await data.setSplit(TrainingSplit.pushPullLegs);
     await until(() => data.split == TrainingSplit.pushPullLegs);
+    // A manual pick of the routine day; without one Today follows the week planner (v25).
+    await data.setTodayDay(0);
+    await until(() => data.plan!.title == 'Push day');
     expect(data.plan!.title, 'Push day');
 
     await data.cycleTodayDay();
@@ -251,7 +254,9 @@ void main() {
     expect(data.todayDayIndex, isNull);
     expect(data.todayAdded, isEmpty);
     expect(data.todayRemoved, isEmpty);
-    expect(data.plan!.title, 'Push day');
+    // The next day has no manual pick, so Today follows the week planner again (v25).
+    expect(data.plan!.dayIndex, isNull);
+    expect(data.plan!.date, isNotNull);
     await close(data);
   });
 }

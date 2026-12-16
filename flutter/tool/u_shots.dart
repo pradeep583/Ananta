@@ -61,7 +61,9 @@ Future<void> _demo(AppDatabase db, bool demo) async {
   var day = DateTime(2026, 11, 5, 7, 30);
   for (var week = 0; week < 6; week++) {
     final dayStr = '${day.year}-${'${day.month}'.padLeft(2, '0')}-${'${day.day}'.padLeft(2, '0')}';
-    await db.into(db.sessions).insert(
+    await db
+        .into(db.sessions)
+        .insert(
           SessionsCompanion.insert(
             day: dayStr,
             startedAt: day,
@@ -77,7 +79,9 @@ Future<void> _demo(AppDatabase db, bool demo) async {
     ]) {
       for (var set = 0; set < n; set++) {
         final at = day.add(Duration(minutes: set * 3));
-        await db.into(db.loggedSets).insert(
+        await db
+            .into(db.loggedSets)
+            .insert(
               LoggedSetsCompanion.insert(
                 exercise: e,
                 day: dayStr,
@@ -118,7 +122,12 @@ Future<void> _run(
     data.dispose();
     await db.close();
   });
-  await tester.pumpWidget(RepaintBoundary(key: _key, child: AkhadaApp(data: data, intro: false)));
+  await tester.pumpWidget(
+    RepaintBoundary(
+      key: _key,
+      child: AkhadaApp(data: data, intro: false),
+    ),
+  );
   await _settle(tester);
   await data.setStyle(style);
   await _settle(tester);
@@ -131,6 +140,7 @@ Future<void> _run(
     await tester.tap(f.first);
     await _settle(tester);
   }
+
   final nav = tester.state<NavigatorState>(find.byType(Navigator));
   await _shot(tester, '$tag-today');
   await tap(find.text('Start workout'));
@@ -171,6 +181,12 @@ void main() {
     final tag = '${style.name}-${dark ? 'dark' : 'light'}';
     testWidgets('u shots $tag', (tester) => _run(tester, tag, dark: dark, style: style));
   }
-  testWidgets('u 200pct', (tester) => _run(tester, 'chalk-light-200pct', dark: false, style: AppStyle.chalk, scale: 2, only: true));
-  testWidgets('u reduced', (tester) => _run(tester, 'chalk-light-reduced', dark: false, style: AppStyle.chalk, reduced: true, only: true));
+  testWidgets(
+    'u 200pct',
+    (tester) => _run(tester, 'chalk-light-200pct', dark: false, style: AppStyle.chalk, scale: 2, only: true),
+  );
+  testWidgets(
+    'u reduced',
+    (tester) => _run(tester, 'chalk-light-reduced', dark: false, style: AppStyle.chalk, reduced: true, only: true),
+  );
 }

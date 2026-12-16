@@ -93,3 +93,21 @@ class AkStat extends StatelessWidget {
     );
   }
 }
+
+/// Caps the text scale for a pinned bar or the tab bar, so large text never lets them take over the
+/// screen. The page above still scrolls at the full scale.
+class CapTextScale extends StatelessWidget {
+  const CapTextScale({super.key, required this.child, this.max = 1.3});
+
+  final Widget child;
+  final double max;
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    return MediaQuery(
+      data: media.copyWith(textScaler: media.textScaler.clamp(maxScaleFactor: max)),
+      child: child,
+    );
+  }
+}

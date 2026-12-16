@@ -60,7 +60,10 @@ void main() {
   });
 
   test('strength index is the mean of each exercise best e1RM', () {
-    final sets = [s(Exercise.bench, '2026-12-10', kg: 60, reps: 1), s(Exercise.dumbbellBench, '2026-12-11', kg: 30, reps: 10)];
+    final sets = [
+      s(Exercise.bench, '2026-12-10', kg: 60, reps: 1),
+      s(Exercise.dumbbellBench, '2026-12-11', kg: 30, reps: 10),
+    ];
     expect(strengthIndex(sets, MuscleGroup7.chest, null, now: now), closeTo((60 + 30 * (1 + 10 / 30)) / 2, 1e-9));
     expect(strengthIndex(sets, MuscleGroup7.back, null, now: now), isNull);
   });

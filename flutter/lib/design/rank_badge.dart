@@ -9,16 +9,38 @@ import 'style_scope.dart';
 const _marks = [AkIcon.rankBronze, AkIcon.rankSilver, AkIcon.rankGold, AkIcon.rankPlatinum, AkIcon.rankDiamond];
 
 class RankBadge extends StatelessWidget {
-  const RankBadge({super.key, required this.rank, required this.level});
+  const RankBadge({super.key, required this.rank, required this.level, this.large = false});
 
   /// 0 (Bronze) to 4 (Diamond).
   final int rank;
   final int level;
 
+  /// The emblem: a 96 dp flat disc with an accent ring and the rank mark, no level text (the caller
+  /// puts the level under it).
+  final bool large;
+
   @override
   Widget build(BuildContext context) {
     final t = Ak.tokens(context);
     final icon = _marks[rank.clamp(0, 4)];
+    if (large) {
+      return Semantics(
+        container: true,
+        label: 'Level $level',
+        excludeSemantics: true,
+        child: SizedBox.square(
+          dimension: 96,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: t.pressed,
+              border: Border.all(color: t.accentLine, width: 3),
+            ),
+            child: Center(child: Ico(icon, size: 52, color: t.accentText)),
+          ),
+        ),
+      );
+    }
     return Semantics(
       container: true,
       label: 'Level $level',

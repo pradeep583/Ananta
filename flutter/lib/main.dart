@@ -77,7 +77,7 @@ class _AkhadaAppState extends State<AkhadaApp> {
 
   @override
   Widget build(BuildContext context) => WidgetsApp(
-    title: 'Akhada',
+    title: 'Ananta',
     color: Tokens.light.accent,
     debugShowCheckedModeBanner: false,
     builder: (context, child) => ListenableBuilder(
