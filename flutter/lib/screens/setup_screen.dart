@@ -9,7 +9,7 @@ import '../domain/training.dart';
 import '../motion.dart';
 import '../tokens.dart';
 import '../widgets.dart' show ProblemBanner;
-import 'akhada_screen.dart';
+import 'ananta_screen.dart';
 import 'you_screen.dart';
 
 const _steps = 5;
@@ -68,23 +68,33 @@ class _SetupScreenState extends State<SetupScreen> {
     if (mounted) widget.onDone();
   }
 
-  Widget _option(BuildContext context, String label, bool selected, VoidCallback onTap) => AkPress(
-    onTap: onTap,
-    label: label,
-    selected: selected,
-    child: AkPanel(
-      minHeight: Sizes.primary,
-      padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.s),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(label, style: Type.heading.copyWith(color: Ak.tokens(context).ink)),
+  Widget _option(BuildContext context, String label, bool selected, VoidCallback onTap) {
+    final t = Ak.tokens(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Space.m),
+      child: AkPress(
+        onTap: onTap,
+        label: label,
+        selected: selected,
+        radius: t.radiusPanel,
+        child: AkPanel(
+          minHeight: Sizes.primary,
+          pressedTone: selected,
+          border: selected ? t.accentLine : t.divider,
+          borderWidth: selected ? 1.5 : 1,
+          padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.s),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(label, style: Type.heading.copyWith(color: t.ink)),
+              ),
+              if (selected) Ico(AkIcon.check, size: 20, color: t.accentText),
+            ],
           ),
-          if (selected) Ico(AkIcon.check, size: 20, color: Ak.tokens(context).ink),
-        ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 
   List<Widget> _choices(BuildContext context, Tokens t) => switch (_step) {
     0 => [
@@ -102,6 +112,7 @@ class _SetupScreenState extends State<SetupScreen> {
     ],
     2 => [
       Text('Tap to remove what you do not have.', style: t.body.copyWith(color: t.muted)),
+      const SizedBox(height: Space.m),
       for (final gear in Gear.values)
         _option(context, gear.label, _profile.gear.contains(gear), () {
           final next = {..._profile.gear};
@@ -119,7 +130,7 @@ class _SetupScreenState extends State<SetupScreen> {
     _ => [
       for (final d in Diet.values)
         _option(context, d.label, _profile.diet == d, () => setState(() => _profile = _profile.copyWith(diet: d))),
-      const SizedBox(height: Space.l),
+      const SizedBox(height: Space.m),
       _option(context, 'Hide food numbers (calm mode)', widget.data.calm, () async {
         await widget.data.setCalm(!widget.data.calm);
         if (mounted) setState(() {});
@@ -144,17 +155,21 @@ class _SetupScreenState extends State<SetupScreen> {
         child: Text('Your own training ground.', style: Type.heading.copyWith(color: t.ink)),
       ),
       const SizedBox(height: Space.l),
-      const Appear(order: 2, child: AkhadaGround(level: 50)),
+      const Appear(order: 2, child: AnantaGround(level: 50)),
       const SizedBox(height: Space.l),
       for (final (i, line) in const ['Log your sets', 'Earn XP that never drops', 'Works offline, no account'].indexed)
-        Appear(
-          order: 4 + i * 2,
-          child: AkPanel(
-            minHeight: Sizes.primary,
-            padding: const EdgeInsets.symmetric(vertical: Space.s, horizontal: Space.l),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Text(line, style: t.body.copyWith(color: t.ink)),
+        Padding(
+          padding: const EdgeInsets.only(bottom: Space.s),
+          child: Appear(
+            order: 4 + i * 2,
+            child: AkPanel(
+              minHeight: Sizes.primary,
+              border: t.divider,
+              padding: const EdgeInsets.symmetric(vertical: Space.s, horizontal: Space.l),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(line, style: t.body.copyWith(color: t.ink)),
+              ),
             ),
           ),
         ),
@@ -204,7 +219,7 @@ class _SetupScreenState extends State<SetupScreen> {
           ),
           children: [
             Text('Step ${_step + 1} of $_steps', style: Type.caption.copyWith(color: t.muted)),
-            const SizedBox(height: Space.s),
+            const SizedBox(height: Space.m),
             ..._choices(context, t),
           ],
         ),

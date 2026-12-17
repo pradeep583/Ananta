@@ -1,9 +1,9 @@
-import 'package:akhada/data/app_data.dart';
-import 'package:akhada/data/database.dart';
-import 'package:akhada/design/design.dart';
-import 'package:akhada/domain/planner/planner.dart' as pl;
-import 'package:akhada/main.dart';
-import 'package:akhada/tokens.dart';
+import 'package:ananta/data/app_data.dart';
+import 'package:ananta/data/database.dart';
+import 'package:ananta/design/design.dart';
+import 'package:ananta/domain/planner/planner.dart' as pl;
+import 'package:ananta/main.dart';
+import 'package:ananta/tokens.dart';
 import 'package:drift/drift.dart' show DatabaseConnection, Value;
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
@@ -30,7 +30,7 @@ Future<AppData> boot(WidgetTester tester, {double textScale = 1, bool dark = fal
     data.dispose();
     await data.db.close();
   });
-  await tester.pumpWidget(AkhadaApp(data: data, intro: false));
+  await tester.pumpWidget(AnantaApp(data: data, intro: false));
   await settle(tester);
   return data;
 }
@@ -187,5 +187,21 @@ void main() {
     final data = await boot(tester);
     expect(data.plan!.dayIndex, 0);
     expect(data.plan!.date, isNull);
+  });
+
+  testWidgets('Today separates This week from recap and avoids a duplicate Resume bar', (tester) async {
+    await boot(tester);
+    final weekBox = tester.getRect(find.text('This week'));
+    final recapBox = tester.getRect(find.text('Your first session starts the fills.'));
+    expect(recapBox.top - weekBox.bottom, greaterThan(Space.l));
+
+    await tester.tap(find.text('Start workout'));
+    await settle(tester);
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await settle(tester);
+    expect(find.textContaining('Resume '), findsOneWidget, reason: 'only the Hero Resume button on Today');
+    await tester.tap(find.descendant(of: find.byType(AkTabBar), matching: find.bySemanticsLabel('Muscles')));
+    await settle(tester);
+    expect(find.text('Resume'), findsOneWidget, reason: 'pinned Resume bar shows on other tabs');
   });
 }

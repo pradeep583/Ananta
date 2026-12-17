@@ -1,12 +1,12 @@
-import 'package:akhada/data/app_data.dart';
-import 'package:akhada/data/database.dart';
-import 'package:akhada/design/design.dart';
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/domain/muscle_groups.dart';
-import 'package:akhada/domain/session.dart';
-import 'package:akhada/main.dart';
-import 'package:akhada/screens/today_screen.dart' show tabRequests;
-import 'package:akhada/tokens.dart';
+import 'package:ananta/data/app_data.dart';
+import 'package:ananta/data/database.dart';
+import 'package:ananta/design/design.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/domain/muscle_groups.dart';
+import 'package:ananta/domain/session.dart';
+import 'package:ananta/main.dart';
+import 'package:ananta/screens/today_screen.dart' show tabRequests;
+import 'package:ananta/tokens.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
@@ -23,7 +23,7 @@ Future<AppData> open(WidgetTester tester) async {
     data.dispose();
     await data.db.close();
   });
-  await tester.pumpWidget(AkhadaApp(data: data, intro: false));
+  await tester.pumpWidget(AnantaApp(data: data, intro: false));
   await settle(tester);
   return data;
 }

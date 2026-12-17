@@ -1,4 +1,4 @@
-// The Akhada mark: an "A" planted on the floor, its crossbar a loaded barbell. Original art.
+// The Ananta mark: an "A" planted on the floor, its crossbar a loaded barbell. Original art.
 // The same numbers make the app icon (res/drawable/ic_launcher_foreground.xml).
 import 'dart:math' as math;
 

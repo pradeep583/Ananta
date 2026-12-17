@@ -1,7 +1,7 @@
 # Ananta
 
 A native Android gym + calm nutrition tracker in **Flutter**. No WebView, no Capacitor, no wrapping.
-Android first, web later. "Ananta" is the current name (renamed from the working name "Akhada"; the package id and database file keep the old name so installs and saved data are not lost).
+Android first, web later. "Ananta" is the current name (renamed from the working name "Akhada"; the rename to `ananta` across package id, database file, and code is now complete).
 
 - App: `flutter/`. Progress log: `docs/progress.md`.
 - `app/` is the earlier Vite slice: **reference only** (tokens, copy, animation timing). Don't reuse its code.

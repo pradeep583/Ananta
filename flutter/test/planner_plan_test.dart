@@ -1,7 +1,7 @@
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/domain/library.dart';
-import 'package:akhada/domain/muscle_groups.dart';
-import 'package:akhada/domain/planner/planner.dart' as pl;
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/domain/library.dart';
+import 'package:ananta/domain/muscle_groups.dart';
+import 'package:ananta/domain/planner/planner.dart' as pl;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'planner_helpers.dart';

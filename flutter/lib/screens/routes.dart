@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import '../data/app_data.dart';
 import '../domain/exercises.dart';
 import '../domain/muscle_groups.dart';
-import 'akhada_screen.dart';
+import 'ananta_screen.dart';
 import 'exercise_screen.dart';
 import 'focus_screen.dart';
 import 'library_screen.dart';
@@ -26,7 +26,7 @@ Widget? pageFor(AppData data, String? name) {
     return group == null ? null : MusclePage(data: data, group: group);
   }
   return switch (name) {
-    '/akhada' => AkhadaScreen(data: data),
+    '/ananta' => AnantaScreen(data: data),
     '/growth/lifts' => GrowthLiftsPage(data: data),
     '/growth/bests' => GrowthBestsPage(data: data),
     '/growth/hard' => GrowthHardPage(data: data),

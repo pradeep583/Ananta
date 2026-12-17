@@ -54,7 +54,7 @@ class _SlideRoute<T> extends PageRoute<T> {
   AnimationController createAnimationController() => AnimationController(
     duration: transitionDuration,
     reverseDuration: reverseTransitionDuration,
-    debugLabel: 'akhada page',
+    debugLabel: 'ananta page',
     animationBehavior: Motion.always ? AnimationBehavior.preserve : AnimationBehavior.normal,
     vsync: navigator!,
   )..addStatusListener(TransitionWatch.status);
@@ -175,7 +175,7 @@ class Trail extends NavigatorObserver {
       '/exercises' => 'All exercises',
       '/routine' => 'Routine',
       '/focus' => 'Change',
-      '/akhada' => 'Your ground',
+      '/ananta' => 'Your ground',
       _ => 'Back',
     };
   }

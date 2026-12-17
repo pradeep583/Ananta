@@ -1,5 +1,5 @@
 // A bottom sheet must not move or dim the page behind it (v21 step 1).
-import 'package:akhada/screens/week_screen.dart';
+import 'package:ananta/screens/week_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'week_test.dart' as w;

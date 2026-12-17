@@ -4,7 +4,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:akhada/main.dart';
+import 'package:ananta/main.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -49,7 +49,7 @@ Future<void> _mount(WidgetTester tester, Sim sim) async {
   await tester.pumpWidget(
     RepaintBoundary(
       key: _key,
-      child: AkhadaApp(key: UniqueKey(), data: sim.data, intro: false),
+      child: AnantaApp(key: UniqueKey(), data: sim.data, intro: false),
     ),
   );
   await settleUi(tester, 8);

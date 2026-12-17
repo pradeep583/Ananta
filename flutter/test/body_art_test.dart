@@ -1,5 +1,5 @@
-import 'package:akhada/design/body_art.dart';
-import 'package:akhada/domain/muscle_groups.dart';
+import 'package:ananta/design/body_art.dart';
+import 'package:ananta/domain/muscle_groups.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -80,5 +80,18 @@ void main() {
     final chest = frontRegions[MuscleGroup7.chest]!;
     expect(chest.any((r) => r.contains(const Offset(46, 58))), isTrue);
     expect(chest.any((r) => r.contains(const Offset(50, 58))), isFalse);
+  });
+
+  test('biceps and triceps icon crops are square and symmetrically framed', () {
+    final biceps = bodyCrops[MuscleGroup7.biceps]!.rect;
+    final triceps = bodyCrops[MuscleGroup7.triceps]!.rect;
+    expect(biceps.width, biceps.height);
+    expect(triceps.width, triceps.height);
+    expect(biceps.left + triceps.right, closeTo(bodyCanvas.width, 1e-6));
+    expect(biceps.right + triceps.left, closeTo(bodyCanvas.width, 1e-6));
+    expect(biceps.top, triceps.top);
+    expect(biceps.bottom, triceps.bottom);
+    final bicepsBox = frontRegions[MuscleGroup7.biceps]!.first.getBounds();
+    expect(biceps.contains(bicepsBox.center), isTrue);
   });
 }

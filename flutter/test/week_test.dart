@@ -1,7 +1,7 @@
 // The This week screen: seven muscle rows, the Why this? sheet, a calm skip, and no overflow.
-import 'package:akhada/data/app_data.dart';
-import 'package:akhada/data/database.dart';
-import 'package:akhada/main.dart';
+import 'package:ananta/data/app_data.dart';
+import 'package:ananta/data/database.dart';
+import 'package:ananta/main.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
@@ -28,7 +28,7 @@ Future<AppData> openWeek(WidgetTester tester, {double textScale = 1, bool dark =
     data.dispose();
     await db.close();
   });
-  await tester.pumpWidget(AkhadaApp(data: data, intro: false));
+  await tester.pumpWidget(AnantaApp(data: data, intro: false));
   await settle(tester);
   tester.state<NavigatorState>(find.byType(Navigator)).pushNamed('/week');
   await settle(tester);

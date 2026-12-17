@@ -1,7 +1,7 @@
-import 'package:akhada/domain/food.dart';
-import 'package:akhada/domain/health_lines.dart';
-import 'package:akhada/domain/ideas.dart';
-import 'package:akhada/domain/profile.dart';
+import 'package:ananta/domain/food.dart';
+import 'package:ananta/domain/health_lines.dart';
+import 'package:ananta/domain/ideas.dart';
+import 'package:ananta/domain/profile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

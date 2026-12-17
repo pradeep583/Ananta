@@ -1,6 +1,6 @@
 // Progressive overload. Pure Dart. Warm-up sets are never passed in.
 //
-// The rules (double progression, the easier week, volume counting) are Akhada's own choices, not
+// The rules (double progression, the easier week, volume counting) are Ananta's own choices, not
 // taken from research.
 import 'days.dart';
 import 'difficulty.dart';
@@ -64,7 +64,7 @@ Target? nextTarget(List<SetRecord> last, Exercise e, {required (int, int) range,
 /// - every set Easy and every set at the top weight at the top of the range: one step up, even if
 ///   only one set was at that weight;
 /// - anything else, including unrated sets: exactly [nextTarget].
-/// Never lowers the weight. Timed exercises are unchanged. These rules are Akhada's own choices.
+/// Never lowers the weight. Timed exercises are unchanged. These rules are Ananta's own choices.
 Target? nextTargetFor(List<SetRecord> all, Exercise e, {required (int, int) range, double? step}) {
   // Warm-ups never count, whatever they were rated.
   final last = all.where((s) => !s.warmUp).toList();

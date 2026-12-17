@@ -1,4 +1,4 @@
-# Akhada app
+# Ananta app
 
 Build with Flutter 3.50.3 (Dart 3.14). Put its `bin` first on PATH for the command.
 

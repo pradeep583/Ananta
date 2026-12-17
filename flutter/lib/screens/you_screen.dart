@@ -12,7 +12,7 @@ import 'parts.dart' show Tick, tickMark;
 import 'settings_screen.dart';
 
 /// Shown in About. Keep in step with pubspec.yaml.
-const akhadaVersion = '25.0.0';
+const anantaVersion = '26.0.0';
 
 class YouScreen extends StatelessWidget {
   const YouScreen({super.key, required this.data});
@@ -119,7 +119,7 @@ class YouScreen extends StatelessWidget {
       icon: null,
       label: 'Rank',
       semantic: calm ? 'Rank, ${rank.label}' : 'Rank, ${rank.label}, level ${data.level}',
-      onTap: () => Navigator.of(context).pushNamed('/akhada'),
+      onTap: () => Navigator.of(context).pushNamed('/ananta'),
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -310,7 +310,7 @@ class PanelRow extends StatelessWidget {
   }
 }
 
-/// A flat pushed page: a way back, a title, a scrolling body. Used by Settings, About, Akhada and Setup.
+/// A flat pushed page: a way back, a title, a scrolling body. Used by Settings, About, Ananta and Setup.
 class YouPage extends StatelessWidget {
   const YouPage({super.key, required this.title, required this.children, this.footer, this.back = true});
 
@@ -389,7 +389,7 @@ class AboutScreen extends StatelessWidget {
     return YouPage(
       title: 'About',
       children: [
-        YouRow(icon: AkIcon.info, label: 'Version', detail: akhadaVersion),
+        YouRow(icon: AkIcon.info, label: 'Version', detail: anantaVersion),
         const YouRow(
           icon: AkIcon.offline,
           label: 'Stored on this phone',

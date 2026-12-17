@@ -1,6 +1,6 @@
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/domain/library.dart';
-import 'package:akhada/domain/muscle_groups.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/domain/library.dart';
+import 'package:ananta/domain/muscle_groups.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

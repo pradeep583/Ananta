@@ -4,13 +4,12 @@ A native Android gym tracker with a calm side: a weekly plan that fits your reco
 and a quiet game (levels, ranks, muscle levels) you can turn off. Built in **Flutter**, offline, no account,
 no ads, no cloud. Food is tracked in portions only (protein, veg/fruit, carbs, water), never calories or body weight.
 
-> "Ananta" is the current name. It was "Akhada" while the project was a working title, so the Android
-> package id (`app.akhada.akhada`), the database file and some Dart class names still say `akhada`.
-> That is on purpose: changing them would stop updates installing over an old build and hide saved data.
+> "Ananta" is the current name (renamed from the working title "Akhada"; the rename to `app.ananta.ananta`,
+> `ananta.sqlite`, and `ananta` across the codebase is now complete).
 
 ## Status
 
-Phone builds are numbered (`release/ananta-v<N>.apk`, not stored in git). Current: **v25**. Not yet run on
+Phone builds are numbered (`release/ananta-v<N>.apk`, not stored in git). Current: **v26**. Not yet run on
 the owner's phone since the v20 series, so **speed, real-hand use and TalkBack are unverified**. Everything
 else below was run in tests. See [docs/progress.md](docs/progress.md) for the log and
 [docs/NEXT.md](docs/NEXT.md) for what comes next.

@@ -1,14 +1,14 @@
-import 'package:akhada/data/app_data.dart';
-import 'package:akhada/data/database.dart';
-import 'package:akhada/domain/difficulty.dart';
-import 'package:akhada/design/week_rings.dart';
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/level_up.dart';
-import 'package:akhada/screens/summary_screen.dart';
-import 'package:akhada/design/rank_badge.dart';
-import 'package:akhada/main.dart';
-import 'package:akhada/screens/today_screen.dart';
-import 'package:akhada/tokens.dart';
+import 'package:ananta/data/app_data.dart';
+import 'package:ananta/data/database.dart';
+import 'package:ananta/domain/difficulty.dart';
+import 'package:ananta/design/week_rings.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/level_up.dart';
+import 'package:ananta/screens/summary_screen.dart';
+import 'package:ananta/design/rank_badge.dart';
+import 'package:ananta/main.dart';
+import 'package:ananta/screens/today_screen.dart';
+import 'package:ananta/tokens.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
@@ -51,7 +51,7 @@ Future<AppData> boot(
     data.dispose();
     await data.db.close();
   });
-  await tester.pumpWidget(AkhadaApp(data: data, intro: false));
+  await tester.pumpWidget(AnantaApp(data: data, intro: false));
   await settle(tester);
   if (style != AppStyle.chalk) {
     await data.setStyle(style);

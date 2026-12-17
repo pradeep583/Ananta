@@ -3,19 +3,19 @@
 // The only test in this file checks the helpers themselves.
 import 'dart:io';
 
-import 'package:akhada/data/app_data.dart';
-import 'package:akhada/data/database.dart';
-import 'package:akhada/domain/days.dart';
-import 'package:akhada/domain/difficulty.dart';
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/domain/game.dart';
-import 'package:akhada/domain/muscle_groups.dart';
-import 'package:akhada/domain/muscle_stats.dart' show weeklyHardSets;
-import 'package:akhada/domain/overload.dart';
-import 'package:akhada/domain/planner/planner.dart' as pl;
-import 'package:akhada/domain/session.dart';
-import 'package:akhada/domain/today.dart' show Planned;
-import 'package:akhada/main.dart';
+import 'package:ananta/data/app_data.dart';
+import 'package:ananta/data/database.dart';
+import 'package:ananta/domain/days.dart';
+import 'package:ananta/domain/difficulty.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/domain/game.dart';
+import 'package:ananta/domain/muscle_groups.dart';
+import 'package:ananta/domain/muscle_stats.dart' show weeklyHardSets;
+import 'package:ananta/domain/overload.dart';
+import 'package:ananta/domain/planner/planner.dart' as pl;
+import 'package:ananta/domain/session.dart';
+import 'package:ananta/domain/today.dart' show Planned;
+import 'package:ananta/main.dart';
 import 'package:drift/drift.dart' show DatabaseConnection, Value;
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
@@ -31,7 +31,7 @@ final oddValues = RegExp(r'NaN|Infinity|\bnull\b|\d+\.\d{3,}|(?<![\w–])-\d');
 
 /// Progress lines for long runs, in the system temp folder.
 void trace(String m) =>
-    File('${Directory.systemTemp.path}/akhada_sim_trace.txt').writeAsStringSync('$m\n', mode: FileMode.append);
+    File('${Directory.systemTemp.path}/ananta_sim_trace.txt').writeAsStringSync('$m\n', mode: FileMode.append);
 
 class Persona {
   const Persona({
@@ -476,7 +476,7 @@ Future<List<PageLog>> tour(
   setView(tester, h: tall ? 3200 : 800);
   final out = <PageLog>[];
   final w = Stopwatch()..start();
-  await tester.pumpWidget(AkhadaApp(key: UniqueKey(), data: sim.data, intro: false));
+  await tester.pumpWidget(AnantaApp(key: UniqueKey(), data: sim.data, intro: false));
   await settleUi(tester);
   out.add(readPage(tester, sim.persona.id, checkpoint, 'Today', 0)..ms = w.elapsedMilliseconds);
   trace('${sim.persona.id} $checkpoint tall=$tall Today ${out.last.ms} ms');
@@ -513,7 +513,7 @@ Future<List<PageLog>> tour(
     await push('/growth/hard', 'Growth: hardness', 2);
     await push('/muscle/chest', 'Muscle page: Chest', 2);
     await push('/muscle/legs', 'Muscle page: Legs', 2);
-    await push('/akhada', 'Rank page (akhada)', 1);
+    await push('/ananta', 'Rank page (ananta)', 1);
   }
   await tester.pumpWidget(const SizedBox());
   await settleUi(tester, 2);

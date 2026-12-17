@@ -1,6 +1,6 @@
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/domain/game.dart';
-import 'package:akhada/domain/training.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/domain/game.dart';
+import 'package:ananta/domain/training.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 var _id = 0;

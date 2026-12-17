@@ -1,8 +1,8 @@
-import 'package:akhada/domain/difficulty.dart';
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/domain/days.dart';
-import 'package:akhada/domain/planner/planner.dart' as pl;
-import 'package:akhada/domain/training.dart';
+import 'package:ananta/domain/difficulty.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/domain/days.dart';
+import 'package:ananta/domain/planner/planner.dart' as pl;
+import 'package:ananta/domain/training.dart';
 
 int _id = 0;
 

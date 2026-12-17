@@ -3,10 +3,10 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/figure/figure_painter.dart';
-import 'package:akhada/figure/moves.dart';
-import 'package:akhada/tokens.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/figure/figure_painter.dart';
+import 'package:ananta/figure/moves.dart';
+import 'package:ananta/tokens.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

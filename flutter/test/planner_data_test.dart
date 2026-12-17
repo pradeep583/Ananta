@@ -1,8 +1,8 @@
-import 'package:akhada/data/app_data.dart';
-import 'package:akhada/data/database.dart';
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/domain/muscle_groups.dart';
-import 'package:akhada/domain/planner/planner.dart' as pl;
+import 'package:ananta/data/app_data.dart';
+import 'package:ananta/data/database.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/domain/muscle_groups.dart';
+import 'package:ananta/domain/planner/planner.dart' as pl;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 

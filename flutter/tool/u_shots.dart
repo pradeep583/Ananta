@@ -4,10 +4,10 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:akhada/data/app_data.dart';
-import 'package:akhada/data/database.dart';
-import 'package:akhada/main.dart';
-import 'package:akhada/tokens.dart' show AppStyle;
+import 'package:ananta/data/app_data.dart';
+import 'package:ananta/data/database.dart';
+import 'package:ananta/main.dart';
+import 'package:ananta/tokens.dart' show AppStyle;
 import 'package:drift/drift.dart' show DatabaseConnection, Value;
 import 'package:drift/native.dart';
 import 'package:flutter/rendering.dart';
@@ -125,7 +125,7 @@ Future<void> _run(
   await tester.pumpWidget(
     RepaintBoundary(
       key: _key,
-      child: AkhadaApp(data: data, intro: false),
+      child: AnantaApp(data: data, intro: false),
     ),
   );
   await _settle(tester);

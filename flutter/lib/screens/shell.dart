@@ -81,12 +81,12 @@ class _ShellState extends State<Shell> {
 
   Widget _resumeBar(Tokens t, AppData data) {
     final w = data.workout;
-    if (w == null) return const SizedBox.shrink();
+    if (w == null || (_tab == 0 && !data.restToday && !data.showWelcome)) return const SizedBox.shrink();
     final p = w.progress(data.sets);
     return Appear(
       key: const ValueKey('resume'),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.s),
+        padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, Space.m),
         child: MediaQuery(
           // Big text must not push the arrow off the bar.
           data: MediaQuery.of(context)

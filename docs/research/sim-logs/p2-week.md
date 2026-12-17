@@ -46,25 +46,25 @@
 | checkpoint | page | words | taps | Q1 what | Q2 week | Q3 last | exception | banned | odd values | ms (PC) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | day 1 | Today | 57 | 0 | yes | yes | yes | none | none | none | 0 |
-| day 1 | Session (end) | 137 | 28 | - | - | - | none | none | none | 0 |
+| day 1 | Session (end) | 126 | 28 | - | - | - | none | none | none | 0 |
 | day 1 | Summary | 99 | 29 | - | - | - | none | none | none | 0 |
 | day 1 | Muscles | 34 | 1 | - | - | - | none | none | none | 0 |
 | day 1 | Growth | 121 | 1 | - | - | - | none | none | none | 0 |
 | day 1 | You | 37 | 1 | - | - | - | none | none | none | 0 |
 | day 2 | Today | 80 | 0 | yes | yes | yes | none | none | none | 0 |
-| day 2 | Session (end) | 93 | 19 | - | - | - | none | none | none | 0 |
+| day 2 | Session (end) | 82 | 19 | - | - | - | none | none | none | 0 |
 | day 2 | Summary | 57 | 20 | - | - | - | none | none | none | 0 |
 | day 3 | Today | 71 | 0 | yes | yes | yes | none | none | none | 0 |
-| day 3 | Session (end) | 79 | 7 | - | - | - | none | none | none | 0 |
+| day 3 | Session (end) | 72 | 7 | - | - | - | none | none | none | 0 |
 | day 3 | Summary | 61 | 8 | - | - | - | none | none | none | 0 |
 | day 4 | Today | 68 | 0 | yes | yes | yes | none | none | none | 0 |
-| day 4 | Session (end) | 104 | 16 | - | - | - | none | none | none | 0 |
+| day 4 | Session (end) | 96 | 16 | - | - | - | none | none | none | 0 |
 | day 4 | Summary | 74 | 17 | - | - | - | none | none | none | 0 |
 | day 4 | Muscles | 34 | 1 | - | - | - | none | none | none | 0 |
 | day 4 | Growth | 129 | 1 | - | - | - | none | none | none | 0 |
 | day 4 | You | 37 | 1 | - | - | - | none | none | none | 0 |
 | day 5 | Today | 70 | 0 | yes | yes | yes | none | none | none | 0 |
-| day 5 | Session (end) | 97 | 25 | - | - | - | none | none | none | 0 |
+| day 5 | Session (end) | 89 | 25 | - | - | - | none | none | none | 0 |
 | day 5 | Summary | 68 | 26 | - | - | - | none | none | none | 0 |
 | day 6 | Today | 61 | 0 | yes | yes | yes | none | none | none | 0 |
 | day 7 | Today | 63 | 0 | yes | yes | yes | none | none | none | 0 |

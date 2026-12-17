@@ -2,8 +2,8 @@
 export type ExerciseId = 'squat' | 'bench'
 export type SetEntry = { id: string; ex: ExerciseId; kg: number; reps: number; at: number }
 
-export const KEY = 'akhada.sets.v1'
-export const BACKUP_KEY = 'akhada.sets.backup'
+export const KEY = 'ananta.sets.v1'
+export const BACKUP_KEY = 'ananta.sets.backup'
 export const LIMITS = { kg: { min: 0, max: 500, step: 2.5 }, reps: { min: 1, max: 100, step: 1 } } as const
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>

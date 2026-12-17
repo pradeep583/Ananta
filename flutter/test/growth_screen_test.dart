@@ -1,11 +1,11 @@
-import 'package:akhada/data/app_data.dart';
-import 'package:akhada/data/database.dart';
-import 'package:akhada/design/design.dart';
-import 'package:akhada/design/line_chart.dart';
-import 'package:akhada/main.dart';
-import 'package:akhada/screens/growth_screen.dart';
-import 'package:akhada/domain/growth.dart';
-import 'package:akhada/tokens.dart';
+import 'package:ananta/data/app_data.dart';
+import 'package:ananta/data/database.dart';
+import 'package:ananta/design/design.dart';
+import 'package:ananta/design/line_chart.dart';
+import 'package:ananta/main.dart';
+import 'package:ananta/screens/growth_screen.dart';
+import 'package:ananta/domain/growth.dart';
+import 'package:ananta/tokens.dart';
 import 'package:drift/drift.dart' show DatabaseConnection, Value;
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
@@ -65,7 +65,7 @@ Future<AppData> open(
     data.dispose();
     await data.db.close();
   });
-  await tester.pumpWidget(AkhadaApp(data: data, intro: false));
+  await tester.pumpWidget(AnantaApp(data: data, intro: false));
   await settle(tester);
   await tester.tap(find.descendant(of: find.byType(AkTabBar), matching: find.bySemanticsLabel('Growth')));
   await settle(tester);
@@ -158,6 +158,33 @@ void main() {
     await tester.tap(find.bySemanticsLabel(RegExp('Thu 10 Dec, session')));
     await settle(tester);
     expect(find.text('Push day'), findsOneWidget);
+  });
+
+  testWidgets('calendar allows gentle rest marking and logging a missed session', (tester) async {
+    final data = await open(tester);
+    await openRow(tester, 'Session calendar');
+    // Tapping an empty past day opens gentle actions without guilt.
+    await tester.tap(find.bySemanticsLabel('Wed 9 Dec'));
+    await settle(tester);
+    expect(find.text('Nothing logged for Wed 9 Dec.'), findsOneWidget);
+
+    await tester.tap(find.text('Mark as rest day'));
+    await settle(tester);
+    expect(data.restDays, contains('2026-12-09'));
+    expect(find.text('Rest day on Wed 9 Dec. Rest counts too.'), findsOneWidget);
+
+    await tester.tap(find.text('Log earlier session'));
+    await settle(tester);
+    expect(find.text('Add an earlier workout so your progress stays accurate.'), findsOneWidget);
+    await tester.tap(find.text('Full body A'));
+    await settle(tester);
+    await tester.tap(find.text('Save session'));
+    await settle(tester);
+
+    expect(data.restDays, isNot(contains('2026-12-09')));
+    expect(data.sessions.any((s) => s.day == '2026-12-09' && s.title == 'Full body A'), isTrue);
+    expect(find.text('Full body A'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   for (final c in [

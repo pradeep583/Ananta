@@ -1,6 +1,6 @@
 // Muscle statistics, computed from the logged sets and never stored. Pure Dart.
 //
-// "Hard set" is Akhada's own definition (a working set that was not rated Easy) and is not a research term.
+// "Hard set" is Ananta's own definition (a working set that was not rated Easy) and is not a research term.
 // Warm-up sets are never counted. A main muscle of the
 // exercise counts a set as 1 for a group, a helping muscle as 0.5 (the same as weeklyVolume).
 // A window is [Duration] back from [now]; null means all time.

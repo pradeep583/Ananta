@@ -7,8 +7,8 @@ import '../domain/game.dart';
 import '../tokens.dart';
 import 'you_screen.dart';
 
-class AkhadaScreen extends StatelessWidget {
-  const AkhadaScreen({super.key, required this.data});
+class AnantaScreen extends StatelessWidget {
+  const AnantaScreen({super.key, required this.data});
 
   final AppData data;
 
@@ -35,7 +35,7 @@ class AkhadaScreen extends StatelessWidget {
     return YouPage(
       title: 'Your ground',
       children: [
-        AkhadaGround(level: data.level),
+        AnantaGround(level: data.level),
         const SizedBox(height: Space.m),
         Text('${data.rank.label} · level ${data.level}', style: Type.heading.copyWith(color: t.ink)),
         Text(data.rank.meaning, style: Type.caption.copyWith(color: t.muted)),
@@ -75,8 +75,8 @@ class AkhadaScreen extends StatelessWidget {
 }
 
 /// Flat line art of the training ground. Each rank adds one thing; the newest has the orange detail.
-class AkhadaGround extends StatelessWidget {
-  const AkhadaGround({super.key, required this.level});
+class AnantaGround extends StatelessWidget {
+  const AnantaGround({super.key, required this.level});
 
   final int level;
 

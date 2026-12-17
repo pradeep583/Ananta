@@ -7,7 +7,7 @@ await chrome.send('Page.enable')
 await chrome.send('Emulation.setDeviceMetricsOverride', { width: 360, height: 740, deviceScaleFactor: 1, mobile: true })
 const url = 'http://127.0.0.1:4615/'
 await chrome.send('Page.navigate', { url }); await sleep(600)
-await chrome.evaluate(`localStorage.setItem('akhada.sets.v1', JSON.stringify({ sets: [{ id: 'a', ex: 'squat', kg: 20, reps: 8, at: Date.now() }] }))`)
+await chrome.evaluate(`localStorage.setItem('ananta.sets.v1', JSON.stringify({ sets: [{ id: 'a', ex: 'squat', kg: 20, reps: 8, at: Date.now() }] }))`)
 await chrome.send('Page.navigate', { url }); await sleep(900)
 const seen = []
 for (let i = 0; i < 20; i++) {

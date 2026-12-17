@@ -1,7 +1,7 @@
 // Contrast of all four palettes, same maths as docs/specs/contrast.py (WCAG relative luminance).
 import 'dart:math' as math;
 
-import 'package:akhada/tokens.dart';
+import 'package:ananta/tokens.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

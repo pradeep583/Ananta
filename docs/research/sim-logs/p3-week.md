@@ -46,7 +46,7 @@
 | day 1 | Growth | 16 | 1 | - | - | - | none | none | none | 0 |
 | day 1 | You | 35 | 1 | - | - | - | none | none | none | 0 |
 | day 2 | Today | 54 | 0 | yes | yes | yes | none | none | none | 0 |
-| day 2 | Session (end) | 111 | 24 | - | - | - | none | none | none | 0 |
+| day 2 | Session (end) | 103 | 24 | - | - | - | none | none | none | 0 |
 | day 3 | Today | 68 | 0 | yes | yes | yes | none | none | none | 0 |
 | day 4 | Today | 70 | 0 | yes | yes | yes | none | none | none | 0 |
 | day 4 | Settings | 91 | 3 | - | - | - | none | none | none | 0 |
@@ -55,7 +55,7 @@
 | day 4 | You | 14 | 1 | - | - | - | none | none | none | 0 |
 | day 5 | Today | 52 | 0 | yes | yes | yes | none | none | none | 0 |
 | day 6 | Today | 52 | 0 | yes | yes | yes | none | none | none | 0 |
-| day 6 | Session (end) | 86 | 49 | - | - | - | none | none | none | 0 |
+| day 6 | Session (end) | 78 | 49 | - | - | - | none | none | none | 0 |
 | day 6 | Summary | 48 | 50 | - | - | - | none | none | none | 0 |
 | day 7 | Today | 43 | 0 | yes | yes | yes | none | none | none | 0 |
 | day 7 | Muscles | 15 | 1 | - | - | - | none | none | none | 0 |

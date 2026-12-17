@@ -318,10 +318,10 @@ class _TodayScreenState extends State<TodayScreen> {
                 Ico(AkIcon.goForward, size: 20, color: t.muted),
               ],
             ),
-            const SizedBox(height: Space.xs),
-            Text(weekSummary(data), style: Type.body.copyWith(color: t.muted)),
-            if (items.isNotEmpty) ...[const SizedBox(height: Space.m), WeekRings(items: items)],
             const SizedBox(height: Space.s),
+            Text(weekSummary(data), style: Type.body.copyWith(color: t.muted)),
+            if (items.isNotEmpty) ...[const SizedBox(height: Space.l), WeekRings(items: items)],
+            const SizedBox(height: Space.m),
             Text(_ringsCaption(status), style: Type.caption.copyWith(color: t.muted)),
           ],
         ),
@@ -392,6 +392,7 @@ class _TodayScreenState extends State<TodayScreen> {
         return (b.value.setsIntoLevel / b.value.setsForNext).compareTo(a.value.setsIntoLevel / a.value.setsForNext);
       });
     final best = data.bestChange4w;
+    final top = levels.take(3).toList();
     return AkPanel(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -409,10 +410,10 @@ class _TodayScreenState extends State<TodayScreen> {
               ],
             ),
           if (best != null) Text('${best.group.label}, estimate', style: Type.caption.copyWith(color: t.muted)),
-          const SizedBox(height: Space.m),
-          for (final e in levels.take(3))
+          const SizedBox(height: Space.l),
+          for (final (i, e) in top.indexed)
             Padding(
-              padding: const EdgeInsets.only(bottom: Space.s),
+              padding: EdgeInsets.only(bottom: i == top.length - 1 ? 0 : Space.m),
               child: Row(
                 children: [
                   Expanded(
@@ -493,7 +494,7 @@ class _TodayScreenState extends State<TodayScreen> {
       final badge = data.showXp
           ? Tap(
               label: 'Level ${data.level}. Open your ground.',
-              onTap: () => open('/akhada'),
+              onTap: () => open('/ananta'),
               child: RankBadge(rank: data.rank.index, level: data.level),
             )
           : null;
@@ -545,7 +546,7 @@ class _TodayScreenState extends State<TodayScreen> {
               ],
             ),
           if (data.showXp) ...[const SizedBox(height: Space.s), _xpStrip(t)],
-          const SizedBox(height: Space.m),
+          const SizedBox(height: Space.l),
           Arrive(
             id: 'today.start',
             order: 1,
@@ -568,6 +569,7 @@ class _TodayScreenState extends State<TodayScreen> {
               ),
             ),
           ),
+          const SizedBox(height: Space.s),
           Builder(
             builder: (context) {
               // The action pads its text by Space.m for the 48 dp target; shift it so the text lines up with the 16 dp margin.
@@ -578,14 +580,18 @@ class _TodayScreenState extends State<TodayScreen> {
               if (data.restToday || data.energy != null || plan == null) {
                 return Align(alignment: Alignment.centerLeft, child: change);
               }
-              return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [change, _energyCheckIn(t)]);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [change, const SizedBox(height: Space.xs), _energyCheckIn(t)],
+              );
             },
           ),
-          const SizedBox(height: Space.s),
+          const SizedBox(height: Space.l),
           Arrive(id: 'today.week', order: 2, child: _weekPanel(t, () => open('/week'))),
+          const SizedBox(height: Space.l),
           Arrive(id: 'today.recap', order: 2, child: _recap(t)),
           if (strength != null) ...[
-            const SizedBox(height: Space.m),
+            const SizedBox(height: Space.l),
             Arrive(id: 'today.strength', order: 3, child: strength),
           ],
           if (_open && !data.restToday) ..._exerciseList(t, plan),

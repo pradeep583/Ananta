@@ -910,11 +910,81 @@ class AppData extends ChangeNotifier {
   Future<void> answerEasier(Exercise e, bool use) =>
       _write(() => _put('easy:${e.name}', '${use ? 'use' : 'no'}:$today'));
 
-  Future<void> setRest(bool rest) => _write(
-    () => rest
-        ? db.into(db.restDays).insertOnConflictUpdate(RestDaysCompanion.insert(day: today))
-        : (db.delete(db.restDays)..where((r) => r.day.equals(today))).go(),
-  );
+  /// Records a missed workout on [day] (up to today) with its sets and optional session feel.
+  /// XP and muscle levels only ever increase from the saved history.
+  Future<int?> logPastSession({
+    required DateTime day,
+    required String title,
+    required List<({Exercise exercise, int sets, double? kg, int? reps, int? seconds, Difficulty? difficulty})> items,
+    Difficulty? feel,
+  }) {
+    var totalSets = 0;
+    for (final item in items) {
+      if (item.sets > 0) totalSets += item.sets;
+    }
+    if (totalSets <= 0) return Future.value(null);
+    final current = now;
+    final currentKey = dayKey(current);
+    final targetKey = dayKey(day);
+    if (targetKey.compareTo(currentKey) > 0) return Future.value(null);
+    final at = targetKey == currentKey ? current : DateTime(day.year, day.month, day.day, 12);
+    final key = dayKey(at);
+    final resolvedTitle = title.trim().isEmpty ? 'Past workout' : title.trim();
+    final groups = [
+      for (final g in MuscleGroup7.values)
+        if (items.any((i) => i.sets > 0 && i.exercise.main.any(g.muscles.contains))) g.label,
+    ];
+    return _write(
+      () => db.transaction(() async {
+        final sessionId = await db
+            .into(db.sessions)
+            .insert(
+              SessionsCompanion.insert(
+                day: key,
+                startedAt: at,
+                finishedAt: Value(at.add(Duration(minutes: (totalSets * 3).clamp(5, 120)))),
+                title: Value(resolvedTitle),
+                feel: Value(feel?.name),
+                focus: Value(groups.isEmpty ? null : groups.join(', ')),
+              ),
+            );
+        var idx = 0;
+        for (final item in items) {
+          for (var i = 0; i < item.sets; i++) {
+            await db
+                .into(db.loggedSets)
+                .insert(
+                  LoggedSetsCompanion.insert(
+                    exercise: item.exercise.name,
+                    day: key,
+                    at: at.add(Duration(seconds: idx++)),
+                    kg: Value(item.kg),
+                    reps: Value(item.reps),
+                    seconds: Value(item.seconds),
+                    difficulty: Value(item.difficulty?.name),
+                    session: Value(sessionId),
+                  ),
+                );
+          }
+        }
+        await (db.delete(db.restDays)..where((r) => r.day.equals(key))).go();
+        return sessionId;
+      }),
+    );
+  }
+
+  Future<void> setRest(bool rest) => setRestForDay(now, rest);
+
+  /// Marks or unmarks [day] (up to today) as a rest day.
+  Future<void> setRestForDay(DateTime day, bool rest) {
+    final key = dayKey(day);
+    if (rest && key.compareTo(today) > 0) return Future.value();
+    return _write(
+      () => rest
+          ? db.into(db.restDays).insertOnConflictUpdate(RestDaysCompanion.insert(day: key))
+          : (db.delete(db.restDays)..where((r) => r.day.equals(key))).go(),
+    );
+  }
 
   /// Records a pre or post workout meal choice (or that it was skipped).
   Future<void> logMeal({required String day, required String slot, required String meal, bool skipped = false}) =>

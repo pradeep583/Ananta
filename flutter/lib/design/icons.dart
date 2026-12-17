@@ -1,4 +1,4 @@
-// The 52 Akhada icons (docs/icon-spec.md), drawn from path data on a 24 x 24 grid.
+// The 52 Ananta icons (docs/icon-spec.md), drawn from path data on a 24 x 24 grid.
 // Stroke is size / 12, round caps, mitred joins in Chalk and round joins in Mitti.
 // Paths use only M L C A Z (see lib/figure/svg_path.dart). No fills except the growth dot and the
 // seven muscle icons (D16): a small body from body_art.dart with the named region filled.

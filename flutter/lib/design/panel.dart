@@ -1,5 +1,5 @@
 // The shared surfaces: AkPanel (tonal card), AkHero (accent card) and AkStat (a big number).
-// Tone only: no border, no shadow, no gradient.
+// Tone first; optional flat hairline border, no shadow, no gradient.
 import 'package:flutter/widgets.dart';
 
 import '../tokens.dart';
@@ -13,6 +13,8 @@ class AkPanel extends StatelessWidget {
     this.pressedTone = false,
     this.minHeight = 0,
     this.radius,
+    this.border,
+    this.borderWidth = 1,
   });
 
   final Widget child;
@@ -25,6 +27,10 @@ class AkPanel extends StatelessWidget {
   /// Overrides the style's panel radius.
   final double? radius;
 
+  /// Optional flat border colour; null means tone-only with no border.
+  final Color? border;
+  final double borderWidth;
+
   @override
   Widget build(BuildContext context) {
     final t = Ak.tokens(context);
@@ -32,6 +38,7 @@ class AkPanel extends StatelessWidget {
       decoration: BoxDecoration(
         color: pressedTone ? t.pressed : t.surface,
         borderRadius: BorderRadius.circular(radius ?? t.radiusPanel),
+        border: border == null ? null : Border.all(color: border!, width: borderWidth),
       ),
       child: ConstrainedBox(
         constraints: BoxConstraints(minHeight: minHeight),

@@ -110,17 +110,17 @@ class _RoutineScreenState extends State<RoutineScreen> {
     setState(() => _editingDayId = null);
   }
 
-  Future<void> _openPicker(SavedDay day) async {
+  Future<T?> _pushModalSheet<T>(Widget sheet) {
     final still = MediaQuery.disableAnimationsOf(context);
-    await Navigator.of(context).push<void>(
-      PageRouteBuilder<void>(
+    return Navigator.of(context).push<T>(
+      PageRouteBuilder<T>(
         opaque: false,
         barrierDismissible: true,
         barrierLabel: 'Close',
         barrierColor: const Color(0x66000000),
         transitionDuration: still ? micro : standard,
         reverseTransitionDuration: still ? micro : const Duration(milliseconds: 220),
-        pageBuilder: (context, _, _) => _ExercisePickerSheet(data: data, dayId: day.id),
+        pageBuilder: (context, _, _) => sheet,
         transitionsBuilder: (context, animation, _, child) {
           final eased = CurvedAnimation(parent: animation, curve: spring, reverseCurve: Curves.easeIn);
           return still
@@ -132,6 +132,19 @@ class _RoutineScreenState extends State<RoutineScreen> {
         },
       ),
     );
+  }
+
+  Future<void> _openPicker(SavedDay day) => _pushModalSheet<void>(_ExercisePickerSheet(data: data, dayId: day.id));
+
+  Future<void> _openAddDay(int nextNumber) async {
+    final added = await _pushModalSheet<bool>(_NewDaySheet(data: data, nextNumber: nextNumber));
+    if (added == true && mounted) {
+      setState(() {
+        _removed = null;
+        _cloned = null;
+        _clonedLabel = null;
+      });
+    }
   }
 
   Widget? _footer() {
@@ -192,6 +205,7 @@ class _RoutineScreenState extends State<RoutineScreen> {
                     spacing: Space.s,
                     runSpacing: Space.s,
                     children: [
+                      AkButton(primary: false, icon: AkIcon.add, label: 'Add a day', onPressed: () => _openAddDay(1)),
                       AkButton(primary: false, label: 'Copy a split', onPressed: () => data.setSplit(suited)),
                       AkButton(
                         primary: false,
@@ -215,6 +229,26 @@ class _RoutineScreenState extends State<RoutineScreen> {
         for (final day in days) ...[
           const SizedBox(height: Space.l),
           if (day is SavedDay) _savedDayCard(t, day) else _builtInDayCard(day),
+        ],
+        if (split == TrainingSplit.custom && days.isNotEmpty) ...[
+          const SizedBox(height: Space.l),
+          Wrap(
+            spacing: Space.s,
+            runSpacing: Space.s,
+            children: [
+              AkButton(
+                primary: false,
+                icon: AkIcon.add,
+                label: 'Add a day',
+                onPressed: () => _openAddDay(days.length + 1),
+              ),
+              AkButton(
+                primary: false,
+                label: 'Pick muscles',
+                onPressed: () => Navigator.of(context).pushNamed('/focus'),
+              ),
+            ],
+          ),
         ],
       ],
     );
@@ -582,6 +616,148 @@ class _ExercisePickerSheetState extends State<_ExercisePickerSheet> {
           ),
         );
       },
+    );
+  }
+}
+
+/// Lightweight bottom sheet for creating a new empty day in My days.
+class _NewDaySheet extends StatefulWidget {
+  const _NewDaySheet({required this.data, required this.nextNumber});
+
+  final AppData data;
+  final int nextNumber;
+
+  @override
+  State<_NewDaySheet> createState() => _NewDaySheetState();
+}
+
+class _NewDaySheetState extends State<_NewDaySheet> {
+  final TextEditingController _name = TextEditingController();
+  final FocusNode _focus = FocusNode();
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _focus.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    final raw = _name.text.trim();
+    final name = raw.isEmpty ? 'Day ${widget.nextNumber}' : raw;
+    await widget.data.saveDay(name, const []);
+    if (!mounted) return;
+    if (widget.data.problem != null) {
+      setState(() => _saving = false);
+      return;
+    }
+    Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Tokens.of(context);
+    return Semantics(
+      scopesRoute: true,
+      namesRoute: true,
+      explicitChildNodes: true,
+      label: 'New day',
+      child: Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+        child: SafeArea(
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: Padding(
+                padding: const EdgeInsets.all(Space.s),
+                child: AkPanel(
+                  padding: EdgeInsets.zero,
+                  radius: 28,
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(Space.l),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Semantics(
+                                header: true,
+                                child: Text('New day', style: Type.heading.copyWith(color: t.ink)),
+                              ),
+                            ),
+                            AkTextAction('Close', onTap: () => Navigator.of(context).pop()),
+                          ],
+                        ),
+                        const SizedBox(height: Space.m),
+                        Container(
+                          constraints: const BoxConstraints(minHeight: Sizes.target),
+                          alignment: Alignment.centerLeft,
+                          padding: const EdgeInsets.symmetric(horizontal: Space.m),
+                          decoration: BoxDecoration(color: t.pressed, borderRadius: BorderRadius.circular(Radii.medium)),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Stack(
+                                  alignment: Alignment.centerLeft,
+                                  children: [
+                                    if (_name.text.isEmpty)
+                                      Text('e.g. Back + Triceps', style: Type.body.copyWith(color: t.muted)),
+                                    Semantics(
+                                      label: 'Day name',
+                                      child: EditableText(
+                                        controller: _name,
+                                        focusNode: _focus,
+                                        autofocus: true,
+                                        maxLines: 1,
+                                        style: Type.body.copyWith(color: t.ink),
+                                        cursorColor: t.ink,
+                                        backgroundCursorColor: t.muted,
+                                        selectionColor: t.pressed,
+                                        onChanged: (_) => setState(() {}),
+                                        onSubmitted: (_) => _save(),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              if (_name.text.isNotEmpty)
+                                Tap(
+                                  label: 'Clear day name',
+                                  onTap: () {
+                                    _name.clear();
+                                    setState(() {});
+                                  },
+                                  child: Ico(AkIcon.close, size: 20, color: t.muted),
+                                ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: Space.s),
+                        Text(
+                          'Leave blank to name it Day ${widget.nextNumber}.',
+                          style: Type.caption.copyWith(color: t.muted),
+                        ),
+                        if (widget.data.problem case final problem?) ...[
+                          const SizedBox(height: Space.s),
+                          Text(problem, style: Type.caption.copyWith(color: t.danger)),
+                        ],
+                        const SizedBox(height: Space.l),
+                        AkButton(label: _saving ? 'Adding...' : 'Add day', onPressed: _saving ? null : _save),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

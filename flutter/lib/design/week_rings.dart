@@ -44,7 +44,7 @@ class WeekRings extends StatelessWidget {
     return Wrap(
       alignment: WrapAlignment.spaceBetween,
       runSpacing: Space.s,
-      spacing: 0,
+      spacing: Space.xs,
       children: [for (final i in items) _Ring(item: i, still: still)],
     );
   }

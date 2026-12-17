@@ -29,7 +29,7 @@ for (const ex of ['squat', 'bench']) {
   for (const cpu of [1, 4, 9]) {
     await chrome.send('Emulation.setCPUThrottlingRate', { rate: 1 })
     await chrome.send('Page.navigate', { url: 'http://127.0.0.1:4613/' }); await sleep(600)
-    await chrome.evaluate(`localStorage.setItem('akhada.exercise', '${ex}')`)
+    await chrome.evaluate(`localStorage.setItem('ananta.exercise', '${ex}')`)
     await chrome.send('Page.navigate', { url: 'http://127.0.0.1:4613/' }); await sleep(1500)
     await chrome.send('Emulation.setCPUThrottlingRate', { rate: cpu })
     await sleep(500)

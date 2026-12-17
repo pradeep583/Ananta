@@ -1,11 +1,11 @@
 // v24 simulation: 26 weeks (so also 12 weeks) for three personas, day by day, with the app's own calls and an
 // injected clock. UI checkpoints at day 1, 4, 7 and weeks 4, 12 and 26 read every page.
 // Logs go to docs/research/sim-logs/<persona>-long.md. Times are from this PC, not from a phone.
-import 'package:akhada/domain/game.dart';
-import 'package:akhada/domain/growth.dart';
-import 'package:akhada/domain/log_rules.dart';
-import 'package:akhada/domain/muscle_groups.dart';
-import 'package:akhada/domain/planner/planner.dart' as pl;
+import 'package:ananta/domain/game.dart';
+import 'package:ananta/domain/growth.dart';
+import 'package:ananta/domain/log_rules.dart';
+import 'package:ananta/domain/muscle_groups.dart';
+import 'package:ananta/domain/planner/planner.dart' as pl;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'simulation_core_test.dart';

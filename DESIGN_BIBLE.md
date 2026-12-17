@@ -1,4 +1,4 @@
-# Akhada design bible
+# Ananta design bible
 
 UX, UI and CX rules for new screens. Written 2026-12-14 from the owner's brief.
 

@@ -1,7 +1,7 @@
-import 'package:akhada/domain/difficulty.dart';
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/domain/recap.dart';
-import 'package:akhada/domain/training.dart';
+import 'package:ananta/domain/difficulty.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/domain/recap.dart';
+import 'package:ananta/domain/training.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 var _id = 0;

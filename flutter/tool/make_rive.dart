@@ -8,8 +8,8 @@
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:akhada/figure/pose.dart';
-import 'package:akhada/figure/scene.dart';
+import 'package:ananta/figure/pose.dart';
+import 'package:ananta/figure/scene.dart';
 
 const _colours = {
   Tone.skin: '#7F7D79',
@@ -65,7 +65,7 @@ String _keys(int property, double Function(double t) value) {
 
 void main() {
   final rive = '${Platform.environment['USERPROFILE'] ?? Platform.environment['HOME']}/.rive/bin/rive';
-  final work = Directory.systemTemp.createTempSync('akhada-rive');
+  final work = Directory.systemTemp.createTempSync('ananta-rive');
   final artboards = StringBuffer();
 
   for (final (index, exercise) in const [Exercise.squat, Exercise.bench].indexed) {

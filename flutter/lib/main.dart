@@ -23,15 +23,15 @@ void main() {
   final db = AppDatabase(
     LazyDatabase(() async {
       final folder = await getApplicationSupportDirectory();
-      return NativeDatabase.createInBackground(File('${folder.path}/akhada.sqlite'));
+      return NativeDatabase.createInBackground(File('${folder.path}/ananta.sqlite'));
     }),
   );
-  runApp(AkhadaApp(data: AppData(db)));
+  runApp(AnantaApp(data: AppData(db)));
   Device.recordColdStart();
 }
 
-class AkhadaApp extends StatefulWidget {
-  const AkhadaApp({super.key, required this.data, this.intro = true});
+class AnantaApp extends StatefulWidget {
+  const AnantaApp({super.key, required this.data, this.intro = true});
 
   final AppData data;
 
@@ -39,10 +39,10 @@ class AkhadaApp extends StatefulWidget {
   final bool intro;
 
   @override
-  State<AkhadaApp> createState() => _AkhadaAppState();
+  State<AnantaApp> createState() => _AnantaAppState();
 }
 
-class _AkhadaAppState extends State<AkhadaApp> {
+class _AnantaAppState extends State<AnantaApp> {
   // "Today" may have changed while the app was in the background.
   late final AppLifecycleListener _lifecycle;
 

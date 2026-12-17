@@ -14,7 +14,7 @@ export async function startServer(dir, port) {
 }
 
 export async function openChrome() {
-  const profile = mkdtempSync(join(tmpdir(), 'akhada-chrome-'))
+  const profile = mkdtempSync(join(tmpdir(), 'ananta-chrome-'))
   const proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--hide-scrollbars', '--no-first-run', 'about:blank'], { stdio: 'ignore' })
   const portFile = join(profile, 'DevToolsActivePort')
   for (let i = 0; i < 100 && !existsSync(portFile); i++) await sleep(100)

@@ -8,7 +8,7 @@ import { useSets } from './useSets.ts'
 import { lastSet, lastTime, todaysSets, type ExerciseId, type SetEntry } from './store.ts'
 import { Bin, Pause, Play } from './icons.tsx'
 
-const CHOICE_KEY = 'akhada.exercise'
+const CHOICE_KEY = 'ananta.exercise'
 const dayName = (at: number) => new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }).format(at)
 
 export default function App() {

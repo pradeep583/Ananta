@@ -1,10 +1,10 @@
 // Stand-in for a TalkBack pass: on Today, This week, Session and Summary every tappable
 // semantics node has a non-empty label and a 48 dp target.
 
-import 'package:akhada/data/app_data.dart';
-import 'package:akhada/data/database.dart';
-import 'package:akhada/design/press.dart';
-import 'package:akhada/main.dart';
+import 'package:ananta/data/app_data.dart';
+import 'package:ananta/data/database.dart';
+import 'package:ananta/design/press.dart';
+import 'package:ananta/main.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
 import 'package:flutter/rendering.dart';
@@ -68,7 +68,7 @@ void main() {
       data.dispose();
       await db.close();
     });
-    await tester.pumpWidget(AkhadaApp(data: data, intro: false));
+    await tester.pumpWidget(AnantaApp(data: data, intro: false));
     await _settle(tester);
     _check(tester, 'Today');
 

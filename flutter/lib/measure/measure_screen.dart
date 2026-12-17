@@ -48,7 +48,7 @@ class _MeasureScreenState extends State<MeasureScreen> {
     final hz = view.display.refreshRate;
     final size = view.physicalSize;
     final lines = <String>[
-      'Akhada spike, ${const String.fromEnvironment('MODE', defaultValue: 'release')} build',
+      'Ananta spike, ${const String.fromEnvironment('MODE', defaultValue: 'release')} build',
       'phone: ${info['model']}, Android ${info['android']} (API ${info['sdk']}), ${info['abi']}',
       'screen: ${size.width.toInt()}x${size.height.toInt()} px at ${view.devicePixelRatio}x, ${hz.toStringAsFixed(0)} Hz',
       'cold start ms, newest last (process start to first frame): ${info['coldStarts']}',

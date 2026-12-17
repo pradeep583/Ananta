@@ -1,12 +1,12 @@
 // You and Settings: the rows, the game switches, the Chalk / Mitti switch, theme choice, and the delete guard.
-import 'package:akhada/data/app_data.dart';
-import 'package:akhada/data/database.dart';
-import 'package:akhada/design/design.dart';
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/main.dart';
-import 'package:akhada/motion.dart';
-import 'package:akhada/screens/you_screen.dart';
-import 'package:akhada/tokens.dart';
+import 'package:ananta/data/app_data.dart';
+import 'package:ananta/data/database.dart';
+import 'package:ananta/design/design.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/main.dart';
+import 'package:ananta/motion.dart';
+import 'package:ananta/screens/you_screen.dart';
+import 'package:ananta/tokens.dart';
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
@@ -50,7 +50,7 @@ Future<AppData> openYou(
     if (owned) await data.db.close();
   });
   _release[data] = () => gone = true;
-  await tester.pumpWidget(AkhadaApp(data: data, intro: false));
+  await tester.pumpWidget(AnantaApp(data: data, intro: false));
   await settle(tester);
   final navigator = tester.state<NavigatorState>(find.byType(Navigator));
   navigator.push(
@@ -138,7 +138,7 @@ void main() {
     data.dispose();
     final again = AppData(db, clock: () => DateTime(2026, 12, 14, 18));
     addTearDown(again.dispose);
-    await tester.pumpWidget(AkhadaApp(data: again, intro: false));
+    await tester.pumpWidget(AnantaApp(data: again, intro: false));
     await settle(tester);
     expect(again.style, AppStyle.mitti);
     expect(again.accent, AppAccent.teal);
@@ -162,7 +162,7 @@ void main() {
     data.dispose();
     final again = AppData(db, clock: () => DateTime(2026, 12, 14, 18));
     addTearDown(again.dispose);
-    await tester.pumpWidget(AkhadaApp(data: again, intro: false));
+    await tester.pumpWidget(AnantaApp(data: again, intro: false));
     await settle(tester);
     expect(again.theme, ThemeChoice.dark);
   });
@@ -187,7 +187,7 @@ void main() {
     data.dispose();
     final again = AppData(db, clock: () => DateTime(2026, 12, 14, 18));
     addTearDown(again.dispose);
-    await tester.pumpWidget(AkhadaApp(data: again, intro: false));
+    await tester.pumpWidget(AnantaApp(data: again, intro: false));
     await settle(tester);
     expect(again.gameOn, !before.$1);
     expect(again.calm, !before.$2);

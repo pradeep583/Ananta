@@ -1,16 +1,16 @@
-import 'package:akhada/data/app_data.dart';
-import 'package:akhada/data/database.dart';
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/domain/food.dart';
-import 'package:akhada/domain/health_lines.dart';
-import 'package:akhada/domain/profile.dart';
-import 'package:akhada/domain/routines.dart';
-import 'package:akhada/level_up.dart';
-import 'package:akhada/design/design.dart';
-import 'package:akhada/main.dart';
-import 'package:akhada/screens/eat_screen.dart';
-import 'package:akhada/screens/you_screen.dart' show YouPage;
-import 'package:akhada/tokens.dart';
+import 'package:ananta/data/app_data.dart';
+import 'package:ananta/data/database.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/domain/food.dart';
+import 'package:ananta/domain/health_lines.dart';
+import 'package:ananta/domain/profile.dart';
+import 'package:ananta/domain/routines.dart';
+import 'package:ananta/level_up.dart';
+import 'package:ananta/design/design.dart';
+import 'package:ananta/main.dart';
+import 'package:ananta/screens/eat_screen.dart';
+import 'package:ananta/screens/you_screen.dart' show YouPage;
+import 'package:ananta/tokens.dart';
 import 'package:drift/drift.dart' show DatabaseConnection, Value;
 import 'package:drift/native.dart';
 import 'package:flutter/services.dart';
@@ -51,7 +51,7 @@ Future<AppData> open(
   });
   // Not awaited: under the test's fake clock it finishes while the frames are pumped.
   if (seenToday) data.claimFullIntro();
-  await tester.pumpWidget(AkhadaApp(data: data, intro: intro));
+  await tester.pumpWidget(AnantaApp(data: data, intro: intro));
   await settle(tester);
   return data;
 }
@@ -73,7 +73,7 @@ Finder tabOf(String name) => find.descendant(of: find.byType(AkTabBar), matching
 
 /// Eat has no tab now (Fuel is R6); its page is still pushed here so its tests keep running.
 Future<void> openEat(WidgetTester tester) async {
-  final data = tester.widget<AkhadaApp>(find.byType(AkhadaApp)).data;
+  final data = tester.widget<AnantaApp>(find.byType(AnantaApp)).data;
   tester
       .state<NavigatorState>(find.byType(Navigator))
       .push(
@@ -414,7 +414,7 @@ void main() {
     expect(data.dailyLineOn, isFalse);
   });
 
-  testWidgets('the game: XP after finishing, the akhada page, and calm mode hides it', (tester) async {
+  testWidgets('the game: XP after finishing, the ananta page, and calm mode hides it', (tester) async {
     final data = await open(tester);
     await scrollTo(tester, find.text('Start workout'));
     await tap(tester, find.text('Start workout'));
@@ -432,7 +432,7 @@ void main() {
     await settle(tester);
     expect(data.xp, 110);
 
-    await openPage(tester, '/akhada');
+    await openPage(tester, '/ananta');
     expect(find.text('Bronze · level 1'), findsOneWidget);
     await scrollTo(tester, find.text('Take it'));
     await tester.ensureVisible(find.text('Take it'));
@@ -567,6 +567,34 @@ void main() {
     expect(data.savedDays, isEmpty);
     await tap(tester, find.text('Undo'));
     expect(data.savedDays.single.exercises, [Exercise.curl, Exercise.pushdown]);
+  });
+
+  testWidgets('My days lets the user add more saved days when days already exist', (tester) async {
+    final data = await open(tester);
+    await data.setSplit(TrainingSplit.custom);
+    await data.saveDay('Chest + Biceps', [Exercise.bench, Exercise.curl]);
+    await openPage(tester, '/routine');
+    await scrollTo(tester, find.text('Add a day'));
+    await tap(tester, find.text('Add a day'));
+    expect(find.text('New day'), findsOneWidget);
+    await tester.enterText(find.byType(EditableText), 'Back + Triceps');
+    await settle(tester);
+    await tap(tester, find.text('Add day'));
+    expect(data.savedDays.map((d) => d.name), ['Chest + Biceps', 'Back + Triceps']);
+    expect(find.text('Back + Triceps'), findsOneWidget);
+  });
+
+  testWidgets('Setup option cards show borders and spacing in dark mode', (tester) async {
+    await open(tester, firstRun: true, dark: true);
+    await tap(tester, find.text('Get started'));
+    final panels = tester.widgetList<AkPanel>(find.byType(AkPanel)).toList();
+    expect(panels.length, 4);
+    expect(panels.every((p) => p.border != null), isTrue);
+    final top1 = tester.getTopLeft(find.byType(AkPanel).at(0)).dy;
+    final bottom1 = tester.getBottomLeft(find.byType(AkPanel).at(0)).dy;
+    final top2 = tester.getTopLeft(find.byType(AkPanel).at(1)).dy;
+    expect(top2 - bottom1, greaterThanOrEqualTo(Space.m), reason: 'option cards are separated, not touching');
+    expect(top1, lessThan(top2));
   });
 
   testWidgets('new things arrive, and are never replayed for old ones', (tester) async {

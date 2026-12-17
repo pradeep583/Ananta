@@ -1,10 +1,10 @@
 // v24 simulation, 7 days, driven through the real screens (taps counted). Three personas, a fresh database each.
 // Output: docs/research/sim-logs/<persona>-week.md. Asserts the rules that never bend: XP and level never fall,
 // no banned words, no exception or overflow, Today answers what to train and the week status.
-import 'package:akhada/domain/difficulty.dart';
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/domain/game.dart';
-import 'package:akhada/main.dart';
+import 'package:ananta/domain/difficulty.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/domain/game.dart';
+import 'package:ananta/main.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -39,7 +39,7 @@ class Driver {
 
   Future<void> mount() async {
     setView(tester);
-    await tester.pumpWidget(AkhadaApp(key: UniqueKey(), data: sim.data, intro: false));
+    await tester.pumpWidget(AnantaApp(key: UniqueKey(), data: sim.data, intro: false));
     await settleUi(tester);
   }
 
@@ -235,7 +235,7 @@ void main() {
       for (final (scale, dark) in [(1.0, true), (1.0, false), (2.0, true), (2.0, false)]) {
         setView(tester, scale: scale, dark: dark);
         sim.clock = simStart.add(const Duration(days: 6, hours: 20));
-        await tester.pumpWidget(AkhadaApp(key: UniqueKey(), data: sim.data, intro: false));
+        await tester.pumpWidget(AnantaApp(key: UniqueKey(), data: sim.data, intro: false));
         await settleUi(tester);
         var ex = 0;
         final rows = <String>[];

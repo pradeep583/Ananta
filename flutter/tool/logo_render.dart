@@ -4,8 +4,8 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:akhada/logo/logo.dart';
-import 'package:akhada/tokens.dart';
+import 'package:ananta/logo/logo.dart';
+import 'package:ananta/tokens.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -49,7 +49,7 @@ void main() {
           if (frame.name > 0) {
             final text = TextPainter(
               text: TextSpan(
-                text: 'AKHADA',
+                text: 'ANANTA',
                 style: Type.title.copyWith(color: t.ink.withValues(alpha: frame.name), fontSize: 80, letterSpacing: 12),
               ),
               textDirection: TextDirection.ltr,

@@ -1,15 +1,15 @@
 import 'dart:math' as math;
 
-import 'package:akhada/domain/days.dart';
-import 'package:akhada/domain/food.dart';
-import 'package:akhada/domain/log_rules.dart';
-import 'package:akhada/domain/training.dart';
-import 'package:akhada/figure/pose.dart';
-import 'package:akhada/figure/rig.dart';
-import 'package:akhada/figure/scene.dart';
-import 'package:akhada/figure/svg_path.dart';
-import 'package:akhada/logo/logo.dart';
-import 'package:akhada/measure/stats.dart';
+import 'package:ananta/domain/days.dart';
+import 'package:ananta/domain/food.dart';
+import 'package:ananta/domain/log_rules.dart';
+import 'package:ananta/domain/training.dart';
+import 'package:ananta/figure/pose.dart';
+import 'package:ananta/figure/rig.dart';
+import 'package:ananta/figure/scene.dart';
+import 'package:ananta/figure/svg_path.dart';
+import 'package:ananta/logo/logo.dart';
+import 'package:ananta/measure/stats.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 double rad(double d) => d * math.pi / 180;

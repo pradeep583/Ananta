@@ -44,7 +44,7 @@
 | checkpoint | page | words | taps | Q1 what | Q2 week | Q3 last | exception | banned | odd values | ms (PC) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | day 1 | Today | 54 | 0 | yes | yes | yes | none | none | none | 0 |
-| day 1 | Session (end) | 111 | 37 | - | - | - | none | none | none | 0 |
+| day 1 | Session (end) | 103 | 37 | - | - | - | none | none | none | 0 |
 | day 1 | Summary | 79 | 38 | - | - | - | none | none | none | 0 |
 | day 1 | Muscles | 34 | 1 | - | - | - | none | none | none | 0 |
 | day 1 | Growth | 121 | 1 | - | - | - | none | none | none | 0 |
@@ -59,7 +59,7 @@
 | day 4 | Growth | 121 | 1 | - | - | - | none | none | none | 0 |
 | day 4 | You | 36 | 1 | - | - | - | none | none | none | 0 |
 | day 5 | Today | 73 | 0 | yes | yes | yes | none | none | none | 0 |
-| day 5 | Session (end) | 103 | 21 | - | - | - | none | none | none | 0 |
+| day 5 | Session (end) | 95 | 21 | - | - | - | none | none | none | 0 |
 | day 5 | Summary | 74 | 22 | - | - | - | none | none | none | 0 |
 | day 6 | Today | 68 | 0 | yes | yes | yes | none | none | none | 0 |
 | day 7 | Today | 71 | 0 | yes | yes | yes | none | none | none | 0 |

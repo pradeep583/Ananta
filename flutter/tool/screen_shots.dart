@@ -3,11 +3,11 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:akhada/data/app_data.dart';
-import 'package:akhada/data/database.dart';
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/main.dart';
-import 'package:akhada/screens/akhada_screen.dart';
+import 'package:ananta/data/app_data.dart';
+import 'package:ananta/data/database.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/main.dart';
+import 'package:ananta/screens/ananta_screen.dart';
 import 'package:drift/drift.dart' show DatabaseConnection, Value;
 import 'package:drift/native.dart';
 import 'package:flutter/rendering.dart';
@@ -100,7 +100,7 @@ void main() {
       await tester.pumpWidget(
         RepaintBoundary(
           key: _key,
-          child: AkhadaApp(data: data, intro: false),
+          child: AnantaApp(data: data, intro: false),
         ),
       );
       await _settle(tester);
@@ -135,8 +135,8 @@ void main() {
       await _shot(tester, '$mode-9-eat-ideas');
       await tap(find.bySemanticsLabel('Progress tab'));
       await _shot(tester, '$mode-5-progress');
-      tester.state<NavigatorState>(find.byType(Navigator)).pushNamed('/akhada');
-      await _shot(tester, '$mode-5-akhada');
+      tester.state<NavigatorState>(find.byType(Navigator)).pushNamed('/ananta');
+      await _shot(tester, '$mode-5-ananta');
       tester.state<NavigatorState>(find.byType(Navigator)).pop();
       await _settle(tester);
       await tap(find.bySemanticsLabel('Settings tab'));
@@ -165,7 +165,7 @@ void main() {
     await tester.pumpWidget(
       RepaintBoundary(
         key: _key,
-        child: AkhadaApp(data: data, intro: false),
+        child: AnantaApp(data: data, intro: false),
       ),
     );
     await _shot(tester, 'game-welcome');
@@ -176,7 +176,7 @@ void main() {
           textDirection: TextDirection.ltr,
           child: ColoredBox(
             color: Color(0xFFF4F1EB),
-            child: Center(child: AkhadaGround(level: 50)),
+            child: Center(child: AnantaGround(level: 50)),
           ),
         ),
       ),

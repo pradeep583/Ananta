@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 abstract final class Device {
-  static const _channel = MethodChannel('akhada/device');
+  static const _channel = MethodChannel('ananta/device');
 
   /// Stores how long this cold start took, from process start to the first frame on screen.
   static Future<void> recordColdStart() async {

@@ -186,8 +186,8 @@ final Map<MuscleGroup7, BodyCrop> bodyCrops = {
   MuscleGroup7.chest: BodyCrop(true, Rect.fromLTRB(20, 34, 80, 94)),
   MuscleGroup7.back: BodyCrop(false, Rect.fromLTRB(20, 32, 80, 92)),
   MuscleGroup7.shoulders: BodyCrop(true, Rect.fromLTRB(12, 32, 88, 108)),
-  MuscleGroup7.biceps: BodyCrop(true, Rect.fromLTRB(0, 46, 48, 94)),
-  MuscleGroup7.triceps: BodyCrop(false, Rect.fromLTRB(52, 46, 100, 94)),
+  MuscleGroup7.biceps: BodyCrop(true, Rect.fromLTRB(8, 46, 52, 90)),
+  MuscleGroup7.triceps: BodyCrop(false, Rect.fromLTRB(48, 46, 92, 90)),
   MuscleGroup7.legs: BodyCrop(true, Rect.fromLTRB(4, 110, 96, 202)),
   MuscleGroup7.core: BodyCrop(true, Rect.fromLTRB(26, 58, 74, 106)),
 };

@@ -6,9 +6,9 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:akhada/design/design.dart';
-import 'package:akhada/domain/difficulty.dart';
-import 'package:akhada/tokens.dart';
+import 'package:ananta/design/design.dart';
+import 'package:ananta/domain/difficulty.dart';
+import 'package:ananta/tokens.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';

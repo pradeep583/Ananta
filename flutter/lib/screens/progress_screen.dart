@@ -65,7 +65,7 @@ class ProgressScreen extends StatelessWidget {
             LinkRow(
               title: 'Your ground',
               detail: '${data.rank.label} · level ${data.level}',
-              onTap: () => Navigator.of(context).pushNamed('/akhada'),
+              onTap: () => Navigator.of(context).pushNamed('/ananta'),
             ),
           if (data.sets.any((s) => inSameWeek(s.day, data.now))) _Muscles(data: data),
           for (final e in done)

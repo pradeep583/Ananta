@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 import 'dart:ui' show Tristate;
 
-import 'package:akhada/design/design.dart';
-import 'package:akhada/design/body_art.dart';
-import 'package:akhada/domain/difficulty.dart';
-import 'package:akhada/domain/muscle_groups.dart';
-import 'package:akhada/tokens.dart';
+import 'package:ananta/design/design.dart';
+import 'package:ananta/design/body_art.dart';
+import 'package:ananta/domain/difficulty.dart';
+import 'package:ananta/domain/muscle_groups.dart';
+import 'package:ananta/tokens.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

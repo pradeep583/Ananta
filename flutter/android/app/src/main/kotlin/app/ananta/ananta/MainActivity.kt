@@ -1,4 +1,4 @@
-package app.akhada.akhada
+package app.ananta.ananta
 
 import android.content.Context
 import android.os.Build
@@ -45,7 +45,7 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "akhada/device").setMethodCallHandler { call, result ->
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ananta/device").setMethodCallHandler { call, result ->
             val store = getSharedPreferences("spike", Context.MODE_PRIVATE)
             when (call.method) {
                 "recordColdStart" -> {

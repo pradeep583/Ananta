@@ -3,12 +3,12 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:akhada/design/body_art.dart';
-import 'package:akhada/design/body_map.dart';
-import 'package:akhada/design/icons.dart';
-import 'package:akhada/design/style_scope.dart';
-import 'package:akhada/domain/muscle_groups.dart';
-import 'package:akhada/tokens.dart';
+import 'package:ananta/design/body_art.dart';
+import 'package:ananta/design/body_map.dart';
+import 'package:ananta/design/icons.dart';
+import 'package:ananta/design/style_scope.dart';
+import 'package:ananta/domain/muscle_groups.dart';
+import 'package:ananta/tokens.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

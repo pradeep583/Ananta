@@ -1,9 +1,9 @@
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/domain/picker.dart';
-import 'package:akhada/domain/profile.dart';
-import 'package:akhada/domain/routines.dart';
-import 'package:akhada/domain/today.dart';
-import 'package:akhada/domain/training.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/domain/picker.dart';
+import 'package:ananta/domain/profile.dart';
+import 'package:ananta/domain/routines.dart';
+import 'package:ananta/domain/today.dart';
+import 'package:ananta/domain/training.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const trained = Profile(experience: Experience.years);

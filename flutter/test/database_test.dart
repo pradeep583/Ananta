@@ -1,13 +1,14 @@
 import 'dart:io';
 
-import 'package:akhada/data/app_data.dart';
-import 'package:akhada/data/database.dart';
-import 'package:akhada/domain/exercises.dart';
-import 'package:akhada/domain/food.dart';
-import 'package:akhada/domain/profile.dart';
-import 'package:akhada/domain/routines.dart';
-import 'package:akhada/domain/today.dart';
-import 'package:akhada/domain/training.dart';
+import 'package:ananta/data/app_data.dart';
+import 'package:ananta/data/database.dart';
+import 'package:ananta/domain/difficulty.dart';
+import 'package:ananta/domain/exercises.dart';
+import 'package:ananta/domain/food.dart';
+import 'package:ananta/domain/profile.dart';
+import 'package:ananta/domain/routines.dart';
+import 'package:ananta/domain/today.dart';
+import 'package:ananta/domain/training.dart';
 import 'package:drift/native.dart';
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,7 +27,7 @@ void main() {
   late Directory folder;
   var now = DateTime(2026, 12, 14, 18);
 
-  setUp(() => folder = Directory.systemTemp.createTempSync('akhada_test'));
+  setUp(() => folder = Directory.systemTemp.createTempSync('ananta_test'));
   tearDown(() => folder.deleteSync(recursive: true));
 
   Future<AppData> open() async {
@@ -257,6 +258,41 @@ void main() {
     // The next day has no manual pick, so Today follows the week planner again (v25).
     expect(data.plan!.dayIndex, isNull);
     expect(data.plan!.date, isNotNull);
+    await close(data);
+  });
+
+  test('logPastSession and setRestForDay save missed days without lowering XP', () async {
+    now = DateTime(2026, 12, 16, 18);
+    final data = await open();
+    await data.addSet(Exercise.squat, kg: 50, reps: 8);
+    await until(() => data.sets.length == 1 && data.xp > 0);
+    final beforeXp = data.xp;
+
+    final yesterday = DateTime(2026, 12, 15);
+    await data.setRestForDay(yesterday, true);
+    await until(() => data.restDays.contains('2026-12-15'));
+
+    // Future dates are rejected.
+    expect(
+      await data.logPastSession(
+        day: DateTime(2026, 12, 17),
+        title: 'Future',
+        items: const [(exercise: Exercise.bench, sets: 3, kg: 40, reps: 8, seconds: null, difficulty: null)],
+      ),
+      isNull,
+    );
+
+    final sessionId = await data.logPastSession(
+      day: yesterday,
+      title: 'Push day',
+      items: const [(exercise: Exercise.bench, sets: 3, kg: 40, reps: 8, seconds: null, difficulty: Difficulty.good)],
+      feel: Difficulty.good,
+    );
+    expect(sessionId, isNotNull);
+    await until(() => data.sets.length == 4 && data.sessions.length == 1 && !data.restDays.contains('2026-12-15'));
+    expect(data.sessions.single.day, '2026-12-15');
+    expect(data.sessions.single.title, 'Push day');
+    expect(data.xp, greaterThanOrEqualTo(beforeXp));
     await close(data);
   });
 }
